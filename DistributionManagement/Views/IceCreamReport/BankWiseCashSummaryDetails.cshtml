@@ -1,0 +1,90 @@
+﻿@model DistributionManagement.Models.DailyMilkDemandReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "DailyMilkDemandDetails";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+}
+
+
+<script type="text/javascript">
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+
+        $j('.bnkName').click(function (e) {
+            // e.preventDefault();
+            var fromdate = $(this).closest('td').find(".dtFrm").val();
+            var todate = $(this).closest('td').find(".dtTo").val();
+            var BankId = $(this).closest('td').find(".bnkId").val();
+            var zone = $(this).closest('td').find(".zone").val();
+
+            $j.post("/IceCreamReport/BankWiseRetailerCashDetails", { dateFrom: fromdate, dateTo: todate, bankId: BankId, zoneId: zone }, function (data) {
+                $j("#DepoDetails").css("display", "block");
+                $j("#DepoDetails").html(data);
+
+            });
+
+
+        });
+
+    });
+</script>
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Bank Wise Collection</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Bank Name</th>
+                            <th>Ammount</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.milkDemandList)
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+                                <td>@slNo</td>
+                                <td>
+                                    <a href="#" class="bnkName">@item.BankName</a>
+                                    @Html.HiddenFor(m => item.dateFrom, new { @class = "dtFrm" })
+                                    @Html.HiddenFor(m => item.ZoneId, new { @class = "zone" })
+                                    @Html.HiddenFor(m => item.dateTo, new { @class = "dtTo" })
+                                    @Html.HiddenFor(m => item.BankId, new { @class = "bnkId" })
+                                </td>
+                                <td>@item.DepositeAmount</td>
+
+
+                            </tr>
+                        }
+
+
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+

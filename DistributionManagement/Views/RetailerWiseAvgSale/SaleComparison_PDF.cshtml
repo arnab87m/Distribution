@@ -1,0 +1,81 @@
+﻿@model DistributionManagement.Models.ComparisonModelView
+
+@{
+    ViewBag.Title = "Sale Purchase Comparison Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+<style>
+    tr {
+        page-break-inside: avoid;
+    }
+</style>
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+          
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Area</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Retailer Wise System Sales Comparison Details</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Current From Date : @ViewBag.currentFromDate &nbsp; Current To Date: @ViewBag.currentToDate</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Previous From Date : @ViewBag.preFromDate &nbsp; Previous To Date: @ViewBag.preToDate</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Party:@ViewBag.party </div>
+
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Retailer Name </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Previous Milk Avg/Day </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Previous Product Avg/Day </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Current Milk Avg/Day </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Current Product Avg/Day </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Trend Milk % </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Trend Product % </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+                        @foreach (var item in Model.listSaleComparison)
+                        {
+                            <tr>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(item.RetailerName)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.PreMilkAvg</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.PreProductAvg</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.CurMilkAvg</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(item.CurProductAvg)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.TrendMilkPercent</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.TrendProductPercent</td>
+                            </tr>
+
+                        }
+
+                        <tr>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">Grand Total</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.listSaleComparison.Sum(s => s.PreMilkAvg)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.listSaleComparison.Sum(s => s.PreProductAvg)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.listSaleComparison.Sum(s => s.CurMilkAvg)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.listSaleComparison.Sum(s => s.CurProductAvg)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.listSaleComparison.Sum(s => s.TrendMilkPercent)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.listSaleComparison.Sum(s => s.TrendProductPercent)</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

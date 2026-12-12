@@ -1,0 +1,69 @@
+﻿@model DistributionManagement.Models.DailyProductDemandModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "DailyMilkDemandDetails";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+}
+
+
+<style>
+    tr {
+        page-break-inside: avoid;
+    }
+</style>
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Area</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Daily Product Demand Details</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Trip : @ViewBag.Trip</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date From :@ViewBag.FromDate</div>
+
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Name Of Product</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Demand</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.productDemandList)
+                        {
+                            if (item.Quantity != 0)
+                            {
+                                <tr>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.ProductName @item.PackSize @item.PackUnit</td>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Quantity Unit</td>
+                                </tr>
+                            }
+
+                        }
+
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+

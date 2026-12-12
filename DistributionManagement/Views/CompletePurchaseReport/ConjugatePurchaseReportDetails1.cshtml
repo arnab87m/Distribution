@@ -1,0 +1,149 @@
+﻿@model DistributionManagement.Models.ConjugatePurchaseModelView
+
+@{
+    ViewBag.Title = "Retailer Ledger";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Purchase Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th> Particular </th>
+                            <th> Net Sales Value </th>
+                            <th> Vat Amount </th>
+                            <th> Gross Amount </th>
+                            <th> Quantity </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td><b>Product Taxable Purchase : Vat 5%</b> </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        @foreach (var item in Model.listProductWithVat5)
+                        {
+                            <tr>
+                                <td>@item.ProductName @item.PackSize @item.UnitDesciption</td>
+                                <td>@item.SaleValue</td>
+                                <td>@item.VatValue</td>
+                                <td>@item.GrossValue</td>
+                                <td>@item.Quantity</td>
+                            </tr>
+
+                        }
+
+                        <tr>
+                            <td><b>Product Taxable Purchase : Vat 13.5%</b> </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        @foreach (var item1 in Model.listProductWithVat13)
+                        {
+                            <tr>
+                                <td>@item1.ProductName @item1.PackSize @item1.UnitDesciption</td>
+                                <td>@item1.SaleValue</td>
+                                <td>@item1.VatValue</td>
+                                <td>@item1.GrossValue</td>
+                                <td>@item1.Quantity</td>
+                            </tr>
+
+                        }
+
+                        <tr>
+                            <td><b>Product Taxable Purchase : Vat 14.5%</b> </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        @foreach (var item1 in Model.listProductWithVat14)
+                        {
+                            <tr>
+                                <td>@item1.ProductName @item1.PackSize @item1.UnitDesciption</td>
+                                <td>@item1.SaleValue</td>
+                                <td>@item1.VatValue</td>
+                                <td>@item1.GrossValue</td>
+                                <td>@item1.Quantity</td>
+                            </tr>
+
+                        }
+
+                        <tr>
+                            <td><b>Product Non Taxable Purchase</b>  </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        @foreach (var item2 in Model.listNonTaxProduct)
+                        {
+                            <tr>
+                                <td>@item2.ProductName @item2.PackSize @item2.UnitDesciption</td>
+                                <td>@item2.SaleValue</td>
+                                <td>@item2.VatValue</td>
+                                <td>@item2.GrossValue</td>
+                                <td>@item2.Quantity</td>
+                            </tr>
+
+                        }
+
+                        <tr>
+                            <td><b>Milk Non Taxable Purchase </b> </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        @foreach (var item3 in Model.listNonTaxMilk)
+                        {
+                            <tr>
+                                <td>@item3.MilkType </td>
+                                <td>@item3.SaleValue</td>
+                                <td>@item3.VatValue</td>
+                                <td>@item3.GrossValue</td>
+                                <td>@item3.Quantity</td>
+                            </tr>
+
+                        }
+
+                        <tr>
+                            <td><b>Total </b> </td>
+                            <td>@Model.SaleValue</td>
+                            <td>@Model.VatValue</td>
+                            <td>@Model.GrossValue</td>
+                            <td>@Model.Quantity</td>
+                        </tr>
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

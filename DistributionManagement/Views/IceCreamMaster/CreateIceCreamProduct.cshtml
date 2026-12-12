@@ -1,0 +1,302 @@
+﻿@model DistributionManagement.Models.IceCreamProductModelView
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Creation</title>
+    <link href="~/bootstrap/css/responsive-style.css" rel="stylesheet" />
+    <!-- Bootstrap -->
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+    </style>
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#Vat").val(0);
+            $("#IceType_Id").on('change', function () {
+                var zoneCode = $(this).val();
+                $.ajax({
+                    url: "/IceCreamMaster/getBasicProduct",
+                    type: "POST",
+                    data: JSON.stringify({ code: zoneCode }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (data) {
+
+                        $("#IceType").val(data.Name);
+
+                    },
+                    error: function () {
+
+                    }
+
+                })
+            });
+
+
+        });
+
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $("#Vat,#PurchasePriceB,#RetailerPriceB").on('change', function () {
+     
+                var vat = parseFloat($("#Vat").val()) || 0;
+
+                var purchaseB = parseFloat($("#PurchasePriceB").val()) || 0;
+                var RetailerB = parseFloat($("#RetailerPriceB").val()) || 0;
+
+
+                    var purN = parseFloat(((purchaseB * vat) / 100));
+
+                    var retN = parseFloat(((RetailerB * vat) / 100));
+
+                    var x = (purN + purchaseB).toFixed(2);
+                    var y = (retN + RetailerB).toFixed(2);
+
+                    $("#PurchasePriceN").val(x);
+
+                    $("#RetailerPriceN").val(y);
+            });
+        });
+
+    </script>
+
+
+
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+            <!--/span-->
+            <div class="span12" id="content">
+
+                @using (Html.BeginForm("CreateIceCreamProduct", "IceCreamMaster", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                    @Html.ValidationSummary(true)
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Create Ice Cream
+                                    </h3>
+                                </div>
+                            
+                            </div>
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                            Ice Cream Code<span class="required">*</span>
+                                        </label>
+                                        <div class="controls">
+                                            @Html.DropDownListFor(model => model.IceType_Id, new SelectList(ViewBag.icecreamtype, "Id", "Name"), "----Select----", new { @class = "input-xlarge" })
+
+                                            @Html.ValidationMessageFor(model => model.IceType_Id)
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                           Ice Cream Type
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.IceType, new { @class = "input-xlarge", @readonly = "readonly", @tabindex = "-1" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                            Pack Size<span class="required">*</span>
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(model => model.PackSize, new { @class = "span4" })
+                                            @Html.DropDownListFor(model => model.PackSizeUnitId, new SelectList(ViewBag.PackUnit, "Id", "Name"), "----Select----", new { @class = "span4" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                            Unit Measure
+                                        </label>
+                                        <div class="controls">
+                                            @Html.DropDownListFor(model => model.UnitId, new SelectList(ViewBag.unit, "Id", "Name"), "----Select----", new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Decimal Plasce
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.DecimalPlace, new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            DSR Position
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.DsrPosition, new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Purchase Price (B)
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.PurchasePriceB, new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Retailer Price (B)
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.RetailerPriceB, new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            GST %
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.Vat, new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Opening Stock
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.OpeningStock, new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Purchase Price (N)
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.PurchasePriceN, new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Retailer Price (N)
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.RetailerPriceN, new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            HSN Code
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.Hsn_Code, new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="frmblo form-actions">
+                                <button type="submit" class="fmbtt btn btn-success">Save changes</button>
+
+                            </div>
+
+
+                        </div>
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

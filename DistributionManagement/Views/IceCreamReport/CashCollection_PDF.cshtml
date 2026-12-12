@@ -1,0 +1,147 @@
+﻿@model DistributionManagement.Models.DailyMilkDemandReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Retailer Milk Sales";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+}
+<style>
+    tr {
+        page-break-inside: avoid;
+    }
+</style>
+
+<style>
+    .table th, .table td {
+        text-align: center;
+    }
+</style>
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Area</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Daily Cash Collection Details For Ice Cream</div>
+
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date From :@ViewBag.dateFrom &nbsp;&nbsp; Date To: @ViewBag.dateTo</div>
+
+
+            <div>
+                <table>
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Sl No</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Date</th>
+                            @{var List = Model.milkDemandList.GroupBy(g => g.zoneName).OrderBy(g => g.Key);
+
+                            }
+                            @foreach (var item in List)
+                            {
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">
+                                    @item.Key
+                                </th>
+                            }
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @*@foreach (var item1 in Model.milkDemandList.GroupBy(g => new { g.Date, g.zoneName }).ToList())*@
+                        @foreach (var item1 in Model.milkDemandList.GroupBy(g => g.Date).ToList())
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@slNo</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                    @item1.Key
+                                </td>
+
+
+                                @{var zonewise = Model.milkDemandList.Where(r => r.Date == item1.Key).OrderBy(d => d.Date).ThenBy(g => g.zoneName);
+                                int chk = 0;
+                                decimal? totalRow = 0;
+                                }
+
+
+                                @foreach (var grp1 in List)
+                                {
+                                    chk = 0;
+
+                                    foreach (var item in zonewise)
+                                    {
+                                        if (item.zoneName == grp1.Key)
+                                        {
+                                            totalRow = totalRow + item.DepositeAmount;
+                                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.DepositeAmount</td>
+                                            chk++;
+
+                                        }
+                                    }
+                                    if (chk == 0)
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                    }
+                                }
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@totalRow</td>
+                            </tr>
+                        }
+
+
+                        <tr>
+                            <td colspan="2" style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"><b>Grand Total</b></td>
+
+                            @{var zone = Model.milkDemandList.GroupBy(g => g.zoneName).ToList();
+                            int chk1 = 0;
+                            decimal? totalRow1 = 0;
+                            }
+
+
+                            @foreach (var grp1 in List)
+                            {
+                                chk1 = 0;
+
+                                foreach (var item in zone)
+                                {
+
+                                    if (item.Key == grp1.Key)
+                                    {
+                                        totalRow1 = totalRow1 + item.Sum(s => s.DepositeAmount);
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Sum(s => s.DepositeAmount)</td>
+                                        chk1++;
+
+                                    }
+                                }
+                                if (chk1 == 0)
+                                {
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                }
+
+                            }
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@totalRow1</td>
+                        </tr>
+
+
+
+
+
+
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

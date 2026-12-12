@@ -1,0 +1,118 @@
+﻿@model DistributionManagement.Models.DailyMilkDemandReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "DailyMilkDemandDetails";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+}
+
+
+
+
+<div class="row-fluid" id="print">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Area</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Date Wise Cash Summary (Bank)</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date From :@ViewBag.dateFrom &nbsp;&nbsp; Date To : @ViewBag.dateTo</div>
+
+
+
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Sl No</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Date</th>
+                            @{var List = Model.milkDemandList.GroupBy(g => g.BankName);
+
+                            }
+                            @foreach (var item in List)
+                            {
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">
+                                    @item.Key
+                                </th>
+                            }
+
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Grand Total</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model.milkDemandList.GroupBy(g => g.Date).ToList())
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+
+                                @{
+                                    //var totalList = Model.milkDemandList.Where(d => d.zoneCode == zone.zoneCode).ToList();
+                                    int chk = 0;
+                                }
+
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@slNo</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.FirstOrDefault().Date</td>
+                                @foreach (var grp in List)
+                                {
+                                    chk = 0;
+
+                                    foreach (var item1 in item)
+                                    {
+                                        if (item1.BankName == grp.Key)
+                                        {
+                                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.DepositeAmountCash</td>
+                                            chk++;
+
+                                        }
+                                    }
+                                    if (chk == 0)
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                    }
+                                }
+
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Sum(s => s.DepositeAmountCash)</td>
+                            </tr>
+                                    }
+
+                        <tr>
+                            @{var bankwise = Model.milkDemandList.GroupBy(g => g.BankName).ToList();
+
+                            }
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;" colspan="2">Total</td>
+                            @foreach (var grp in List)
+                            {
+                                int chk = 0;
+
+                                foreach (var item in bankwise)
+                                {
+                                    if (item.FirstOrDefault().BankName == grp.Key)
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Sum(s => s.DepositeAmountCash)</td>
+                                        chk++;
+
+                                    }
+                                }
+                                if (chk == 0)
+                                {
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                }
+                            }
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.milkDemandList.Sum(s => s.DepositeAmountCash)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

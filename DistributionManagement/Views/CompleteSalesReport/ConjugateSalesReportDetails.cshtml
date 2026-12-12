@@ -1,0 +1,441 @@
+﻿@model DistributionManagement.Models.ConjugateSalesModelView
+
+@{
+    ViewBag.Title = "Retailer Ledger";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+    decimal? grosTot = 0;
+}
+
+
+<script language="javascript" type="text/javascript">
+    $(document).ready(function () {
+        $("#printorder").hide();
+        $('#btnprint').click(function () {
+
+            //Get the HTML of div
+            var divElements = document.getElementById("printorder").innerHTML;
+
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+                "<html><head><title></title></head><body>" +
+                divElements + "</body>";
+
+            //Print Page
+            window.print();
+
+            //Restore orignal HTML
+            document.body.innerHTML = oldPage;
+        });
+    });
+</script>
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">
+                Sales Report
+                <button type="button" class="btn btn-success pull-right" id="btnprint">Print</button>
+            </div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th> Particular </th>
+                            <th>HSN Code</th>
+                            <th> Quantity </th>
+                            <th> Quantity (KG) </th>
+                            <th> Net Sales Value </th>
+                            <th> CGST</th>
+                            <th> SGST</th>
+                            <th> Gross Amount </th>
+
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @{ var x = Model.listProductWithVat5.GroupBy(g => g.VatPercentage).ToList(); }
+
+                        @foreach (var item1 in x)
+                        {
+                            var prod = Model.listProductWithVat5.Where(r => r.VatPercentage == item1.FirstOrDefault().VatPercentage).ToList();
+                            <tr>
+                                <td colspan="8"><b>Product Taxable Sales : GST @item1.FirstOrDefault().VatPercentage</b> </td>
+
+                            </tr>
+                            decimal? proTot = 0;
+                            foreach (var item in prod)
+                            {
+
+                                <tr>
+                                    <td>@item.ProductName @item.PackSize @item.UnitDesciption</td>
+                                    <td>@item.Hsn_Code</td>
+                                    <td>@item.Quantity</td>
+                                    @if (item.UnitConver == "ml")
+                                    {
+                                        <td>@((item.PackSize * item.Quantity) / 1000)</td>
+                                        proTot = proTot + ((item.PackSize * item.Quantity) / 1000);
+
+
+                                    }
+                                    else if (item.UnitConver == "gm")
+                                    {
+                                        <td>@((item.PackSize * item.Quantity) / 1000)</td>
+                                        proTot = proTot + ((item.PackSize * item.Quantity) / 1000);
+
+                                    }
+                                    else
+                                    {
+                                        <td>@item.Quantity</td>
+                                        proTot = proTot + item.Quantity;
+
+                                    }
+                                    <td>@item.SaleValue</td>
+                                    <td>@(item.VatValue / 2)</td>
+                                    <td>@(item.VatValue / 2)</td>
+                                    <td>@item.GrossValue</td>
+
+                                </tr>
+
+                            }
+
+
+                            <tr>
+                                <td>Total</td>
+                                <td></td>
+                                <td>@prod.Sum(s => s.Quantity)</td>
+                                <td>@proTot</td>
+                                <td>@prod.Sum(s => s.SaleValue)</td>
+                                <td>@(prod.Sum(s => s.VatValue) / 2)</td>
+                                <td>@(prod.Sum(s => s.VatValue) / 2)</td>
+                                <td>@prod.Sum(s => s.GrossValue)</td>
+
+
+                            </tr>
+
+                            grosTot = grosTot + proTot;
+                        }
+
+
+                        @*=================================ICE CREAM IMPLEMENTATION============================*@
+
+                        @{ var ice = Model.listIceCreamWithGST.GroupBy(g => g.VatPercentage).ToList();}
+
+                        @foreach (var item1 in ice)
+                        {
+                            var prod = Model.listIceCreamWithGST.Where(r => r.VatPercentage == item1.FirstOrDefault().VatPercentage).ToList();
+                            <tr>
+                                <td colspan="7"><b>Product Taxable Sales : GST @item1.FirstOrDefault().VatPercentage</b> </td>
+
+                            </tr>
+
+                            foreach (var item in prod)
+                            {
+                                <tr>
+                                    <td>@item.ProductName @item.PackSize @item.UnitDesciption</td>
+                                    <td>@item.Hsn_Code</td>
+                                    <td>@item.Quantity</td>
+                                    <td></td>
+                                    <td>@item.SaleValue</td>
+                                    <td>@(item.VatValue / 2)</td>
+                                    <td>@(item.VatValue / 2)</td>
+                                    <td>@item.GrossValue</td>
+
+                                </tr>
+
+                            }
+
+
+                            <tr>
+                                <td>Total</td>
+                                <td></td>
+                                <td>@prod.Sum(s => s.Quantity)</td>
+                                <td></td>
+                                <td>@prod.Sum(s => s.SaleValue)</td>
+                                <td>@(prod.Sum(s => s.VatValue) / 2)</td>
+                                <td>@(prod.Sum(s => s.VatValue) / 2)</td>
+                                <td>@prod.Sum(s => s.GrossValue)</td>
+
+                            </tr>
+                        }
+
+
+                        @*=======================================================================================*@
+                        <tr>
+                            <td colspan="8"><b>Milk Non Taxable Sales </b> </td>
+
+                        </tr>
+                        @foreach (var item3 in Model.listNonTaxMilk)
+                        {
+                            <tr>
+                                <td>@item3.MilkType </td>
+                                <td>@item3.Hsn_Code</td>
+                                <td>@item3.Quantity</td>
+
+                                <td>@(item3.Quantity / 1000)</td>
+                                <td>@item3.SaleValue</td>
+                                <td>@(item3.VatValue / 2)</td>
+                                <td>@(item3.VatValue / 2)</td>
+                                <td>@item3.GrossValue</td>
+
+                            </tr>
+
+                        }
+
+                        <tr>
+                            <td>Total</td>
+                            <td></td>
+                            <td>@Model.listNonTaxMilk.Sum(s => s.Quantity)</td>
+
+                            <td>@(Model.listNonTaxMilk.Sum(s => s.Quantity) / 1000)</td>
+                            <td>@Model.listNonTaxMilk.Sum(s => s.SaleValue)</td>
+                            <td>@(Model.listNonTaxMilk.Sum(s => s.VatValue) / 2)</td>
+                            <td>@(Model.listNonTaxMilk.Sum(s => s.VatValue) / 2)</td>
+                            <td>@Model.listNonTaxMilk.Sum(s => s.GrossValue)</td>
+
+                        </tr>
+
+                        @{ grosTot = grosTot + (Model.listNonTaxMilk.Sum(s => s.Quantity) / 1000); }
+                        <tr>
+                            <td><b>Grand Total </b> </td>
+                            <td></td>
+                            <td>@Model.Quantity</td>
+                            <td>@grosTot</td>
+                            <td>@Model.SaleValue</td>
+                            <td>@(Model.VatValue / 2)</td>
+                            <td>@(Model.VatValue / 2)</td>
+                            <td>@Model.GrossValue</td>
+                        </tr>
+
+
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+
+<div class="row-fluid" id="printorder">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Zone</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Sales Report &nbsp; &nbsp; Area : @ViewBag.Area </div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date From :@ViewBag.FromDate &nbsp;&nbsp; Date To : @ViewBag.ToDate</div>
+            <div class="col-md-12">
+                <div>
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Particular </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> HSN COde </th>
+
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Quantity </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Quantity (KG) </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Net Sales Value </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> CGST Amount </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> SGST Amount </th>
+
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Gross Amount </th>
+
+
+                            </tr>
+                        </thead>
+
+
+
+
+                        <tbody>
+
+                            @foreach (var item1 in x)
+                            {
+                                var prod = Model.listProductWithVat5.Where(r => r.VatPercentage == item1.FirstOrDefault().VatPercentage).ToList();
+                                <tr>
+                                    <td colspan="8" style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"><b>Product Taxable Sales : GST @item1.FirstOrDefault().VatPercentage</b> </td>
+                                </tr>
+                                decimal? proTot1 = 0;
+                                foreach (var item in prod)
+                                {
+
+                                    <tr>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.ProductName @item.PackSize @item.UnitDesciption</td>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Hsn_Code</td>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Quantity</td>
+                                        @if (item.UnitConver == "ml")
+                                        {
+                                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@((item.PackSize * item.Quantity) / 1000)</td>
+                                            proTot1 = proTot1 + ((item.PackSize * item.Quantity) / 1000);
+
+
+                                        }
+                                        else if (item.UnitConver == "gm")
+                                        {
+                                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@((item.PackSize * item.Quantity) / 1000)</td>
+                                            proTot1 = proTot1 + ((item.PackSize * item.Quantity) / 1000);
+
+                                        }
+                                        else
+                                        {
+                                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Quantity</td>
+                                            proTot1 = proTot1 + item.Quantity;
+
+                                        }
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.SaleValue</td>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(item.VatValue / 2)</td>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(item.VatValue / 2)</td>
+
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.GrossValue</td>
+
+                                    </tr>
+
+                                }
+
+
+                                <tr>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">Total</td>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"></td>
+
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@prod.Sum(s => s.Quantity)</td>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@proTot1</td>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@prod.Sum(s => s.SaleValue)</td>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(prod.Sum(s => s.VatValue) / 2)</td>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(prod.Sum(s => s.VatValue) / 2)</td>
+
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@prod.Sum(s => s.GrossValue)</td>
+
+                                </tr>
+                            }
+
+
+                            @*==================================IMPLEMENTATION FOR ICECREAM==================*@
+
+                            @foreach (var item1 in ice)
+                            {
+                                var prod = Model.listIceCreamWithGST.Where(r => r.VatPercentage == item1.FirstOrDefault().VatPercentage).ToList();
+                                <tr>
+                                    <td colspan="8" style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"><b>Product Taxable Sales : GST @item1.FirstOrDefault().VatPercentage</b> </td>
+                                </tr>
+
+                                foreach (var item in prod)
+                                {
+                                    <tr>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.ProductName @item.PackSize @item.UnitDesciption</td>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Hsn_Code</td>
+
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Quantity</td>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"></td>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.SaleValue</td>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(item.VatValue / 2)</td>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(item.VatValue / 2)</td>
+
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.GrossValue</td>
+
+                                    </tr>
+
+                                }
+
+
+                                <tr>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">Total</td>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"></td>
+
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@prod.Sum(s => s.Quantity)</td>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"></td>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@prod.Sum(s => s.SaleValue)</td>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(prod.Sum(s => s.VatValue) / 2)</td>
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(prod.Sum(s => s.VatValue) / 2)</td>
+
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@prod.Sum(s => s.GrossValue)</td>
+
+                                </tr>
+                            }
+
+
+
+
+
+
+                            @*=================================================================*@
+
+
+
+                            <tr>
+                                <td colspan="8" style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"><b>Milk Non Taxable Sales </b> </td>
+                            </tr>
+                            @foreach (var item3 in Model.listNonTaxMilk)
+                            {
+                        <tr>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item3.MilkType </td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item3.Hsn_Code</td>
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item3.Quantity</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(item3.Quantity / 1000)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item3.SaleValue</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(item3.VatValue / 2)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(item3.VatValue / 2)</td>
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item3.GrossValue</td>
+
+                        </tr>
+
+                            }
+
+                        <tr>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">Total</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"></td>
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.listNonTaxMilk.Sum(s => s.Quantity)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Model.listNonTaxMilk.Sum(s => s.Quantity) / 1000)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.listNonTaxMilk.Sum(s => s.SaleValue)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Model.listNonTaxMilk.Sum(s => s.VatValue) / 2)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Model.listNonTaxMilk.Sum(s => s.VatValue) / 2)</td>
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.listNonTaxMilk.Sum(s => s.GrossValue)</td>
+
+                        </tr>
+
+                        <tr>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"><b>Grand Total </b> </td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"></td>
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.Quantity</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@grosTot</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.SaleValue</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Model.VatValue / 2)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Model.VatValue / 2)</td>
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.GrossValue</td>
+                        </tr>
+
+
+
+
+
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

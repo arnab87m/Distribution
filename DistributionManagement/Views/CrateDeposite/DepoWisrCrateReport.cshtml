@@ -1,0 +1,95 @@
+﻿@model DistributionManagement.Models.CrateDepositeModelView
+
+@{
+    ViewBag.Title = "Retailer Ledger";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    // Layout = null;
+    long? closingCrate = 0;
+    int SlNo = 0;
+
+}
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+
+        $('#PDF').click(function () {
+            var fromdate = $(".dtFrm").val();
+            var todate = $(".dtTo").val();
+            var Party = $(".party").val();
+            var depo = $(".depo").val();
+           
+            window.location.href = "/CrateDeposite/DateWiseCrateDeposite_PDFLink?dateFrom=" + fromdate + "&&dateTo=" + todate + "&&partyId=" + Party + "&&depoId=" + depo;
+        });
+    });
+</script>
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Crate Deposite Report Date Wise    <button type="button" class="btn btn-success pull-right" id="PDF">PDF</button></div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th> Date </th>
+                            <th>Opening Crate </th>
+                            <th> Receive Crate </th>
+                            <th> Return Crate </th>
+                            <th> Day(+/-) </th>
+                            <th> Closing Crate </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+                        @foreach (var item in Model.crateDepositeList)
+                        {
+                            SlNo=SlNo+1;
+                            @Html.HiddenFor(m => item.PartyId, new { @class="party"})
+                            @Html.HiddenFor(m => item.DepoId, new { @class = "depo" })
+                            @Html.HiddenFor(m => item.DateFrom, new { @class = "dtFrm" })
+                            @Html.HiddenFor(m => item.DateTo, new { @class = "dtTo" })
+                            if (SlNo==1)
+                            { 
+                            <tr>
+                                
+                                <td>@item.Date</td>
+                                <td>@Model.FinalOpeningCrate</td>
+                                <td>@item.ReceiveCrate</td>
+                                <td>@item.DepositeCrate</td>
+                                <td>@item.Day</td>
+                                <td>@(Model.FinalOpeningCrate + item.Day)</td>
+                            </tr>
+                                closingCrate = (Model.FinalOpeningCrate + item.Day);
+                            }
+                            else
+                            { 
+                            <tr>
+
+                                <td>@item.Date</td>
+                                <td>@closingCrate</td>
+                                <td>@item.ReceiveCrate</td>
+                                <td>@item.DepositeCrate</td>
+                                <td>@item.Day</td>
+                                <td>@(closingCrate + item.Day)</td>
+                            </tr>
+                                closingCrate = (closingCrate + item.Day);
+                            }
+                            SlNo++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

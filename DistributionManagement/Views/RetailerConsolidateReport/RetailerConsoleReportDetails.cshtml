@@ -1,0 +1,67 @@
+﻿@model DistributionManagement.Models.RetailerLedgerModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Retailer Ledger";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Retailer Consolidate Report </div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Date</th>
+                            <th> Milk Demand </th>
+                            <th> Product Demand </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.retailerLedgerList)
+                        {
+
+                            slNo = slNo + 1;
+                            decimal? open = Model.OpeningBalanceFinal;
+                            <tr>
+                                <td>@slNo</td>
+                                <td>@item.Date</td>
+                                <td>@(item.MilkMorningDemand + item.MilkeveningDemand)</td>
+                                <td>@item.ProductDemand</td>
+
+                            </tr>
+                        }
+
+                        <tr>
+                            <td colspan="2">Total</td>
+                            <td>@(Model.retailerLedgerList.Sum(s => s.MilkeveningDemand) + Model.retailerLedgerList.Sum(s => s.MilkMorningDemand))</td>
+                            <td>@Model.retailerLedgerList.Sum(s => s.ProductDemand)</td>
+                        </tr>
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

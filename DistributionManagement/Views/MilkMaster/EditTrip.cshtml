@@ -1,0 +1,108 @@
+﻿@model DistributionManagement.Models.Trip_MSTR
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Trip</title>
+    <!-- Bootstrap -->
+
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+    </style>
+
+
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row-fluid">
+            <!--/span-->
+
+
+
+            <div class="span12" id="content">
+                @using (Html.BeginForm("EditTrip", "MilkMaster", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                    @Html.ValidationSummary(true)
+                    <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Edit Trip
+                                    </h3>
+                                </div>
+                                <div class="pull-right">
+                                    <button type="submit" class="btn btn-primary">
+                                        Update Trip
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="block-content collapse in">
+                                <div class="span4">
+
+                                    <fieldset>
+                                        @Html.HiddenFor(m=>m.AreaId)
+                              
+                                        <div class="control-group">
+                                            <label class="control-label">Trip Code<span class="required">*</span></label>
+                                            <div class="controls">
+                                                @Html.TextBoxFor(m => m.TripId, new { @class = "input-xlarge" })
+                                                @Html.ValidationMessageFor(model => model.TripId)
+
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                </div>
+                                <div class="span4">
+
+                                    <fieldset>
+                                        <div class="control-group">
+                                            <label class="control-label" for="focusedInput">
+                                                Description
+                                            </label>
+                                            <div class="controls">
+                                                @Html.TextAreaFor(m => m.TripDescription, new { @class = "input-xlarge" })
+
+                                                @*<input class="input-xlarge focused" id="focusedInput" type="text" >*@
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                </div>
+                                <div class="span4">
+
+                                    <fieldset>
+                                        <div class="control-group">
+                                            <label class="control-label" for="optionsCheckbox2">
+                                                Is Active
+                                            </label>
+                                            <div class="controls">
+                                                <label>
+                                                    @Html.CheckBoxFor(model => model.IsActive, new { @class = "form-control" })
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
+

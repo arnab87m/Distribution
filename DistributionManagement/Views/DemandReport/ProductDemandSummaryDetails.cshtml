@@ -1,0 +1,196 @@
+﻿@model IEnumerable<DistributionManagement.Models.DailyProductDemandModelView>
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "DailyProductDemandDetails";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    int slNo1 = 0;
+    decimal? crate = 0;
+}
+
+
+<script language="javascript" type="text/javascript">
+    $(document).ready(function () {
+        $("#printorder1").hide();
+        $('#btnprint').click(function () {
+
+            //Get the HTML of div
+            var divElements = document.getElementById("printorder1").innerHTML;
+
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+              "<html><head><title></title></head><body>" +
+              divElements + "</body>";
+
+            //Print Page
+            window.print();
+
+            //Restore orignal HTML
+            document.body.innerHTML = oldPage;
+        });
+    });
+</script>
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">
+                Daily Product Demand Details
+                <button type="button" class="btn btn-success pull-right" id="btnprint">Print</button>
+            </div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Particular</th>
+                            <th width="250px">
+                                <table border="0" class="chompa">
+                                    <tr>
+                                        <th width="150px">Item</th>
+                                        <th width="100px">Demand</th>
+                                    </tr>
+                                </table>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            slNo = slNo + 1;
+                            <tr class="odd gradeX">
+                                <td>
+                                    @slNo
+                                </td>
+                                <td>
+                                    @("Zone- " + item.Zone) @*+"Route- " + item.Route + ", Trip-" + item.Trip*@
+                                    <br />
+                                    @("Route- " + item.Route)
+                                    <br />
+                                    @("Trip- " + item.Trip)
+                                </td>
+                                <td width="250px">
+                                    @foreach (var fd in item.productDemandList)
+                                    {
+                                        <table id="#example5" class="chompa table-bordered">
+
+
+                                            <tr>
+                                                <td width="150px">
+                                                    @(fd.ProductName + " " + fd.PackSize + " " + fd.PackUnit)
+                                                </td>
+                                              
+                                                <td width="100px" align="right">
+                                                    @Html.DisplayFor(modelItem => fd.Quantity)
+                                                </td>
+
+                                            </tr>
+
+                                        </table>
+                                    }
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+<div class="row-fluid" id="printorder1">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Area</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Daily Product Demand Details</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date :@ViewBag.FromDate </div>
+
+            <div>
+                <table>
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th style="width:2%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Sl No</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Particular</th>
+                            <th width="250px" style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">
+                                <table border="0" class="chompa">
+                                    <tr>
+                                        <th width="150px">Item</th>
+                                        <th width="100px">Demand</th>
+                                    </tr>
+                                </table>
+                            </th>
+                       
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            slNo1 = slNo1 + 1;
+                            <tr class="odd gradeX">
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                    @slNo1
+                                </td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                    @("Zone- " + item.Zone)
+                                    <br />
+                                    @("Route- " + item.Route)
+                                    <br />
+                                    @("Trip- " + item.Trip)
+                                </td>
+                                <td width="250px" style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                    @foreach (var fd in item.productDemandList)
+                                    {
+                                        <table id="#example5" class="chompa table-bordered">
+
+
+                                            <tr>
+                                                <td width="150px">
+                                                    @(fd.ProductName + " " + fd.PackSize + " " + fd.PackUnit)
+                                                </td>
+                                             
+                                                <td width="100px" align="right">
+                                                    @Html.DisplayFor(modelItem => fd.Quantity)
+                                                </td>
+
+                                            </tr>
+
+                                        </table>
+                                    }
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+
+             
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+
+

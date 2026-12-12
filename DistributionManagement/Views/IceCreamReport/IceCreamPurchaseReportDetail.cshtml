@@ -1,0 +1,102 @@
+﻿@model DistributionManagement.Models.ProductSalesReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Product Purchase Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    int chk = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Ice Cream Purchase Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Date</th>
+                            @*<th> Milk Sales </th>*@
+                            @foreach (var item in Model.salesVat)
+                            {
+                                <th> Amount (@item.vatPer) </th>
+                                <th> GST (@item.vatPer) </th>
+                            }
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.dateWiseSalesList.GroupBy(g => g.DateTime))
+                        {
+
+                            slNo = slNo + 1;
+                            <tr>
+                                <td>@slNo</td>
+                                <td>@item.FirstOrDefault().Date</td>
+                                @*<td>@Model.milkList.Where(r => r.DateTime == item.Key).Select(s => s.MilkSaleValue).FirstOrDefault()</td>*@
+                                @{
+
+                            var list = Model.dateWiseSalesList.Where(r => r.DateTime == item.Key).ToList();
+                                }
+
+                                @foreach (var item2 in Model.salesVat)
+                                {
+                                    chk = 0;
+                                    foreach (var item1 in list)
+                                    {
+                                        if (item1.VatPercentage == item2.vatPer)
+                                        {
+                                            <td>@item1.Amount</td>
+                                            <td>@item1.Amount4Vat</td>
+                                            chk++;
+                                        }
+
+                                    }
+
+                                    if (chk == 0)
+                                    {
+                                        <td>0</td>
+                                        <td>0</td>
+                                    }
+                                }
+
+                                <td>@(item.Sum(s => s.Amount) + item.Sum(s => s.Amount4Vat))</td>
+
+                            </tr>
+                        }
+
+                        <tr>
+
+                            <td colspan="2"><b>Total</b></td>
+                            @foreach (var item2 in Model.salesVat)
+                            {
+                                var x = Model.dateWiseSalesList.Where(r => r.VatPercentage == item2.vatPer).ToList();
+                                <td>@x.Sum(s => s.Amount)</td>
+                                <td>@x.Sum(s => s.Amount4Vat)</td>
+                            }
+
+                            <td>@(Model.dateWiseSalesList.Sum(s => s.Amount) + Model.dateWiseSalesList.Sum(s => s.Amount4Vat))</td>
+                        </tr>
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

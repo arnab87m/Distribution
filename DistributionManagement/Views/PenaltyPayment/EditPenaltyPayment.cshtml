@@ -1,0 +1,128 @@
+﻿@model DistributionManagement.Models.PartyPayment_Penalty
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Party Payment</title>
+    <!-- Bootstrap -->
+    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <script src="~/vendors/bootstrap-datepicker.js"></script>
+
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+    </style>
+
+
+
+    <script type="text/javascript">
+    $(document).ready(function () {
+        $(".datepicker").datepicker();
+
+    });
+
+    </script>
+
+
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+            <!--/span-->
+            <div class="span12" id="content">
+
+                @using (Html.BeginForm("EditPenaltyPayment", "PenaltyPayment", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                    @Html.ValidationSummary(true)
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Edit Penalty Payment
+                                    </h3>
+                                </div>
+                                <div class="pull-right">
+                                    <button type="submit" class="btn btn-primary">
+                                        Update changes
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+                                    @Html.HiddenFor(Model => Model.CreatedOn)
+                                    @Html.HiddenFor(Model => Model.AreaId)
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                            Party Code<span class="required">*</span>
+                                        </label>
+                                        <div class="controls">
+                                            @Html.DropDownListFor(model => model.PartyId, new SelectList(ViewBag.party, "Id", "Name"), "----Select----", new { @class = "input-xlarge" })
+
+                                            @Html.ValidationMessageFor(model => model.PartyId)
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                            Date<span class="required">*</span>
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.Date, new { @class = "input-xlarge datepicker" })
+                                            @Html.ValidationMessageFor(model => model.Date)
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                            Penalty Amount<span class="required">*</span>
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(model => model.Penalty, new { @class = "input-xlarge" })
+                                            @Html.ValidationMessageFor(model => model.Penalty)
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                            Ch./Mr. No<span class="required">*</span>
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.ChallanNo, new { @class = "input-xlarge" })
+                                            @Html.ValidationMessageFor(model => model.ChallanNo)
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</body>
+</html>

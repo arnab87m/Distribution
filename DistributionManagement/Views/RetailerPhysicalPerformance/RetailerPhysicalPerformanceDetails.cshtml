@@ -1,0 +1,60 @@
+﻿@model DistributionManagement.Models.RetailerPhysicalSalesReportModelView
+
+@{
+    ViewBag.Title = "Sale Purchase Comparison Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Area Average Sales Statement</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th> Retailer Name </th>
+                            <th> Milk (Lt.)</th>
+                            <th> Avg Milk Sales </th>
+                            <th> Product (K.G.) </th>
+                            <th> Avg Product Sales</th>
+                            <th> Value</th>
+                            <th> Avg.</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+                        @foreach (var item in Model.listSalesReport)
+                        {
+                        <tr>
+                            <td>@item.RetailerName</td>
+                            <td>@item.MilkSales</td>
+                            <td>@item.AvgMilkSales</td>
+                            <td>@item.ProductSales</td>
+                            <td>@item.AvgProductSales</td>
+                            <td>@item.TotalAmount</td>
+                            <td>@item.AvgAmount</td>
+                        </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

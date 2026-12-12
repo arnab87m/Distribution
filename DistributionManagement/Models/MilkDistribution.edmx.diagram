@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="23c5f3eceb16452cba304b4b322fa627" Name="Diagram1" ZoomLevel="85" >
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemand_Bank_MSTR1" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Bank_MSTR" Width="1.5" PointX="0.75" PointY="53.125" />
+        <EntityTypeShape EntityType="sinhamarketingModel.BasicProduct_MSTR" Width="1.5" PointX="12" PointY="58" />
+        <EntityTypeShape EntityType="sinhamarketingModel.CrateDeposite" Width="1.5" PointX="8.25" PointY="61.625" />
+        <EntityTypeShape EntityType="sinhamarketingModel.CreditLimitAction" Width="1.5" PointX="6.75" PointY="19.625" />
+        <EntityTypeShape EntityType="sinhamarketingModel.CreditLimitAction_Product" Width="1.5" PointX="3.75" PointY="19.625" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Depo_MSTR" Width="1.5" PointX="3.75" PointY="29.125" />
+        <EntityTypeShape EntityType="sinhamarketingModel.DepoRate_MSTR" Width="1.5" PointX="6" PointY="37.375" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Edit_Setting" Width="1.5" PointX="2.75" PointY="5.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.FinancualYear_MSTR" Width="1.5" PointX="4.75" PointY="5.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.FYear_OpeningBalance" Width="1.5" PointX="8.25" PointY="43" />
+        <EntityTypeShape EntityType="sinhamarketingModel.IceCreamDemand" Width="1.5" PointX="14.25" PointY="41.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.IceCreamDemandDetail" Width="1.5" PointX="16.5" PointY="42.875" />
+        <EntityTypeShape EntityType="sinhamarketingModel.IceCreamOpeningStock" Width="1.5" PointX="16.5" PointY="27.125" />
+        <EntityTypeShape EntityType="sinhamarketingModel.IceCreamProduct" Width="1.5" PointX="14.25" PointY="25.375" />
+        <EntityTypeShape EntityType="sinhamarketingModel.IceCreamPurchase" Width="1.5" PointX="5.25" PointY="56.875" />
+        <EntityTypeShape EntityType="sinhamarketingModel.IceCreamPurchaseDetail" Width="1.5" PointX="7.5" PointY="57.5" />
+        <EntityTypeShape EntityType="sinhamarketingModel.IceCreamType_MSTR" Width="1.5" PointX="12" PointY="30.875" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Menu_MSTR" Width="1.5" PointX="3" PointY="1.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.MenuAccessUser" Width="1.5" PointX="5.25" PointY="1" />
+        <EntityTypeShape EntityType="sinhamarketingModel.MenuHeader_MSTR" Width="1.5" PointX="0.75" PointY="2.125" />
+        <EntityTypeShape EntityType="sinhamarketingModel.MilkDemand" Width="1.5" PointX="8.25" PointY="36.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.MilkDemand_Tracker" Width="1.5" PointX="11.25" PointY="34.625" />
+        <EntityTypeShape EntityType="sinhamarketingModel.MilkDemandDetail" Width="1.5" PointX="16.5" PointY="38" />
+        <EntityTypeShape EntityType="sinhamarketingModel.MilkDemandDetail_Tracker" Width="1.5" PointX="13.5" PointY="36" />
+        <EntityTypeShape EntityType="sinhamarketingModel.MilkPurchase" Width="1.5" PointX="8.25" PointY="49.875" />
+        <EntityTypeShape EntityType="sinhamarketingModel.MilkPurchaseDetail" Width="1.5" PointX="10.5" PointY="49.25" />
+        <EntityTypeShape EntityType="sinhamarketingModel.MilkSalesRate_MSTR" Width="1.5" PointX="6" PointY="42.375" />
+        <EntityTypeShape EntityType="sinhamarketingModel.MilkType_MSTR" Width="1.5" PointX="3.75" PointY="34.25" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Notification" Width="1.5" PointX="6.75" PointY="5.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.OpeningBalance" Width="1.5" PointX="5.25" PointY="71" />
+        <EntityTypeShape EntityType="sinhamarketingModel.OperationArea_MSTR" Width="1.5" PointX="1.5" PointY="32.25" />
+        <EntityTypeShape EntityType="sinhamarketingModel.PackUnit_MSTR" Width="1.5" PointX="12" PointY="27" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Party_MSTR" Width="1.5" PointX="3" PointY="58" />
+        <EntityTypeShape EntityType="sinhamarketingModel.PartyPayment_Penalty" Width="1.5" PointX="5.25" PointY="66.375" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Product_MSTR" Width="1.5" PointX="14.25" PointY="56.25" />
+        <EntityTypeShape EntityType="sinhamarketingModel.ProductDemand" Width="1.5" PointX="13.25" PointY="48.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.ProductDemand_Tracker" Width="1.5" PointX="11.25" PointY="41.625" />
+        <EntityTypeShape EntityType="sinhamarketingModel.ProductDemandDetail" Width="1.5" PointX="15.5" PointY="51.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.ProductDemandDetails_Tracker" Width="1.5" PointX="16.5" PointY="46.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.ProductOpeningStock" Width="1.5" PointX="16.5" PointY="61.625" />
+        <EntityTypeShape EntityType="sinhamarketingModel.ProductPurchase" Width="1.5" PointX="5.25" PointY="51.875" />
+        <EntityTypeShape EntityType="sinhamarketingModel.ProductPurchaseDetail" Width="1.5" PointX="10.5" PointY="52.5" />
+        <EntityTypeShape EntityType="sinhamarketingModel.ProductRate_MSTR" Width="1.5" PointX="7.75" PointY="0.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.ProductStockTrace" Width="1.5" PointX="14.25" PointY="64" />
+        <EntityTypeShape EntityType="sinhamarketingModel.ProductStockTraceDetail" Width="1.5" PointX="16.5" PointY="58" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Retailer_MSTR" Width="1.5" PointX="3" PointY="39.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.RetailerDiscount" Width="1.5" PointX="5.25" PointY="75.25" />
+        <EntityTypeShape EntityType="sinhamarketingModel.RetailerOpeningBalance" Width="1.5" PointX="5.25" PointY="79.5" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Role_MSTR" Width="1.5" PointX="0.75" PointY="6.125" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Route_MSTR" Width="1.5" PointX="0.75" PointY="37.625" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Setting" Width="1.5" PointX="8.75" PointY="5.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.sysdiagram" Width="1.5" PointX="9.75" PointY="0.75" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Trip_MSTR" Width="1.5" PointX="0.75" PointY="48.125" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Unit_MSTR" Width="1.5" PointX="12" PointY="23.125" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Users_MSTR" Width="1.5" PointX="3.75" PointY="13.875" />
+        <EntityTypeShape EntityType="sinhamarketingModel.Zone_MSTR" Width="1.5" PointX="0.75" PointY="42.125" />
+        <AssociationConnector Association="sinhamarketingModel.FK_IceCreamDemand_Bank_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemand_Bank_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemand_Tracker_Bank_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductDemand_Bank_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductDemand_Tracker_Bank_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Retailer_MSTR_Bank_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Product_MSTR_BasicProduct_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_CrateDeposite_Depo_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_CrateDeposite_Party_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_CreditLimitAction_OperationArea_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_CreditLimitAction_Role_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_CreditLimitAction_Product_OperationArea_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_CreditLimitAction_Product_Role_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_DepoRate_MSTR_Depo_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkPurchase_Depo_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_DepoRate_MSTR_MilkType_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_DepoRate_MSTR_Zone_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_FYear_OpeningBalance_OperationArea_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_FYear_OpeningBalance_Retailer_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_IceCreamDemand_Retailer_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_IceCreamDemandDetails_IceCreamDemand" />
+        <AssociationConnector Association="sinhamarketingModel.FK_IceCreamDemandDetails_IceCreamProduct" />
+        <AssociationConnector Association="sinhamarketingModel.FK_IceCreamOpeningStock_IceCreamProduct" />
+        <AssociationConnector Association="sinhamarketingModel.FK_IceCreamProduct_IceCreamType_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_IceCreamProduct_PackUnit_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_IceCreamProduct_Unit_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_IceCreamPurchaseDetails_IceCreamProduct" />
+        <AssociationConnector Association="sinhamarketingModel.FK_IceCreamPurchase_Party_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_IceCreamPurchaseDetails_IceCreamPurchase" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Menu_MSTR_MenuHeader_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MenuAccessUser_Menu_MSTR1" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemand_Retailer_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemand_Trip_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemandDetail_MilkDemand" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemand_Tracker_Retailer_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemand_Tracker_Trip_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemandDetrail_Tracker_MilkDemand_Tracker" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemandDetail_MilkType_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemandDetail_Trip_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemandDetrail_Tracker_MilkType_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkDemandDetrail_Tracker_Trip_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkPurchase_Party_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkPurchase_Zone_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkPurchaseDetails_MilkPurchase" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkPurchaseDetails_MilkType_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkSalesRate_MSTR_MilkType_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkSalesRate_MSTR_Zone_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_MilkSalesRate_MSTR_Zone_MSTR1" />
+        <AssociationConnector Association="sinhamarketingModel.FK_OpeningBalance_Party_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Trip_MSTR_OperationArea_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Users_MSTR_OperationArea_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Product_MSTR_PackUnit_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Party_MSTR_Zone_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_PartyPayment_Penalty_Party_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductPurchase_Party_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Product_MSTR_Unit_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductDemandDetails_Product_MSTR1" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductDemandDetails_Tracker_Product_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductOpeningStock_Product_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductPurchaseDetails_Product_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductStockTraceDetail_Product_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductDemand_Retailer_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductDemandDetails_ProductDemand1" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductDemand_Tracker_Retailer_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductDemandDetails_Tracker_ProductDemand_Tracker" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductDemandDetails_Trip_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductDemandDetails_Tracker_Trip_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductPurchaseDetails_ProductPurchase" />
+        <AssociationConnector Association="sinhamarketingModel.FK_ProductStockTraceDetail_ProductStockTraceDetail" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Retailer_MSTR_Route_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Retailer_MSTR_Route_MSTR1" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Retailer_MSTR_Route_MSTR2" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Retailer_MSTR_Trip_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Retailer_MSTR_Zone_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_RetailerDiscount_Retailer_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_RetailerOpeningBalance_Retailer_MSTR" />
+        <AssociationConnector Association="sinhamarketingModel.FK_Users_MSTR_Role_MSTR" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

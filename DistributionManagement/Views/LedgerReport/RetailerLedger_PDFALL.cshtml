@@ -1,0 +1,161 @@
+﻿@model IEnumerable<DistributionManagement.Models.RetailerLedgerModelView>
+
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Retailer Ledger";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    // int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+
+<style type="text/css">
+    table {
+        page-break-inside: auto;
+    }
+
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    page-break {
+        display: none;
+    }
+
+
+    page-break {
+        display: block;
+        page-break-before: always;
+    }
+</style>
+
+<style type="text/css">
+    .breakhere {
+        page-break-after: always;
+    }
+</style>
+
+<div class="row-fluid page-break">
+    <!-- block -->
+    <div class="block">
+        @foreach (var item in Model)
+        {
+            int slNo = 0;
+            <div class="wht_pdng block-content collapse in">
+
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Area</div>
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Retailer Ledger Sheet</div>
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Retailer Code : @item.RetailerCode &nbsp; Retailer Name: @item.RetailerName</div>
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date From :@ViewBag.dateFrom &nbsp;&nbsp; Date To : @ViewBag.dateTo</div>
+
+                <div class="table-responsive">
+                    <table class="alag table table-bordered page-break-inside">
+
+                        <thead>
+                            <tr>
+                                @*<th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Sl No</th>*@
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Date</th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Opening Balance </th>
+                                @{var List = item.milkDemandList.GroupBy(g => g.MilkType).OrderBy(g => g.Key);
+                                }
+                                @foreach (var item2 in List)
+                                {
+                                <th style="width:15%; text-align:left; background:#29a364; font-family:inherit; font-size:12px; font-weight: bold; color:#fff; padding:1px 10px;">
+                                    @item2.Key
+                                </th>
+                                }
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Milk Amount </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Product Amount </th>
+                                @*<th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Discount Amount </th>*@
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Deposite Amount </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Closing Amount </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+
+
+
+                            @foreach (var item1 in item.retailerLedgerList)
+                            {
+                                slNo = slNo + 1;
+                                decimal? open = item.OpeningBalanceFinal;
+                                <tr>
+                                    @*<td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@slNo</td>*@
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.Date</td>
+                                    @if (slNo == 1)
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@open</td>
+                                    }
+                                    else
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@oppo</td>
+                                    }
+
+                                    @{var zonewise = item.milkDemandList.Where(r => r.Date == item1.Date).OrderBy(d => d.dateTime).ThenBy(g => g.ShiftType).ThenBy(o => o.MilkType).GroupBy(g => g.MilkType);
+                                        int chk = 0;
+                                    }
+                                    @foreach (var grp1 in List)
+                                    {
+                                        chk = 0;
+
+                                        foreach (var item3 in zonewise)
+                                        {
+                                            if (item3.Key == grp1.Key)
+                                            {
+                                                <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;">@item3.Sum(s => s.MorningDemand)</td>
+                                                chk++;
+
+                                            }
+                                        }
+                                        if (chk == 0)
+                                        {
+                                            <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;">0</td>
+                                        }
+                                    }
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Math.Round(Convert.ToDecimal(item1.MilkAmount),2))</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                    @(Math.Round(Convert.ToDecimal(item1.ProductAmount),2))</td>
+                                    @*<td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.DiscountAmount</td>*@
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Math.Round(Convert.ToDecimal(item1.DepositeAmount),2))</td>
+                                    @if (slNo == 1)
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(open - item1.CalculateBalance)</td>
+                                        oppo = (open - item1.CalculateBalance);
+                                    }
+                                    else
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(oppo - item1.CalculateBalance) </td>
+                                        oppo = (oppo - item1.CalculateBalance);
+                                    }
+
+                                </tr>
+
+                            }
+
+                        <tr>
+                            <td colspan="2" style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"><b>Total</b></td>
+                            <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;" colspan="@List.Count()"></td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Math.Round(Convert.ToDecimal(item.retailerLedgerList.Sum(s => s.MilkAmount)),2))</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Math.Round(Convert.ToDecimal(item.retailerLedgerList.Sum(s => s.ProductAmount)),2))</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Math.Round(Convert.ToDecimal(item.retailerLedgerList.Sum(s => s.DepositeAmount)),2))</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"></td>
+                        </tr>
+
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+                <p class="breakhere"></p>
+            </div>
+        }
+    </div>
+    <!-- /block -->
+</div>

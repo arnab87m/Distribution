@@ -1,0 +1,70 @@
+﻿@model DistributionManagement.Models.ComparisonModelView
+
+@{
+    ViewBag.Title = "Sale Purchase Comparison Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Retailer Wise System Sales Comparison Details</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th> Retailer Name </th>
+                            <th> Previous Milk Avg/Day </th>
+                            <th> Previous Product Avg/Day </th>
+                            <th> Current Milk Avg/Day </th>
+                            <th> Current Product Avg/Day </th>
+                            <th> Trend Milk  </th>
+                            <th> Trend Product  </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+                        @foreach (var item in Model.listSaleComparison)
+                        {
+                            <tr>
+                                <td>@(item.RetailerName)</td>
+                                <td>@item.PreMilkAvg</td>
+                                <td>@item.PreProductAvg</td>
+                                <td>@item.CurMilkAvg</td>
+                                <td>@(item.CurProductAvg)</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.TrendMilkPercent), 2)</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.TrendProductPercent), 2)</td>
+                            </tr>
+                        }
+
+                        <tr>
+                            <td>Grand Total</td>
+                            <td>@Model.AvglistSaleComparison.Sum(s => s.PreMilkAvg)</td>
+                            <td>@Model.AvglistSaleComparison.Sum(s => s.PreProductAvg)</td>
+                            <td>@Model.AvglistSaleComparison.Sum(s => s.CurMilkAvg)</td>
+                            <td>@Model.AvglistSaleComparison.Sum(s => s.CurProductAvg)</td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.AvglistSaleComparison.Sum(s => s.TrendMilkPercent)), 2)</td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.AvglistSaleComparison.Sum(s => s.TrendProductPercent)), 2)</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

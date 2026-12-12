@@ -1,0 +1,145 @@
+﻿@model DistributionManagement.Models.MilkType_MSTR
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+    @*<link href="../../assets/styles.css" rel="stylesheet" type="text/css" />
+
+        <link href="../../vendors/uniform.default.css" rel="stylesheet" type="text/css" />
+        <link href="../../vendors/chosen.min.css" rel="stylesheet" type="text/css" />
+        <link href="../../vendors/wysiwyg/bootstrap-wysihtml5.css" rel="stylesheet" type="text/css" />
+        <script src="../../vendors/jquery-1.9.1.js" type="text/javascript"></script>
+        <script src="../../vendors/jquery.uniform.min.js" type="text/javascript"></script>
+        <script src="../../vendors/chosen.jquery.min.js" type="text/javascript"></script>
+        <script src="../../vendors/wysiwyg/wysihtml5-0.3.0.js" type="text/javascript"></script>
+        <script src="../../vendors/wysiwyg/bootstrap-wysihtml5.js" type="text/javascript"></script>
+         <script src="../../assets/scripts.js" type="text/javascript"></script>
+        <script src="../../vendors/wizard/jquery.bootstrap.wizard.min.js" type="text/javascript"></script>*@
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+    </style>
+
+
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row-fluid">
+            <!--/span-->
+
+
+
+            <div class="span12" id="content">
+                @using (Html.BeginForm("EditMilkType", "MilkMaster", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                    @Html.ValidationSummary(true)
+                    <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Edit Milk Type
+                                    </h3>
+                                </div>
+                                <div class="pull-right">
+                                    <button type="submit" class="btn btn-primary">
+                                        Update Milk Type
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="block-content collapse in">
+                                <div class="span4">
+
+                                    <fieldset>
+                                        @*<div class="control-group">
+                                                <label class="control-label" for="focusedInput">
+                                                    Milk Code</label>
+                                                <div class="controls">
+                                                    <input class="input-xlarge focused" id="focusedInput" type="text" value="This is focused...">
+                                                </div>
+                                            </div>*@
+                                        <div class="control-group">
+                                            <label class="control-label">Milk Code<span class="required">*</span></label>
+                                            <div class="controls">
+                                                @Html.TextBoxFor(m => m.MilkCode, new { @class = "input-xlarge" })
+                                                @Html.ValidationMessageFor(model => model.MilkCode)
+                                                @*<input type="text" name="name" data-required="1" class="input-xlarge" />*@
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                </div>
+                                <div class="span4">
+
+                                    <fieldset>
+                                        <div class="control-group">
+                                            <label class="control-label" for="focusedInput">
+                                                Milk Type
+                                            </label>
+                                            <div class="controls">
+                                                @Html.TextBoxFor(m => m.MilkType, new { @class = "input-xlarge" })
+                                                @Html.ValidationMessageFor(model => model.MilkType)
+                                                @*<input class="input-xlarge focused" id="focusedInput" type="text" >*@
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                </div>
+                           
+                            </div>
+
+
+                            <div class="block-content collapse in">
+                                <div class="span4">
+
+                                    <fieldset>
+                                        <div class="control-group">
+                                            <label class="control-label" for="focusedInput">
+                                                HSN Code
+                                            </label>
+                                            <div class="controls">
+                                                @Html.TextBoxFor(m => m.Hsn_Code, new { @class = "input-xlarge" })
+                                                @Html.ValidationMessageFor(model => model.Hsn_Code)
+                                                @*<input class="input-xlarge focused" id="focusedInput" type="text" >*@
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                </div>
+                                <div class="span4">
+
+                                    <fieldset>
+                                        <div class="control-group">
+                                            <label class="control-label" for="optionsCheckbox2">
+                                                Is Active
+                                            </label>
+                                            <div class="controls">
+                                                <label>
+                                                    @Html.CheckBoxFor(model => model.IsActive, new { @class = "input-xlarge" })
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,637 @@
+﻿@model DistributionManagement.Models.MilkDemandModelView
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+
+    int slNo = 0;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+    @*<script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>*@
+    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <script src="~/vendors/bootstrap-datepicker.js"></script>
+    <script src="~/scripts/jquery-1.7.1.min.js"></script>
+    <script src="~/vendors/jquery-ui-1.10.3.js"></script>
+
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+
+        .ui-autocomplete-loading {
+            background: white url('../../Images/ajax-loader(1).gif') right center no-repeat;
+        }
+    </style>
+
+    <script type="text/javascript">
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        $('#btnsubmit').on("keydown", function (event) {
+            if (event.which == 9) {
+                this.focus();
+                return false;
+            }
+        });
+    });
+
+    </script>
+
+    <script type="text/javascript">
+        var $j = jQuery.noConflict();
+        $j(document).ready(function () {
+            $j("#RetailerCode").autocomplete({
+                source: function (request, response) {
+                    $j.ajax({
+                        url: '/MilkDemand/getRetail',
+                        data: { query: request.term },
+                        dataType: 'json',
+                        type: 'POST',
+                        success: function (data) {
+                            response($.map(data, function (item) {
+
+                                return {
+                                    // value: item.Id,
+                                    label: item.Code
+                                }
+                            }));
+                        }
+                    })
+                },
+                select: function (event, ui) {
+
+                    if (ui.item == null || ui.item == undefined) {
+                        $('#RetailerCode').val('');
+                    }
+                    else {
+
+                        window.location.href = "/MilkDemand/RetailerDetails?code=" + ui.item.label;
+                    }
+                },
+
+                minLength: 1,
+                autoFocus:true
+            });
+
+            $j("#TripName").autocomplete({
+                source: function (request, response) {
+                    $j.ajax({
+                        url: '/MilkDemand/getTrip',
+                        data: { query: request.term },
+                        dataType: 'json',
+                        type: 'POST',
+                        success: function (data) {
+                            response($.map(data, function (item) {
+
+                                return {
+                                    // value: item.Id,
+                                    label: item.Trip
+                                }
+                            }));
+                        }
+                    })
+                },
+                select: function (event, ui) {
+
+                    if (ui.item == null || ui.item == undefined) {
+                        $('#TripName').val('');
+                    }
+                    else {
+
+                        $.get('/MilkDemand/chkTripDetails', { 'query': ui.item.label }, function (data, status) {
+                            if (data == '') {
+                                $('#TripName').val('');
+
+                            }
+                            else {
+                                $('#Trip').val(data.Id);
+                                $('#TripName').val(data.TripCode);
+
+                            }
+                        });
+                    }
+                },
+
+                minLength: 1,
+                autoFocus:true
+            });
+        });
+
+    </script>
+
+    <script type="text/javascript">
+    $(document).ready(function () {
+        $(".bank").show();
+        $(".datepicker").datepicker();
+        //   $(".datepicker").datepicker({ autoclose: true, todayHighlight: true }).datepicker("setDate", new Date());
+
+        $('#RetailerId').on("change", function () {
+            var retailCode = $(this).val();
+
+            window.location.href = "/MilkDemand/RetailerDetails?code=" + retailCode;
+        });
+
+        $("#Deposite").on('keyup', function (event) {
+            var depo = $(this).val();
+            if (depo == '') {
+                depo = 0;
+            }
+          
+           
+         
+            //$(".perOp").val(OpClo.toFixed(2));
+            //var depo = $("#Deposite").val();
+            var opening = $("#OpeningBalance").val();
+           var grand= $("#GrandDemand").val();
+
+           var closing = (parseFloat(depo) + parseFloat(opening)) - parseFloat(grand);
+         
+           var OpClo = parseFloat(closing);
+            $(".perClo").val(OpClo.toFixed(2));
+
+            //$('.mordemand').each(function () {
+            //    $(this).val(0);
+            //});
+
+            //$('.evedemand').each(function () {
+            //    $(this).val(0);
+            //});
+
+            //$('.totalamount').each(function () {
+            //    $(this).val(0);
+            //});
+
+            //$("#GrandDemand").val(0);
+        });
+
+        $('.mordemand').on('keyup', function (event) {
+            var comptd = $(this).closest('td');
+            var comptr = comptd.closest('tr');
+            var demand = $(this).val();
+            if (demand == '') {
+                demand = 0;
+            }
+
+            var evend = comptr.find('.evedemand').val();
+            if (evend == '') {
+                evend = 0;
+            }
+            //var total = comptr.find('.amount').val();
+            var rate = comptr.find('.rate').val();
+            var amountmor = (parseFloat(rate) * parseFloat(demand)).toFixed(2);
+            var amounteven = (parseFloat(rate) * parseFloat(evend)).toFixed(2);
+            var tAmo = (parseFloat(amountmor) + parseFloat(amounteven)).toFixed(2);
+            comptr.find('.totalamount').val(tAmo);
+
+
+            var grandTotal = 0;
+            $('.totalamount').each(function () {
+
+                grandTotal += parseFloat(this.value) || 0;
+            });
+            var depo = $("#Deposite").val();
+            var opening = $("#OpeningBalance").val();
+            var closing = (parseFloat(depo) + parseFloat(opening)).toFixed(2);
+
+            var grand = parseFloat(grandTotal).toFixed(2);
+            $("#GrandDemand").val(grand);
+            var cloTotal = (parseFloat(closing) - parseFloat(grandTotal)).toFixed(2);
+            $("#ClosingBalance").val(cloTotal);
+        });
+
+        $('.evedemand').on('keyup', function (event) {
+            var comptd = $(this).closest('td');
+            var comptr = comptd.closest('tr');
+            var evend = $(this).val();
+            if (evend == '') {
+                evend = 0;
+            }
+
+            var demand = comptr.find('.mordemand').val();
+            if (demand == '') {
+                demand = 0;
+            }
+            //var total = comptr.find('.amount').val();
+            var rate = comptr.find('.rate').val();
+            var amountmor = (parseFloat(rate) * parseFloat(evend));
+            var amounteven = (parseFloat(rate) * parseFloat(demand));
+            var tAmo = (parseFloat(amountmor) + parseFloat(amounteven)).toFixed(2);
+            comptr.find('.totalamount').val(tAmo);
+            var grandTotal = 0;
+            $('.totalamount').each(function () {
+
+                grandTotal += parseFloat(this.value) || 0;
+            });
+            var depo = $("#Deposite").val();
+            var opening = $("#OpeningBalance").val();
+            var closing = (parseFloat(depo) + parseFloat(opening)).toFixed(2);
+
+            var grand = parseFloat(grandTotal).toFixed(2);
+            $("#GrandDemand").val(grand);
+            var cloTotal = (parseFloat(closing) - parseFloat(grandTotal)).toFixed(2);
+            $("#ClosingBalance").val(cloTotal);
+
+        });
+    });
+
+    </script>
+
+
+
+    <script type="text/javascript">
+        var $j = jQuery.noConflict();
+        $j(document).ready(function () {
+            $j("#btnsubmit").click(function () {
+                var retailer = $j("#RetailerCode").val();
+                var trip = $j("#Trip").val();
+                var transac = $j("#BankId").val();
+
+                if (retailer == "") {
+                    messageBox1("Retailer Code Field Can't Be Null");
+                    return false;
+                }
+                if (trip == '') {
+                    messageBox1("Trip Field Can't Be Null");
+                    return false;
+                }
+
+                if (transac == '') {
+                    messageBox1("Please Select Any Transaction");
+                    return false;
+                }
+//                var Deposite = $j("#Deposite").val();
+//                var Gdemand = $j("#GrandDemand").val();
+//                if (Deposite == '' || Deposite == 0) {
+
+//                    if (Gdemand == '' || Gdemand == 0) {
+//                        messageBox1("Please Enter Demand");
+//                        return false;
+//                    }
+
+//                    else {
+//                        $j("#please-wait").show();
+//                        return true;
+//                    }
+//                }
+
+                //$j('<div title="Confirm Box"></div>').dialog({
+                //    open: function (event, ui) {
+                //        $j(this).html("Do You Want To Save?");
+                //    },
+                //    close: function () {
+                //        $j(this).remove();
+                //    },
+                //    resizable: false,
+                //    autoOpen: true,
+                //    height: 150,
+                //    hide: "puff",
+                //    show: "slide",
+                //    //modal: true,
+                //    position: {
+                //        my: "center",
+                //        at: "center"
+                //    },
+                //    buttons: {
+                //        'Yes': function () {
+                //            $j(this).dialog('close');
+                //            //window.location.href = "/MilkMaster/DeleteRetailer?Id=" + id; //+ "&&Id=" + id;
+                //            $.post('MilkDemand/CreateMilkDemand');
+
+                //        },
+                //        'No': function () {
+                //            $j(this).dialog('close');
+                //            // $.post('url/theOtherValueYouWantToPAss');
+                //        }
+                //    }
+                //});
+
+            });
+
+
+
+            function messageBox1(str) {
+                $j("<div>" + str + "</div>").dialog({
+                    resizable: false,
+                    autoOpen: true,
+                    hide: "puff",
+                    show: "slide",
+                    height: 150,
+                    position: {
+                        my: "center",
+                        at: "center"
+                    },
+                    title: "Message...",
+                    buttons: {
+                        OK: function () { $j(this).dialog("close"); }
+                    }
+
+                });
+            }
+
+
+        });
+    </script>
+
+
+    <script>
+    $(document).ready(function () {
+        $(".mordemand,.evedemand,#Deposite").keydown(function (e) {
+            // Allow: backspace, delete, tab, escape, enter and .
+            if ($.inArray(e.keyCode, [46, 8, 9, 27, 13, 110, 190]) !== -1 ||
+                // Allow: Ctrl+A, Command+A
+                (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+                // Allow: home, end, left, right, down, up
+                (e.keyCode >= 35 && e.keyCode <= 40)) {
+                // let it happen, don't do anything
+                return;
+            }
+            // Ensure that it is a number and stop the keypress
+            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                e.preventDefault();
+            }
+        });
+    });
+
+    </script>
+
+
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+
+
+            <!--/span-->
+            <div class="span12" id="content">
+                @using (Html.BeginForm("EditMilkDemand", "MilkDemand", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Edit Milk Demand
+                                    </h3>
+                                </div>
+
+                                @*<div class="pull-right">
+                                        <button type="submit" class="btn btn-success" id="btnsubmit" tabindex="0">
+                                            Save Milk Type
+                                        </button>
+                                    </div>*@
+
+                            </div>
+                            <div class="block-content collapse in">
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Retailer Code
+                                        </label>
+                                        <div class="our_cont controls">
+
+                                            @Html.TextBoxFor(m => m.RetailerCode, new { @class = "new_putt input-xlarge", @autofocus = "autofocus", @disabled = "disabled" })
+                                            @Html.HiddenFor(m => m.RetailerId)
+                                            @Html.HiddenFor(m=>m.Id)
+                                            @Html.HiddenFor(model => model.RetailerCode)
+                                            @Html.HiddenFor(model => model.CreatedOn)
+                                            @Html.HiddenFor(model => model.InvoiceNo)
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="span4">
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Retailer Name
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.TextBoxFor(m => m.RetailerName, new { @class = "new_putt input-xlarge", @disabled = "disabled", @tabindex = "-1" })
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="span4">
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Zone
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.TextBoxFor(m => m.Zone, new { @class = "new_putt input-xlarge", @disabled = "disabled", @tabindex = "-1" })
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Date
+                                        </label>
+
+                                        <div class="our_cont controls">
+
+                                            @Html.TextBoxFor(m => m.Date, new { @class = "new_dtptng input-xlarge datepicker", @tabindex = "0", @disabled = "disabled" })
+                                            @Html.HiddenFor(model => model.Date)
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Deposite
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.TextBoxFor(m => m.Deposite, new { @class = "new_putt input-xlarge", @tabindex = "0" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Trip
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.TextBoxFor(m => m.TripName, new { @class = "new_putt input-xlarge", @tabindex = "0", @disabled = "disabled" })
+                                            @Html.HiddenFor(m => m.Trip)
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span4 bank">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Transaction By
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.DropDownListFor(model => model.BankId, new SelectList(ViewBag.bank, "Id", "Name"), new { @class = "new_putting input-xlarge", @tabindex = "0" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Opening Balance
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.TextBoxFor(m => m.OpeningBalance, new { @class = "new_putt input-xlarge perOp", @readonly = "readonly", @tabindex = "-1" })
+                                            @Html.HiddenFor(m => m.OpeningBalance, new { @class = "secOp" })
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Closing Balance
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.TextBoxFor(m => m.ClosingBalance, new { @class = "new_putt input-xlarge perClo", @readonly = "readonly", @tabindex = "-1" })
+                                            @Html.HiddenFor(m => m.ClosingBalance, new { @class = "secClo" })
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span4 bank">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            NEFT No.
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.TextBoxFor(m => m.MrNo, new { @class = "new_putt input-xlarge", @tabindex = "0" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="row-fluid">
+                                <!-- block -->
+                                <div class="block">
+
+                                    <div class="block-content collapse in">
+                                        <div class="span12 table-responsive">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sl No</th>
+                                                        <th>Milk Type</th>
+                                                        <th>Rate</th>
+                                                        <th>Morning Demand</th>
+                                                        <th>Evening Demand</th>
+                                                        <th>Amount</th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                    @if (Model.milkList != null)
+                                                    {
+
+
+                                                        for (int i = 0; i < Model.milkList.Count(); i++)
+                                                        {
+                                                            slNo = slNo + 1;
+                                                            <tr>
+                                                                <td>@slNo</td>
+                                                                <td>@Model.milkList[i].MilkType @Html.HiddenFor(m => Model.milkList[i].MilkTypeId)</td>
+                                                                <td>@Html.DisplayFor(model => Model.milkList[i].Rate)@Html.HiddenFor(model => Model.milkList[i].Rate, new { @class = "rate" })</td>
+                                                                <td>@Html.TextBoxFor(model => Model.milkList[i].MorningDemand, new { @class = "input-xlarge mordemand" })</td>
+                                                                <td>@Html.TextBoxFor(model => Model.milkList[i].EveningDemand, new { @class = "input-xlarge evedemand" })</td>
+                                                                <td>@Html.TextBoxFor(model => Model.milkList[i].Amount, new { @class = "totalamount", @readonly = "readonly", @tabindex = "-1" })@Html.HiddenFor(model => Model.milkList[i].Amount, new { @class = "amount" })</td>
+                                                            </tr>
+                                                        }
+                                                        <tr>
+
+                                                            <td align="right" colspan="5">  <b> Grand Total:</b></td>
+                                                            <td class="right-input"><b class="right-input"> @Html.TextBoxFor(model => model.GrandDemand, new { @class = "grandtotal", @readonly = "readonly", @tabindex = "-1" })</b> </td>
+                                                        </tr>
+                                                    }
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="frmblo form-actions">
+                                        <button type="submit" class="fmbtt btn btn-success" id="btnsubmit">Save changes</button>
+
+                                    </div>
+                                </div>
+                                <!-- /block -->
+                            </div>
+                        </div>
+
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</body>
+</html>

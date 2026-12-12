@@ -1,0 +1,58 @@
+﻿@model DistributionManagement.Models.DailyProductDemandModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "DailyMilkDemandDetails";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Daily Product Demand Details</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th>Name Of Product</th>
+                            <th>Demand</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.productDemandList)
+                        {
+                            if (item.Quantity != 0)
+                            {
+                                <tr>
+                                    <td>@item.ProductName @item.PackSize @item.PackUnit</td>
+                                    <td>@item.Quantity Unit</td>
+                                </tr>
+                            }
+
+                        }
+
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

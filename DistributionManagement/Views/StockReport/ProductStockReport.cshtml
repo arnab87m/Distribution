@@ -1,0 +1,274 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+
+    int slNo = 0;
+}
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <script src="~/vendors/bootstrap-datepicker.js"></script>
+    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
+
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+
+        .ui-autocomplete-loading {
+            background: white url('../../Images/ajax-loader(1).gif') right center no-repeat;
+        }
+    </style>
+    <script type="text/javascript">
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        function parseReportMonth(value) {
+            return $j.datepicker.parseDate("MM yy dd", value + " 01");
+        }
+
+        function formatReportDate(value, useMonthEnd) {
+            var date = parseReportMonth(value);
+            if (useMonthEnd) {
+                date = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+            }
+            return $j.datepicker.formatDate("dd/mm/yy", date);
+        }
+
+        var $fromDate = $j("#DateFrom");
+        var $toDate = $j("#DateTo");
+        $fromDate.datepicker({
+            dateFormat: "MM yy",
+            changeMonth: true,
+            changeYear: true,
+            onSelect: function (value) {
+                var fromMonth = parseReportMonth(value);
+                var monthStart = new Date(fromMonth.getFullYear(), fromMonth.getMonth(), 1);
+                var monthEnd = new Date(fromMonth.getFullYear(), fromMonth.getMonth() + 1, 0);
+
+                $toDate.datepicker("option", "minDate", monthStart);
+                $toDate.datepicker("option", "maxDate", monthEnd);
+                $toDate.datepicker("setDate", monthStart);
+                $toDate.datepicker("enable");
+            }
+        });
+        $toDate.datepicker({
+            dateFormat: "MM yy",
+            changeMonth: true,
+            changeYear: true,
+            disabled: true
+        });
+
+        $j('#btnshow').click(function () {
+            var fromdate = $j("#DateFrom").val();
+            var todate = $j("#DateTo").val();
+
+            if (fromdate == "") {
+                messageBox1("From Month Can Not Be Left Blank")
+                return false;
+            }
+
+            if (todate == "") {
+                messageBox1("To Month Can Not Be Left Blank")
+                return false;
+            }
+
+            var fromMonth = parseReportMonth(fromdate);
+            var toMonth = parseReportMonth(todate);
+            if (fromMonth.getFullYear() != toMonth.getFullYear() || fromMonth.getMonth() != toMonth.getMonth()) {
+                messageBox1("From Date and To Date must be in the same month.")
+                return false;
+            }
+
+            $j("#please-wait").show();
+            $j.post("/StockReport/ProductStockReportDetail", {
+                dateFrom: formatReportDate(fromdate, false),
+                DateTo: formatReportDate(todate, true)
+            }, function (data) {
+                $j("#CustomerDetails").css("display", "block");
+                $j("#CustomerDetails").html(data);
+                $j("#btnshow").show();
+                $j("#please-wait").hide();
+            }).fail(function (xhr) {
+                $j("#please-wait").hide();
+                messageBox1("Unable to load Product Stock Report. " + xhr.status + " " + xhr.statusText);
+            });
+
+           // window.location.href = "/DemandReport/DailyMilkDemandDetails?date=" + fromdate + "&&shift=" + Shift;
+
+            $j("#pdf").show();
+            $j("#excel").show();
+        });
+
+        $j('#btnPDF').click(function () {
+            var fromdate = $j("#DateFrom").val();
+            var todate = $j("#DateTo").val();
+
+            if (fromdate == "") {
+                messageBox1("From Month Can Not Be Left Blank")
+                return false;
+            }
+
+            if (todate == "") {
+                messageBox1("To Month Can Not Be Left Blank")
+                return false;
+            }
+
+            var fromMonth = parseReportMonth(fromdate);
+            var toMonth = parseReportMonth(todate);
+            if (fromMonth.getFullYear() != toMonth.getFullYear() || fromMonth.getMonth() != toMonth.getMonth()) {
+                messageBox1("From Date and To Date must be in the same month.")
+                return false;
+            }
+
+            window.location.href = "/StockReport/Stock_PDFLink?dateFrom=" +
+                encodeURIComponent(formatReportDate(fromdate, false)) + "&DateTo=" +
+                encodeURIComponent(formatReportDate(todate, true));
+        });
+
+        $j('#btnProSales').click(function () {
+
+            window.location.href = "/ProductDemand/CreateProductDemand";
+        });
+
+        $j('#btnProPur').click(function () {
+
+            window.location.href = "/ProductPurchase/CreateProductPurchase";
+        });
+
+
+
+
+        function messageBox1(str) {
+            $j("<div>" + str + "</div>").dialog({
+                resizable: false,
+                autoOpen: true,
+                hide: "puff",
+                show: "slide",
+                height: 150,
+                position: {
+                    my: "center",
+                    at: "center"
+                },
+                title: "Message...",
+                buttons: {
+                    OK: function () { $j(this).dialog("close"); }
+                }
+
+            });
+        }
+
+
+    });
+    </script>
+
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+
+
+            <!--/span-->
+            <div class="span12" id="content">
+                @using (Html.BeginForm())
+                {
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Product Stock Report
+                                    </h3>
+                                </div>
+
+                                <div class="pull-right">
+                                    <button type="button" class="btn btn-success" id="btnshow">Show</button>
+
+                                    <button type="button" class="btn btn-success" id="btnPDF">PDF</button>
+                                    <button type="button" class="btn btn-success" id="btnProSales">Product Sales</button>
+                                    <button type="button" class="btn btn-success" id="btnProPur">Product Purchase</button>
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+
+
+
+                                <div class="span6 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            From Date
+                                        </label>
+                                        <div class="our_cont controls">
+                                            <input type="text" class="input-xlarge datepicker" id="DateFrom" readonly="readonly" />
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="span6 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            To Date
+                                        </label>
+                                        <div class="our_cont controls">
+                                            <input type="text" class="input-xlarge datepicker" id="DateTo" readonly="readonly" />
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+
+
+
+                            </div>
+
+
+                        </div>
+
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+        <div id="CustomerDetails">
+        </div>
+        <div id="please-wait" class="please-wait" style="display: none;">
+            <div class="modal"></div>
+            <div class="spinner">
+                <img src="~/Images/220.GIF" />
+                <br />Loading...
+            </div>
+        </div>
+    </div>
+
+</body>

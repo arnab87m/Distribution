@@ -1,0 +1,2585 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4A08791C-7699-4782-8D98-225275765C2C}</ProjectGuid>
+    <ProjectTypeGuids>{E3E379DF-F4C6-4180-9B81-6769533ABE47};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DistributionManagement</RootNamespace>
+    <AssemblyName>DistributionManagement</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <Use64BitIISExpress />
+    <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ClosedXML">
+      <HintPath>..\..\..\BackUp\ExportDataTableToExcelInMVC4\ExportDataTableToExcelInMVC4\bin\ClosedXML.dll</HintPath>
+    </Reference>
+    <Reference Include="EASendMail, Version=7.7.0.5, Culture=neutral, PublicKeyToken=88adb80ecd66540b, processorArchitecture=MSIL">
+      <HintPath>..\packages\EASendMail.7.7.0.5\lib\net40\EASendMail.dll</HintPath>
+    </Reference>
+    <Reference Include="LinqToExcel, Version=1.11.0.0, Culture=neutral, PublicKeyToken=9c8ea65a58f03f1f, processorArchitecture=MSIL">
+      <HintPath>..\packages\LinqToExcel.1.11.0\lib\LinqToExcel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI">
+      <HintPath>..\..\new my work\Integration\XenERP\bin\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="Remotion, Version=1.13.52.2, Culture=neutral, PublicKeyToken=0669cf0452175907, processorArchitecture=MSIL">
+      <HintPath>..\packages\LinqToExcel.1.11.0\lib\Remotion.dll</HintPath>
+    </Reference>
+    <Reference Include="Remotion.Data.Linq, Version=1.13.52.2, Culture=neutral, PublicKeyToken=0669cf0452175907, processorArchitecture=MSIL">
+      <HintPath>..\packages\LinqToExcel.1.11.0\lib\Remotion.Data.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="Remotion.Interfaces, Version=1.13.52.2, Culture=neutral, PublicKeyToken=0669cf0452175907, processorArchitecture=MSIL">
+      <HintPath>..\packages\LinqToExcel.1.11.0\lib\Remotion.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Rotativa">
+      <HintPath>..\packages\Rotativa.1.6.4\lib\net40\Rotativa.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.5.0.0\lib\net40\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.4.5.6\lib\net40\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.4.0.20710.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.WebRequest.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.4.0.20710.0\lib\net40\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.4.0.20710.0\lib\net40\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.4.0.20710.0\lib\net40\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.0.0\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.2.0.20710.0\lib\net40\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.20710.0\lib\net40\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebMatrix.Data, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.Data.2.0.20710.0\lib\net40\WebMatrix.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebPages.OAuth, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.OAuth.2.0.20710.0\lib\net40\Microsoft.Web.WebPages.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="WebMatrix.WebData, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.WebData.2.0.20710.0\lib\net40\WebMatrix.WebData.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.AspNet, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\DotNetOpenAuth.AspNet.4.0.3.12153\lib\net40-full\DotNetOpenAuth.AspNet.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\DotNetOpenAuth.Core.4.0.3.12153\lib\net40-full\DotNetOpenAuth.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OAuth.Consumer, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\DotNetOpenAuth.OAuth.Consumer.4.0.3.12153\lib\net40-full\DotNetOpenAuth.OAuth.Consumer.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OAuth, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\DotNetOpenAuth.OAuth.Core.4.0.3.12153\lib\net40-full\DotNetOpenAuth.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OpenId, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\DotNetOpenAuth.OpenId.Core.4.0.3.12153\lib\net40-full\DotNetOpenAuth.OpenId.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OpenId.RelyingParty, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\DotNetOpenAuth.OpenId.RelyingParty.4.0.3.12153\lib\net40-full\DotNetOpenAuth.OpenId.RelyingParty.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.1.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.1.0\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\AuthConfig.cs" />
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\CashCollectionReportController.cs" />
+    <Compile Include="Controllers\ChangePasswordController.cs" />
+    <Compile Include="Controllers\CompletePurchaseReportController.cs" />
+    <Compile Include="Controllers\CompleteSalesReportController.cs" />
+    <Compile Include="Controllers\CrateDepositeController.cs" />
+    <Compile Include="Controllers\DateWiseCashCollectionController.cs" />
+    <Compile Include="Controllers\DateWisePurchaseSalesController.cs" />
+    <Compile Include="Controllers\DemandReportController.cs" />
+    <Compile Include="Controllers\DepositeController.cs" />
+    <Compile Include="Controllers\DistributionSheetController.cs" />
+    <Compile Include="Controllers\FinancialYearController.cs" />
+    <Compile Include="Controllers\GeneralSettingController.cs" />
+    <Compile Include="Controllers\GrossProfitReportController.cs" />
+    <Compile Include="Controllers\GST_ReportController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\IceCreamMasterController.cs" />
+    <Compile Include="Controllers\IceCreamReportController.cs" />
+    <Compile Include="Controllers\IceCreamTransactionController.cs" />
+    <Compile Include="Controllers\InvoiceController.cs" />
+    <Compile Include="Controllers\LedgerReportController.cs" />
+    <Compile Include="Controllers\MenuController.cs" />
+    <Compile Include="Controllers\MilkDemandController.cs" />
+    <Compile Include="Controllers\MilkMasterController.cs" />
+    <Compile Include="Controllers\MilkPurchaseController.cs" />
+    <Compile Include="Controllers\Milk_TripAdjustmentController.cs" />
+    <Compile Include="Controllers\NoMilkDemandController.cs" />
+    <Compile Include="Controllers\NotificationController.cs" />
+    <Compile Include="Controllers\PartyPaymentController.cs" />
+    <Compile Include="Controllers\PenaltyPaymentController.cs" />
+    <Compile Include="Controllers\ProductAdjustmentController.cs" />
+    <Compile Include="Controllers\ProductDemandController.cs" />
+    <Compile Include="Controllers\ProductPurchaseController.cs" />
+    <Compile Include="Controllers\ProductSalesReportController.cs" />
+    <Compile Include="Controllers\PurchaseReportController.cs" />
+    <Compile Include="Controllers\Reset AllInvoiceController.cs" />
+    <Compile Include="Controllers\RetailerBalanceReportController.cs" />
+    <Compile Include="Controllers\RetailerConsolidateReportController.cs" />
+    <Compile Include="Controllers\RetailerDemandController.cs" />
+    <Compile Include="Controllers\RetailerDiscountController.cs" />
+    <Compile Include="Controllers\RetailerMilkSalesReportController.cs" />
+    <Compile Include="Controllers\RetailerOpeningController.cs" />
+    <Compile Include="Controllers\RetailerPerformanceController.cs" />
+    <Compile Include="Controllers\RetailerPhysicalPerformanceController.cs" />
+    <Compile Include="Controllers\RetailerProductSalesReportController.cs" />
+    <Compile Include="Controllers\RetailerPurchaseController.cs" />
+    <Compile Include="Controllers\RetailerSalesController.cs" />
+    <Compile Include="Controllers\RetailerWiseAvgSaleController.cs" />
+    <Compile Include="Controllers\RetailerWiseTurnoverReportController.cs" />
+    <Compile Include="Controllers\RoleUserController.cs" />
+    <Compile Include="Controllers\SalePurchaseComparisonController.cs" />
+    <Compile Include="Controllers\SalesTaxReportController.cs" />
+    <Compile Include="Controllers\StockReportController.cs" />
+    <Compile Include="Controllers\TripAdjustmentMilkController.cs" />
+    <Compile Include="Controllers\UploadController.cs" />
+    <Compile Include="Controllers\ZoneWiseMilkSalesReportController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Bank_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BasicProduct_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CrateDeposite.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CreditLimitAction.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CreditLimitAction_Product.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DepoRate_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Depo_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Edit_Setting.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FinancualYear_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FYear_OpeningBalance.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\General.cs" />
+    <Compile Include="Models\IceCreamDemand.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IceCreamDemandDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IceCreamOpeningStock.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IceCreamProduct.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IceCreamPurchase.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IceCreamPurchaseDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IceCreamType_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MenuAccessUser.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MenuHeader_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Menu_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MetaDataClasses\BasicProduct_MSTR.cs" />
+    <Compile Include="Models\MetaDataClasses\IceCreamType_MSTR.cs" />
+    <Compile Include="Models\MetaDataClasses\MilkType_MSTR.cs" />
+    <Compile Include="Models\MetaDataClasses\PackUnit_MSTR.cs" />
+    <Compile Include="Models\MetaDataClasses\PartyPayment_Penalty.cs" />
+    <Compile Include="Models\MetaDataClasses\RetailerDiscount.cs" />
+    <Compile Include="Models\MetaDataClasses\Unit_MSTR.cs" />
+    <Compile Include="Models\MetaDataClasses\Zone_MSTR.cs" />
+    <Compile Include="Models\MilkDemand.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MilkDemandDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MilkDemandDetail_Tracker.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MilkDemand_Tracker.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MilkDistribution.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MilkDistribution.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MilkPurchase.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MilkPurchaseDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MilkSalesRate_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MilkType_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ModelView\ComparisonModelView.cs" />
+    <Compile Include="Models\ModelView\ConjugatePurchaseModelView.cs" />
+    <Compile Include="Models\ModelView\ConjugateSalesModelView.cs" />
+    <Compile Include="Models\ModelView\CrateDepositeModelView.cs" />
+    <Compile Include="Models\ModelView\DailyMilkDemandReportModelView.cs" />
+    <Compile Include="Models\ModelView\DailyProductDemandModelView.cs" />
+    <Compile Include="Models\ModelView\DepoRateModelView.cs" />
+    <Compile Include="Models\ModelView\FinancialYearMasterModelView.cs" />
+    <Compile Include="Models\ModelView\GrossProfitModelView.cs" />
+    <Compile Include="Models\ModelView\GST_ModelView.cs" />
+    <Compile Include="Models\ModelView\IceCreamProductModelView.cs" />
+    <Compile Include="Models\ModelView\IceCreamReportModelView.cs" />
+    <Compile Include="Models\ModelView\MenuAccessModelView.cs" />
+    <Compile Include="Models\ModelView\MilkDemandExcelModelView.cs" />
+    <Compile Include="Models\ModelView\MilkDemandModelView.cs" />
+    <Compile Include="Models\ModelView\MilkDistributionSheetModelView.cs" />
+    <Compile Include="Models\ModelView\MilkPurchaseModelView.cs" />
+    <Compile Include="Models\ModelView\MilkPurchaseReportModelView.cs" />
+    <Compile Include="Models\ModelView\MilkSalesRateModelView.cs" />
+    <Compile Include="Models\ModelView\PartyLedgerModelView.cs" />
+    <Compile Include="Models\ModelView\PartyModelView.cs" />
+    <Compile Include="Models\ModelView\ProductDemandExcelModelView.cs" />
+    <Compile Include="Models\ModelView\ProductDemandModelView.cs" />
+    <Compile Include="Models\ModelView\ProductDistributionModelView.cs" />
+    <Compile Include="Models\ModelView\ProductModelView.cs" />
+    <Compile Include="Models\ModelView\ProductPurchaseModelView.cs" />
+    <Compile Include="Models\ModelView\ProductPurchaseReportModelView.cs" />
+    <Compile Include="Models\ModelView\ProductSalesModelView.cs" />
+    <Compile Include="Models\ModelView\ProductSalesReportModelView.cs" />
+    <Compile Include="Models\ModelView\RetailerLedgerModelView.cs" />
+    <Compile Include="Models\ModelView\RetailerModelView.cs" />
+    <Compile Include="Models\ModelView\RetailerPhysicalSalesReportModelView.cs" />
+    <Compile Include="Models\ModelView\SaleTaxModelView.cs" />
+    <Compile Include="Models\ModelView\StockReportModelView.cs" />
+    <Compile Include="Models\ModelView\TripAdjustmentModelView.cs" />
+    <Compile Include="Models\ModelView\WebsiteModelView.cs" />
+    <Compile Include="Models\Notification.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\OpeningBalance.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\OperationArea_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PackUnit_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PartyPayment_Penalty.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Party_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductDemand.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductDemandDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductDemandDetails_Tracker.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductDemand_Tracker.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductOpeningStock.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductPurchase.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductPurchaseDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductRate_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductStockTrace.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ProductStockTraceDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Product_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Repository\GetRetailerClosing.cs" />
+    <Compile Include="Models\Repository\NumberToEnglish.cs" />
+    <Compile Include="Models\Repository\UserAccess.cs" />
+    <Compile Include="Models\RetailerDiscount.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RetailerOpeningBalance.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Retailer_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Role_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Route_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SessionExpireAttribute.cs" />
+    <Compile Include="Models\Setting.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sp_helpdiagramdefinition_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sp_helpdiagrams_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagram.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TransactionUtils .cs" />
+    <Compile Include="Models\Trip_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Unit_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Users_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Zone_MSTR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="assets\DT_bootstrap.css" />
+    <Content Include="assets\DT_bootstrap.js" />
+    <Content Include="assets\form-validation.js" />
+    <Content Include="assets\scripts.js" />
+    <Content Include="assets\styles.css" />
+    <Content Include="bootstrap\bootstrap-theme.css" />
+    <Content Include="bootstrap\bootstrap.min.css" />
+    <Content Include="bootstrap\css\bootstrap-responsive.css" />
+    <Content Include="bootstrap\css\bootstrap-responsive.min.css" />
+    <Content Include="bootstrap\css\bootstrap.css" />
+    <Content Include="bootstrap\css\bootstrap.min.css" />
+    <Content Include="bootstrap\css\jquery.easy-pie-chart.css" />
+    <Content Include="bootstrap\css\mob_logn.css" />
+    <Content Include="bootstrap\css\responsive-style.css" />
+    <Content Include="bootstrap\css\slicknav.css" />
+    <Content Include="bootstrap\css\styles.css" />
+    <Content Include="bootstrap\elegant-icons-style.css" />
+    <Content Include="bootstrap\img\glyphicons-halflings-white.png" />
+    <Content Include="bootstrap\img\glyphicons-halflings.png" />
+    <Content Include="bootstrap\js\bootstrap.js" />
+    <Content Include="bootstrap\js\bootstrap.min.js" />
+    <Content Include="bootstrap\js\jquery-1.9.1.min.js" />
+    <Content Include="bootstrap\js\jquery.easy-pie-chart.js" />
+    <Content Include="bootstrap\js\jquery.slicknav.js" />
+    <Content Include="bootstrap\js\main.js" />
+    <Content Include="bootstrap\js\modernizr.js" />
+    <Content Include="bootstrap\js\ScrollableTablePlugin_1.0_min.js" />
+    <Content Include="bootstrap\js\zebra_pin.js" />
+    <Content Include="bootstrap\style-responsive.css" />
+    <Content Include="bootstrap\style.css" />
+    <Content Include="Content\New_Login\css\main.css" />
+    <Content Include="Content\New_Login\css\util.css" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\css\font-awesome.css" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\css\font-awesome.min.css" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\HELP-US-OUT.txt" />
+    <Content Include="Content\New_Login\fonts\iconic\css\material-design-iconic-font.css" />
+    <Content Include="Content\New_Login\fonts\iconic\css\material-design-iconic-font.min.css" />
+    <Content Include="Content\New_Login\images\bg-01.jpg" />
+    <Content Include="Content\New_Login\images\bg-011.jpg" />
+    <Content Include="Content\New_Login\images\bg-012.jpg" />
+    <Content Include="Content\New_Login\images\icons\favicon.ico" />
+    <Content Include="Content\New_Login\js\main.js" />
+    <Content Include="Content\New_Login\vendor\animate\animate.css" />
+    <Content Include="Content\New_Login\vendor\animsition\css\animsition.css" />
+    <Content Include="Content\New_Login\vendor\animsition\css\animsition.min.css" />
+    <Content Include="Content\New_Login\vendor\animsition\js\animsition.js" />
+    <Content Include="Content\New_Login\vendor\animsition\js\animsition.min.js" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap-grid.css" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap-grid.min.css" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap-reboot.css" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap-reboot.min.css" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap.css" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap.min.css" />
+    <Content Include="Content\New_Login\vendor\bootstrap\js\bootstrap.js" />
+    <Content Include="Content\New_Login\vendor\bootstrap\js\bootstrap.min.js" />
+    <Content Include="Content\New_Login\vendor\bootstrap\js\popper.js" />
+    <Content Include="Content\New_Login\vendor\bootstrap\js\popper.min.js" />
+    <Content Include="Content\New_Login\vendor\bootstrap\js\tooltip.js" />
+    <Content Include="Content\New_Login\vendor\countdowntime\countdowntime.js" />
+    <Content Include="Content\New_Login\vendor\css-hamburgers\hamburgers.css" />
+    <Content Include="Content\New_Login\vendor\css-hamburgers\hamburgers.min.css" />
+    <Content Include="Content\New_Login\vendor\daterangepicker\daterangepicker.css" />
+    <Content Include="Content\New_Login\vendor\daterangepicker\daterangepicker.js" />
+    <Content Include="Content\New_Login\vendor\daterangepicker\moment.js" />
+    <Content Include="Content\New_Login\vendor\daterangepicker\moment.min.js" />
+    <Content Include="Content\New_Login\vendor\jquery\jquery-3.2.1.min.js" />
+    <Content Include="Content\New_Login\vendor\perfect-scrollbar\perfect-scrollbar.css" />
+    <Content Include="Content\New_Login\vendor\perfect-scrollbar\perfect-scrollbar.min.js" />
+    <Content Include="Content\New_Login\vendor\select2\select2.css" />
+    <Content Include="Content\New_Login\vendor\select2\select2.js" />
+    <Content Include="Content\New_Login\vendor\select2\select2.min.css" />
+    <Content Include="Content\New_Login\vendor\select2\select2.min.js" />
+    <Content Include="Content\select2\i18n\ar.js" />
+    <Content Include="Content\select2\i18n\az.js" />
+    <Content Include="Content\select2\i18n\bg.js" />
+    <Content Include="Content\select2\i18n\ca.js" />
+    <Content Include="Content\select2\i18n\cs.js" />
+    <Content Include="Content\select2\i18n\da.js" />
+    <Content Include="Content\select2\i18n\de.js" />
+    <Content Include="Content\select2\i18n\el.js" />
+    <Content Include="Content\select2\i18n\en.js" />
+    <Content Include="Content\select2\i18n\es.js" />
+    <Content Include="Content\select2\i18n\et.js" />
+    <Content Include="Content\select2\i18n\eu.js" />
+    <Content Include="Content\select2\i18n\fa.js" />
+    <Content Include="Content\select2\i18n\fi.js" />
+    <Content Include="Content\select2\i18n\fr.js" />
+    <Content Include="Content\select2\i18n\gl.js" />
+    <Content Include="Content\select2\i18n\he.js" />
+    <Content Include="Content\select2\i18n\hi.js" />
+    <Content Include="Content\select2\i18n\hr.js" />
+    <Content Include="Content\select2\i18n\hu.js" />
+    <Content Include="Content\select2\i18n\id.js" />
+    <Content Include="Content\select2\i18n\is.js" />
+    <Content Include="Content\select2\i18n\it.js" />
+    <Content Include="Content\select2\i18n\ja.js" />
+    <Content Include="Content\select2\i18n\km.js" />
+    <Content Include="Content\select2\i18n\ko.js" />
+    <Content Include="Content\select2\i18n\lt.js" />
+    <Content Include="Content\select2\i18n\lv.js" />
+    <Content Include="Content\select2\i18n\mk.js" />
+    <Content Include="Content\select2\i18n\ms.js" />
+    <Content Include="Content\select2\i18n\nb.js" />
+    <Content Include="Content\select2\i18n\nl.js" />
+    <Content Include="Content\select2\i18n\pl.js" />
+    <Content Include="Content\select2\i18n\pt-BR.js" />
+    <Content Include="Content\select2\i18n\pt.js" />
+    <Content Include="Content\select2\i18n\ro.js" />
+    <Content Include="Content\select2\i18n\ru.js" />
+    <Content Include="Content\select2\i18n\sk.js" />
+    <Content Include="Content\select2\i18n\sr-Cyrl.js" />
+    <Content Include="Content\select2\i18n\sr.js" />
+    <Content Include="Content\select2\i18n\sv.js" />
+    <Content Include="Content\select2\i18n\th.js" />
+    <Content Include="Content\select2\i18n\tr.js" />
+    <Content Include="Content\select2\i18n\uk.js" />
+    <Content Include="Content\select2\i18n\vi.js" />
+    <Content Include="Content\select2\i18n\zh-CN.js" />
+    <Content Include="Content\select2\i18n\zh-TW.js" />
+    <Content Include="Content\select2\select2.css" />
+    <Content Include="Content\select2\select2.full.js" />
+    <Content Include="Content\select2\select2.full.min.js" />
+    <Content Include="Content\select2\select2.js" />
+    <Content Include="Content\select2\select2.min.css" />
+    <Content Include="Content\select2\select2.min.js" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\jquery-ui.css" />
+    <Content Include="Content\themes\base\jquery.ui.accordion.css" />
+    <Content Include="Content\themes\base\jquery.ui.all.css" />
+    <Content Include="Content\themes\base\jquery.ui.autocomplete.css" />
+    <Content Include="Content\themes\base\jquery.ui.base.css" />
+    <Content Include="Content\themes\base\jquery.ui.button.css" />
+    <Content Include="Content\themes\base\jquery.ui.core.css" />
+    <Content Include="Content\themes\base\jquery.ui.datepicker.css" />
+    <Content Include="Content\themes\base\jquery.ui.dialog.css" />
+    <Content Include="Content\themes\base\jquery.ui.progressbar.css" />
+    <Content Include="Content\themes\base\jquery.ui.resizable.css" />
+    <Content Include="Content\themes\base\jquery.ui.selectable.css" />
+    <Content Include="Content\themes\base\jquery.ui.slider.css" />
+    <Content Include="Content\themes\base\jquery.ui.tabs.css" />
+    <Content Include="Content\themes\base\jquery.ui.theme.css" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\minified\jquery-ui.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.accordion.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.autocomplete.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.button.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.core.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.datepicker.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.dialog.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.progressbar.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.resizable.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.selectable.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.slider.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.tabs.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.theme.min.css" />
+    <Content Include="Content\vendors\datatables.net-bs\css\dataTables.bootstrap.css" />
+    <Content Include="Content\vendors\datatables.net-bs\css\dataTables.bootstrap.min.css" />
+    <Content Include="Content\vendors\datatables.net-bs\js\dataTables.bootstrap.js" />
+    <Content Include="Content\vendors\datatables.net-bs\js\dataTables.bootstrap.min.js" />
+    <Content Include="Content\vendors\datatables.net-bs\License.txt" />
+    <Content Include="Content\vendors\datatables.net-buttons-bs\css\buttons.bootstrap.css" />
+    <Content Include="Content\vendors\datatables.net-buttons-bs\css\buttons.bootstrap.min.css" />
+    <Content Include="Content\vendors\datatables.net-buttons-bs\js\buttons.bootstrap.js" />
+    <Content Include="Content\vendors\datatables.net-buttons-bs\js\buttons.bootstrap.min.js" />
+    <Content Include="Content\vendors\datatables.net-buttons-bs\License.txt" />
+    <Content Include="Content\vendors\datatables.net-buttons\js\buttons.colVis.js" />
+    <Content Include="Content\vendors\datatables.net-buttons\js\buttons.colVis.min.js" />
+    <Content Include="Content\vendors\datatables.net-buttons\js\buttons.flash.js" />
+    <Content Include="Content\vendors\datatables.net-buttons\js\buttons.flash.min.js" />
+    <Content Include="Content\vendors\datatables.net-buttons\js\buttons.html5.js" />
+    <Content Include="Content\vendors\datatables.net-buttons\js\buttons.html5.min.js" />
+    <Content Include="Content\vendors\datatables.net-buttons\js\buttons.print.js" />
+    <Content Include="Content\vendors\datatables.net-buttons\js\buttons.print.min.js" />
+    <Content Include="Content\vendors\datatables.net-buttons\js\dataTables.buttons.js" />
+    <Content Include="Content\vendors\datatables.net-buttons\js\dataTables.buttons.min.js" />
+    <Content Include="Content\vendors\datatables.net-buttons\License.txt" />
+    <Content Include="Content\vendors\datatables.net-fixedheader-bs\css\fixedHeader.bootstrap.css" />
+    <Content Include="Content\vendors\datatables.net-fixedheader-bs\css\fixedHeader.bootstrap.min.css" />
+    <Content Include="Content\vendors\datatables.net-fixedheader-bs\License.txt" />
+    <Content Include="Content\vendors\datatables.net-fixedheader\js\dataTables.fixedHeader.js" />
+    <Content Include="Content\vendors\datatables.net-fixedheader\js\dataTables.fixedHeader.min.js" />
+    <Content Include="Content\vendors\datatables.net-fixedheader\License.txt" />
+    <Content Include="Content\vendors\datatables.net-keytable\js\dataTables.keyTable.js" />
+    <Content Include="Content\vendors\datatables.net-keytable\js\dataTables.keyTable.min.js" />
+    <Content Include="Content\vendors\datatables.net-keytable\License.txt" />
+    <Content Include="Content\vendors\datatables.net-responsive-bs\css\responsive.bootstrap.css" />
+    <Content Include="Content\vendors\datatables.net-responsive-bs\css\responsive.bootstrap.min.css" />
+    <Content Include="Content\vendors\datatables.net-responsive-bs\js\responsive.bootstrap.js" />
+    <Content Include="Content\vendors\datatables.net-responsive-bs\License.txt" />
+    <Content Include="Content\vendors\datatables.net-responsive\js\dataTables.responsive.js" />
+    <Content Include="Content\vendors\datatables.net-responsive\js\dataTables.responsive.min.js" />
+    <Content Include="Content\vendors\datatables.net-responsive\License.txt" />
+    <Content Include="Content\vendors\datatables.net-scroller-bs\css\scroller.bootstrap.css" />
+    <Content Include="Content\vendors\datatables.net-scroller-bs\css\scroller.bootstrap.min.css" />
+    <Content Include="Content\vendors\datatables.net-scroller-bs\License.txt" />
+    <Content Include="Content\vendors\datatables.net-scroller\js\dataTables.scroller.js" />
+    <Content Include="Content\vendors\datatables.net-scroller\js\dataTables.scroller.min.js" />
+    <Content Include="Content\vendors\datatables.net-scroller\License.txt" />
+    <Content Include="Content\vendors\datatables.net\js\jquery.dataTables.js" />
+    <Content Include="Content\vendors\datatables.net\js\jquery.dataTables.min.js" />
+    <Content Include="Content\vendors\datatables.net\License.txt" />
+    <Content Include="Content\vendors\jszip\dist\jszip.js" />
+    <Content Include="Content\vendors\jszip\dist\jszip.min.js" />
+    <Content Include="Content\vendors\jszip\docs\APPNOTE.TXT" />
+    <Content Include="Content\vendors\jszip\docs\references.txt" />
+    <Content Include="Content\vendors\jszip\docs\ZIP spec.txt" />
+    <Content Include="Content\vendors\jszip\documentation\css\main.css" />
+    <Content Include="Content\vendors\jszip\documentation\css\pygments.css" />
+    <Content Include="Content\vendors\jszip\documentation\examples\download-zip-file.html" />
+    <Content Include="Content\vendors\jszip\documentation\examples\downloader.html" />
+    <Content Include="Content\vendors\jszip\documentation\examples\downloader.js" />
+    <Content Include="Content\vendors\jszip\documentation\examples\get-binary-files-ajax.html" />
+    <Content Include="Content\vendors\jszip\documentation\examples\read-local-file-api.html" />
+    <Content Include="Content\vendors\jszip\documentation\_layouts\default.html" />
+    <Content Include="Content\vendors\jszip\Gruntfile.js" />
+    <Content Include="Content\vendors\jszip\index.html" />
+    <Content Include="Content\vendors\jszip\lib\arrayReader.js" />
+    <Content Include="Content\vendors\jszip\lib\base64.js" />
+    <Content Include="Content\vendors\jszip\lib\compressedObject.js" />
+    <Content Include="Content\vendors\jszip\lib\compressions.js" />
+    <Content Include="Content\vendors\jszip\lib\crc32.js" />
+    <Content Include="Content\vendors\jszip\lib\dataReader.js" />
+    <Content Include="Content\vendors\jszip\lib\defaults.js" />
+    <Content Include="Content\vendors\jszip\lib\deprecatedPublicUtils.js" />
+    <Content Include="Content\vendors\jszip\lib\flate.js" />
+    <Content Include="Content\vendors\jszip\lib\index.js" />
+    <Content Include="Content\vendors\jszip\lib\license_header.js" />
+    <Content Include="Content\vendors\jszip\lib\load.js" />
+    <Content Include="Content\vendors\jszip\lib\nodeBuffer.js" />
+    <Content Include="Content\vendors\jszip\lib\nodeBufferReader.js" />
+    <Content Include="Content\vendors\jszip\lib\object.js" />
+    <Content Include="Content\vendors\jszip\lib\signature.js" />
+    <Content Include="Content\vendors\jszip\lib\stringReader.js" />
+    <Content Include="Content\vendors\jszip\lib\stringWriter.js" />
+    <Content Include="Content\vendors\jszip\lib\support.js" />
+    <Content Include="Content\vendors\jszip\lib\uint8ArrayReader.js" />
+    <Content Include="Content\vendors\jszip\lib\uint8ArrayWriter.js" />
+    <Content Include="Content\vendors\jszip\lib\utf8.js" />
+    <Content Include="Content\vendors\jszip\lib\utils.js" />
+    <Content Include="Content\vendors\jszip\lib\zipEntries.js" />
+    <Content Include="Content\vendors\jszip\lib\zipEntry.js" />
+    <Content Include="Content\vendors\jszip\vendor\FileSaver.js" />
+    <Content Include="Content\vendors\pdfmake\build\pdfmake.js" />
+    <Content Include="Content\vendors\pdfmake\build\pdfmake.min.js" />
+    <Content Include="Content\vendors\pdfmake\build\vfs_fonts.js" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Images\200w.gif" />
+    <Content Include="Images\201w.gif" />
+    <Content Include="Images\220.GIF" />
+    <Content Include="Images\720.GIF" />
+    <Content Include="Images\ajax-loader%281%29.gif" />
+    <Content Include="Images\cow-milk.jpg" />
+    <Content Include="Images\cows-wallpaper-8.jpg" />
+    <Content Include="Images\File-1452924855.jpg" />
+    <Content Include="Images\news.jpg" />
+    <Content Include="Images\pinadress.jpg" />
+    <Content Include="Images\Sinha-Marketing-Logo.png" />
+    <Content Include="Images\sinha.jpg" />
+    <Content Include="Images\sinha_first.png" />
+    <Content Include="Images\thumb-1920-496797.jpg" />
+    <Content Include="Rotativa\wkhtmltopdf.exe" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.7.1-vsdoc.js" />
+    <Content Include="Scripts\jquery-1.7.1.js" />
+    <Content Include="Scripts\jquery-1.7.1.min.js" />
+    <Content Include="Scripts\jquery-ui-1.11.3.js" />
+    <Content Include="Scripts\jquery-ui-1.8.20.js" />
+    <Content Include="Scripts\jquery-ui-1.8.20.min.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\knockout-2.1.0.debug.js" />
+    <Content Include="Scripts\knockout-2.1.0.js" />
+    <Content Include="Scripts\modernizr-2.5.3.js" />
+    <Content Include="vendors\bootstrap-datepicker.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\dist\bootstrap-wysihtml5-0.0.2.css" />
+    <Content Include="vendors\bootstrap-wysihtml5\dist\bootstrap-wysihtml5-0.0.2.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\dist\bootstrap-wysihtml5-0.0.2.min.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\index.html" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\css\bootstrap-responsive.css" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\css\bootstrap-responsive.min.css" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\css\bootstrap.css" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\css\bootstrap.min.css" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\css\prettify.css" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\css\wysiwyg-color.css" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\img\glyphicons-halflings-white.png" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\img\glyphicons-halflings.png" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\js\bootstrap-button.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\js\bootstrap.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\js\bootstrap.min.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\js\jquery-1.7.2.min.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\js\prettify.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\js\wysihtml5-0.3.0.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\lib\js\wysihtml5-0.3.0.min.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\bootstrap-wysihtml5.css" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\bootstrap-wysihtml5.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.ar-AR.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.bg-BG.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.ca-CT.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.cs-CZ.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.da-DK.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.de-DE.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.el-GR.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.es-AR.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.es-ES.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.fr-FR.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.hr-HR.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.it-IT.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.ja-JP.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.ko-KR.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.lt-LT.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.mo-MD.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.nb-NB.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.nl-NL.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.pl-PL.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.pt-BR.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.ru-RU.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.sk-SK.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.sv-SE.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.tr-TR.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.ua-UA.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.zh-CN.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\locales\bootstrap-wysihtml5.zh-TW.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\src\wysiwyg-color.css" />
+    <Content Include="vendors\bootstrap-wysihtml5\test\bootstrap_wysihtml5\parserRules_test.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\test\browser_test.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\test\editor_test.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\test\incompatible_test.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\test\index.html" />
+    <Content Include="vendors\bootstrap-wysihtml5\test\support\html_equal.js" />
+    <Content Include="vendors\bootstrap-wysihtml5\test\undo_manager_test.js" />
+    <Content Include="vendors\chosen-sprite%402x.png" />
+    <Content Include="vendors\chosen-sprite.png" />
+    <Content Include="vendors\chosen.jquery.min.js" />
+    <Content Include="vendors\chosen.min.css" />
+    <Content Include="vendors\ckeditor\adapters\jquery.js" />
+    <Content Include="vendors\ckeditor\build-config.js" />
+    <Content Include="vendors\ckeditor\ckeditor.js" />
+    <Content Include="vendors\ckeditor\config.js" />
+    <Content Include="vendors\ckeditor\contents.css" />
+    <Content Include="vendors\ckeditor\lang\af.js" />
+    <Content Include="vendors\ckeditor\lang\ar.js" />
+    <Content Include="vendors\ckeditor\lang\bg.js" />
+    <Content Include="vendors\ckeditor\lang\bn.js" />
+    <Content Include="vendors\ckeditor\lang\bs.js" />
+    <Content Include="vendors\ckeditor\lang\ca.js" />
+    <Content Include="vendors\ckeditor\lang\cs.js" />
+    <Content Include="vendors\ckeditor\lang\cy.js" />
+    <Content Include="vendors\ckeditor\lang\da.js" />
+    <Content Include="vendors\ckeditor\lang\de.js" />
+    <Content Include="vendors\ckeditor\lang\el.js" />
+    <Content Include="vendors\ckeditor\lang\en-au.js" />
+    <Content Include="vendors\ckeditor\lang\en-ca.js" />
+    <Content Include="vendors\ckeditor\lang\en-gb.js" />
+    <Content Include="vendors\ckeditor\lang\en.js" />
+    <Content Include="vendors\ckeditor\lang\eo.js" />
+    <Content Include="vendors\ckeditor\lang\es.js" />
+    <Content Include="vendors\ckeditor\lang\et.js" />
+    <Content Include="vendors\ckeditor\lang\eu.js" />
+    <Content Include="vendors\ckeditor\lang\fa.js" />
+    <Content Include="vendors\ckeditor\lang\fi.js" />
+    <Content Include="vendors\ckeditor\lang\fo.js" />
+    <Content Include="vendors\ckeditor\lang\fr-ca.js" />
+    <Content Include="vendors\ckeditor\lang\fr.js" />
+    <Content Include="vendors\ckeditor\lang\gl.js" />
+    <Content Include="vendors\ckeditor\lang\gu.js" />
+    <Content Include="vendors\ckeditor\lang\he.js" />
+    <Content Include="vendors\ckeditor\lang\hi.js" />
+    <Content Include="vendors\ckeditor\lang\hr.js" />
+    <Content Include="vendors\ckeditor\lang\hu.js" />
+    <Content Include="vendors\ckeditor\lang\id.js" />
+    <Content Include="vendors\ckeditor\lang\is.js" />
+    <Content Include="vendors\ckeditor\lang\it.js" />
+    <Content Include="vendors\ckeditor\lang\ja.js" />
+    <Content Include="vendors\ckeditor\lang\ka.js" />
+    <Content Include="vendors\ckeditor\lang\km.js" />
+    <Content Include="vendors\ckeditor\lang\ko.js" />
+    <Content Include="vendors\ckeditor\lang\ku.js" />
+    <Content Include="vendors\ckeditor\lang\lt.js" />
+    <Content Include="vendors\ckeditor\lang\lv.js" />
+    <Content Include="vendors\ckeditor\lang\mk.js" />
+    <Content Include="vendors\ckeditor\lang\mn.js" />
+    <Content Include="vendors\ckeditor\lang\ms.js" />
+    <Content Include="vendors\ckeditor\lang\nb.js" />
+    <Content Include="vendors\ckeditor\lang\nl.js" />
+    <Content Include="vendors\ckeditor\lang\no.js" />
+    <Content Include="vendors\ckeditor\lang\pl.js" />
+    <Content Include="vendors\ckeditor\lang\pt-br.js" />
+    <Content Include="vendors\ckeditor\lang\pt.js" />
+    <Content Include="vendors\ckeditor\lang\ro.js" />
+    <Content Include="vendors\ckeditor\lang\ru.js" />
+    <Content Include="vendors\ckeditor\lang\si.js" />
+    <Content Include="vendors\ckeditor\lang\sk.js" />
+    <Content Include="vendors\ckeditor\lang\sl.js" />
+    <Content Include="vendors\ckeditor\lang\sq.js" />
+    <Content Include="vendors\ckeditor\lang\sr-latn.js" />
+    <Content Include="vendors\ckeditor\lang\sr.js" />
+    <Content Include="vendors\ckeditor\lang\sv.js" />
+    <Content Include="vendors\ckeditor\lang\th.js" />
+    <Content Include="vendors\ckeditor\lang\tr.js" />
+    <Content Include="vendors\ckeditor\lang\ug.js" />
+    <Content Include="vendors\ckeditor\lang\uk.js" />
+    <Content Include="vendors\ckeditor\lang\vi.js" />
+    <Content Include="vendors\ckeditor\lang\zh-cn.js" />
+    <Content Include="vendors\ckeditor\lang\zh.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\a11yhelp.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\ar.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\bg.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\ca.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\cs.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\cy.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\da.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\de.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\el.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\en.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\eo.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\es.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\et.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\fa.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\fi.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\fr-ca.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\fr.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\gl.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\gu.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\he.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\hi.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\hr.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\hu.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\id.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\it.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\ja.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\km.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\ku.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\lt.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\lv.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\mk.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\mn.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\nb.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\nl.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\no.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\pl.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\pt-br.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\pt.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\ro.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\ru.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\si.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\sk.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\sl.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\sq.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\sr-latn.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\sr.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\sv.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\th.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\tr.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\ug.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\uk.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\vi.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\zh-cn.js" />
+    <Content Include="vendors\ckeditor\plugins\a11yhelp\dialogs\lang\_translationstatus.txt" />
+    <Content Include="vendors\ckeditor\plugins\about\dialogs\about.js" />
+    <Content Include="vendors\ckeditor\plugins\about\dialogs\hidpi\logo_ckeditor.png" />
+    <Content Include="vendors\ckeditor\plugins\about\dialogs\logo_ckeditor.png" />
+    <Content Include="vendors\ckeditor\plugins\clipboard\dialogs\paste.js" />
+    <Content Include="vendors\ckeditor\plugins\colordialog\dialogs\colordialog.js" />
+    <Content Include="vendors\ckeditor\plugins\dialog\dialogDefinition.js" />
+    <Content Include="vendors\ckeditor\plugins\div\dialogs\div.js" />
+    <Content Include="vendors\ckeditor\plugins\fakeobjects\images\spacer.gif" />
+    <Content Include="vendors\ckeditor\plugins\find\dialogs\find.js" />
+    <Content Include="vendors\ckeditor\plugins\flash\dialogs\flash.js" />
+    <Content Include="vendors\ckeditor\plugins\flash\images\placeholder.png" />
+    <Content Include="vendors\ckeditor\plugins\forms\dialogs\button.js" />
+    <Content Include="vendors\ckeditor\plugins\forms\dialogs\checkbox.js" />
+    <Content Include="vendors\ckeditor\plugins\forms\dialogs\form.js" />
+    <Content Include="vendors\ckeditor\plugins\forms\dialogs\hiddenfield.js" />
+    <Content Include="vendors\ckeditor\plugins\forms\dialogs\radio.js" />
+    <Content Include="vendors\ckeditor\plugins\forms\dialogs\select.js" />
+    <Content Include="vendors\ckeditor\plugins\forms\dialogs\textarea.js" />
+    <Content Include="vendors\ckeditor\plugins\forms\dialogs\textfield.js" />
+    <Content Include="vendors\ckeditor\plugins\forms\images\hiddenfield.gif" />
+    <Content Include="vendors\ckeditor\plugins\icons.png" />
+    <Content Include="vendors\ckeditor\plugins\icons_hidpi.png" />
+    <Content Include="vendors\ckeditor\plugins\iframe\dialogs\iframe.js" />
+    <Content Include="vendors\ckeditor\plugins\iframe\images\placeholder.png" />
+    <Content Include="vendors\ckeditor\plugins\image\dialogs\image.js" />
+    <Content Include="vendors\ckeditor\plugins\image\images\noimage.png" />
+    <Content Include="vendors\ckeditor\plugins\link\dialogs\anchor.js" />
+    <Content Include="vendors\ckeditor\plugins\link\dialogs\link.js" />
+    <Content Include="vendors\ckeditor\plugins\link\images\anchor.png" />
+    <Content Include="vendors\ckeditor\plugins\link\images\hidpi\anchor.png" />
+    <Content Include="vendors\ckeditor\plugins\liststyle\dialogs\liststyle.js" />
+    <Content Include="vendors\ckeditor\plugins\magicline\images\hidpi\icon.png" />
+    <Content Include="vendors\ckeditor\plugins\magicline\images\icon.png" />
+    <Content Include="vendors\ckeditor\plugins\pagebreak\images\pagebreak.gif" />
+    <Content Include="vendors\ckeditor\plugins\pastefromword\filter\default.js" />
+    <Content Include="vendors\ckeditor\plugins\preview\preview.html" />
+    <Content Include="vendors\ckeditor\plugins\scayt\dialogs\options.js" />
+    <Content Include="vendors\ckeditor\plugins\scayt\dialogs\toolbar.css" />
+    <Content Include="vendors\ckeditor\plugins\showblocks\images\block_address.png" />
+    <Content Include="vendors\ckeditor\plugins\showblocks\images\block_blockquote.png" />
+    <Content Include="vendors\ckeditor\plugins\showblocks\images\block_div.png" />
+    <Content Include="vendors\ckeditor\plugins\showblocks\images\block_h1.png" />
+    <Content Include="vendors\ckeditor\plugins\showblocks\images\block_h2.png" />
+    <Content Include="vendors\ckeditor\plugins\showblocks\images\block_h3.png" />
+    <Content Include="vendors\ckeditor\plugins\showblocks\images\block_h4.png" />
+    <Content Include="vendors\ckeditor\plugins\showblocks\images\block_h5.png" />
+    <Content Include="vendors\ckeditor\plugins\showblocks\images\block_h6.png" />
+    <Content Include="vendors\ckeditor\plugins\showblocks\images\block_p.png" />
+    <Content Include="vendors\ckeditor\plugins\showblocks\images\block_pre.png" />
+    <Content Include="vendors\ckeditor\plugins\smiley\dialogs\smiley.js" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\angel_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\angry_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\broken_heart.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\confused_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\cry_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\devil_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\embaressed_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\embarrassed_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\envelope.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\heart.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\kiss.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\lightbulb.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\omg_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\regular_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\sad_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\shades_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\teeth_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\thumbs_down.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\thumbs_up.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\tongue_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\tounge_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\whatchutalkingabout_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\smiley\images\wink_smile.gif" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\ar.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\bg.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\ca.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\cs.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\cy.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\de.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\el.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\en.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\eo.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\es.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\et.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\fa.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\fi.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\fr-ca.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\fr.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\gl.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\he.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\hr.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\hu.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\id.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\it.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\ja.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\ku.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\lv.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\nb.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\nl.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\no.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\pl.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\pt-br.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\pt.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\ru.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\si.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\sk.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\sl.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\sq.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\sv.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\th.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\tr.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\ug.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\uk.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\vi.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\zh-cn.js" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\lang\_translationstatus.txt" />
+    <Content Include="vendors\ckeditor\plugins\specialchar\dialogs\specialchar.js" />
+    <Content Include="vendors\ckeditor\plugins\tabletools\dialogs\tableCell.js" />
+    <Content Include="vendors\ckeditor\plugins\table\dialogs\table.js" />
+    <Content Include="vendors\ckeditor\plugins\templates\dialogs\templates.css" />
+    <Content Include="vendors\ckeditor\plugins\templates\dialogs\templates.js" />
+    <Content Include="vendors\ckeditor\plugins\templates\templates\default.js" />
+    <Content Include="vendors\ckeditor\plugins\templates\templates\images\template1.gif" />
+    <Content Include="vendors\ckeditor\plugins\templates\templates\images\template2.gif" />
+    <Content Include="vendors\ckeditor\plugins\templates\templates\images\template3.gif" />
+    <Content Include="vendors\ckeditor\plugins\wsc\dialogs\ciframe.html" />
+    <Content Include="vendors\ckeditor\plugins\wsc\dialogs\tmp.html" />
+    <Content Include="vendors\ckeditor\plugins\wsc\dialogs\tmpFrameset.html" />
+    <Content Include="vendors\ckeditor\plugins\wsc\dialogs\wsc.css" />
+    <Content Include="vendors\ckeditor\plugins\wsc\dialogs\wsc.js" />
+    <Content Include="vendors\ckeditor\plugins\wsc\dialogs\wsc_ie.js" />
+    <Content Include="vendors\ckeditor\samples\ajax.html" />
+    <Content Include="vendors\ckeditor\samples\api.html" />
+    <Content Include="vendors\ckeditor\samples\appendto.html" />
+    <Content Include="vendors\ckeditor\samples\assets\inlineall\logo.png" />
+    <Content Include="vendors\ckeditor\samples\assets\outputxhtml\outputxhtml.css" />
+    <Content Include="vendors\ckeditor\samples\assets\sample.css" />
+    <Content Include="vendors\ckeditor\samples\assets\sample.jpg" />
+    <Content Include="vendors\ckeditor\samples\assets\uilanguages\languages.js" />
+    <Content Include="vendors\ckeditor\samples\datafiltering.html" />
+    <Content Include="vendors\ckeditor\samples\divreplace.html" />
+    <Content Include="vendors\ckeditor\samples\index.html" />
+    <Content Include="vendors\ckeditor\samples\inlineall.html" />
+    <Content Include="vendors\ckeditor\samples\inlinebycode.html" />
+    <Content Include="vendors\ckeditor\samples\inlinetextarea.html" />
+    <Content Include="vendors\ckeditor\samples\jquery.html" />
+    <Content Include="vendors\ckeditor\samples\plugins\dialog\assets\my_dialog.js" />
+    <Content Include="vendors\ckeditor\samples\plugins\dialog\dialog.html" />
+    <Content Include="vendors\ckeditor\samples\plugins\enterkey\enterkey.html" />
+    <Content Include="vendors\ckeditor\samples\plugins\htmlwriter\assets\outputforflash\outputforflash.swf" />
+    <Content Include="vendors\ckeditor\samples\plugins\htmlwriter\assets\outputforflash\swfobject.js" />
+    <Content Include="vendors\ckeditor\samples\plugins\htmlwriter\outputforflash.html" />
+    <Content Include="vendors\ckeditor\samples\plugins\htmlwriter\outputhtml.html" />
+    <Content Include="vendors\ckeditor\samples\plugins\magicline\magicline.html" />
+    <Content Include="vendors\ckeditor\samples\plugins\toolbar\toolbar.html" />
+    <Content Include="vendors\ckeditor\samples\plugins\wysiwygarea\fullpage.html" />
+    <Content Include="vendors\ckeditor\samples\readonly.html" />
+    <Content Include="vendors\ckeditor\samples\replacebyclass.html" />
+    <Content Include="vendors\ckeditor\samples\replacebycode.html" />
+    <Content Include="vendors\ckeditor\samples\sample.css" />
+    <Content Include="vendors\ckeditor\samples\sample.js" />
+    <Content Include="vendors\ckeditor\samples\tabindex.html" />
+    <Content Include="vendors\ckeditor\samples\uicolor.html" />
+    <Content Include="vendors\ckeditor\samples\uilanguages.html" />
+    <Content Include="vendors\ckeditor\samples\xhtmlstyle.html" />
+    <Content Include="vendors\ckeditor\skins\moono\dialog.css" />
+    <Content Include="vendors\ckeditor\skins\moono\dialog_ie.css" />
+    <Content Include="vendors\ckeditor\skins\moono\dialog_ie7.css" />
+    <Content Include="vendors\ckeditor\skins\moono\dialog_ie8.css" />
+    <Content Include="vendors\ckeditor\skins\moono\dialog_iequirks.css" />
+    <Content Include="vendors\ckeditor\skins\moono\dialog_opera.css" />
+    <Content Include="vendors\ckeditor\skins\moono\editor.css" />
+    <Content Include="vendors\ckeditor\skins\moono\editor_gecko.css" />
+    <Content Include="vendors\ckeditor\skins\moono\editor_ie.css" />
+    <Content Include="vendors\ckeditor\skins\moono\editor_ie7.css" />
+    <Content Include="vendors\ckeditor\skins\moono\editor_ie8.css" />
+    <Content Include="vendors\ckeditor\skins\moono\editor_iequirks.css" />
+    <Content Include="vendors\ckeditor\skins\moono\icons.png" />
+    <Content Include="vendors\ckeditor\skins\moono\icons_hidpi.png" />
+    <Content Include="vendors\ckeditor\skins\moono\images\arrow.png" />
+    <Content Include="vendors\ckeditor\skins\moono\images\close.png" />
+    <Content Include="vendors\ckeditor\skins\moono\images\hidpi\close.png" />
+    <Content Include="vendors\ckeditor\skins\moono\images\hidpi\lock-open.png" />
+    <Content Include="vendors\ckeditor\skins\moono\images\hidpi\lock.png" />
+    <Content Include="vendors\ckeditor\skins\moono\images\hidpi\refresh.png" />
+    <Content Include="vendors\ckeditor\skins\moono\images\lock-open.png" />
+    <Content Include="vendors\ckeditor\skins\moono\images\lock.png" />
+    <Content Include="vendors\ckeditor\skins\moono\images\refresh.png" />
+    <Content Include="vendors\ckeditor\styles.js" />
+    <Content Include="vendors\datatables\css\demo_page.css" />
+    <Content Include="vendors\datatables\css\demo_table.css" />
+    <Content Include="vendors\datatables\css\demo_table_jui.css" />
+    <Content Include="vendors\datatables\css\jquery.dataTables.css" />
+    <Content Include="vendors\datatables\css\jquery.dataTables_themeroller.css" />
+    <Content Include="vendors\datatables\images\back_disabled.png" />
+    <Content Include="vendors\datatables\images\back_enabled.png" />
+    <Content Include="vendors\datatables\images\back_enabled_hover.png" />
+    <Content Include="vendors\datatables\images\favicon.ico" />
+    <Content Include="vendors\datatables\images\forward_disabled.png" />
+    <Content Include="vendors\datatables\images\forward_enabled.png" />
+    <Content Include="vendors\datatables\images\forward_enabled_hover.png" />
+    <Content Include="vendors\datatables\images\sort_asc.png" />
+    <Content Include="vendors\datatables\images\sort_asc_disabled.png" />
+    <Content Include="vendors\datatables\images\sort_both.png" />
+    <Content Include="vendors\datatables\images\sort_desc.png" />
+    <Content Include="vendors\datatables\images\sort_desc_disabled.png" />
+    <Content Include="vendors\datatables\js\jquery.dataTables.js" />
+    <Content Include="vendors\datatables\js\jquery.dataTables.min.js" />
+    <Content Include="vendors\datatables\js\jquery.js" />
+    <Content Include="vendors\datatables\src\api\api.internal.js" />
+    <Content Include="vendors\datatables\src\api\api.methods.js" />
+    <Content Include="vendors\datatables\src\api\api.static.js" />
+    <Content Include="vendors\datatables\src\core\core.ajax.js" />
+    <Content Include="vendors\datatables\src\core\core.columns.js" />
+    <Content Include="vendors\datatables\src\core\core.constructor.js" />
+    <Content Include="vendors\datatables\src\core\core.data.js" />
+    <Content Include="vendors\datatables\src\core\core.draw.js" />
+    <Content Include="vendors\datatables\src\core\core.filter.js" />
+    <Content Include="vendors\datatables\src\core\core.info.js" />
+    <Content Include="vendors\datatables\src\core\core.init.js" />
+    <Content Include="vendors\datatables\src\core\core.length.js" />
+    <Content Include="vendors\datatables\src\core\core.page.js" />
+    <Content Include="vendors\datatables\src\core\core.processing.js" />
+    <Content Include="vendors\datatables\src\core\core.scrolling.js" />
+    <Content Include="vendors\datatables\src\core\core.sizing.js" />
+    <Content Include="vendors\datatables\src\core\core.sort.js" />
+    <Content Include="vendors\datatables\src\core\core.state.js" />
+    <Content Include="vendors\datatables\src\core\core.support.js" />
+    <Content Include="vendors\datatables\src\DataTables.js" />
+    <Content Include="vendors\datatables\src\ext\ext.classes.js" />
+    <Content Include="vendors\datatables\src\ext\ext.paging.js" />
+    <Content Include="vendors\datatables\src\ext\ext.sorting.js" />
+    <Content Include="vendors\datatables\src\ext\ext.types.js" />
+    <Content Include="vendors\datatables\src\model\model.column.js" />
+    <Content Include="vendors\datatables\src\model\model.defaults.columns.js" />
+    <Content Include="vendors\datatables\src\model\model.defaults.js" />
+    <Content Include="vendors\datatables\src\model\model.ext.js" />
+    <Content Include="vendors\datatables\src\model\model.row.js" />
+    <Content Include="vendors\datatables\src\model\model.search.js" />
+    <Content Include="vendors\datatables\src\model\model.settings.js" />
+    <Content Include="vendors\datatables\unit_testing\controller.js" />
+    <Content Include="vendors\datatables\unit_testing\index.html" />
+    <Content Include="vendors\datatables\unit_testing\performance\draw.html" />
+    <Content Include="vendors\datatables\unit_testing\performance\page.html" />
+    <Content Include="vendors\datatables\unit_testing\performance\sort.html" />
+    <Content Include="vendors\datatables\unit_testing\tests\1_dom\_zero_config.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\-complex_header.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\-iDraw.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\2512.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\2530-2.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\2530.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\2569.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\2600.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\2608.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\2635.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\2746-stable-sort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\2799.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\2840-restore-table-width.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\2914-state-save-sort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\5396-fnUpdate-arrays-mData.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\5396-fnUpdate-arrays.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\5508-xscroll-zero-content.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\6776-scrolling-table-grows.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aaSorting.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aaSortingFixed.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoColumns.bSearchable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoColumns.bSortable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoColumns.bUseRendered.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoColumns.bVisible.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoColumns.bVisible2.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoColumns.fnRender.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoColumns.iDataSort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoColumns.sClass.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoColumns.sName.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoColumns.sTitle.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoColumns.sWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\aoSearchCols.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\asStripClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bAutoWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bFilter.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bInfiniteScroll.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bJQueryUI.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bLengthChange.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bServerSide.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bSort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bSortCellsTop.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\bSortClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnCookieCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnCreatedCell.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnCreatedRow.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnDeleteRow.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnDrawCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnFilter.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnFooterCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnHeaderCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnInfoCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnInitComplete.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnRowCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnSetColumnVis.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\fnSetColumnVis2.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\html-autodetect-sort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\iDisplayLength.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\oLanguage.oPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sInfoEmpty.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sInfoPostFix.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sLengthMenu.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sUrl.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sZeroRecords.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\oSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\sAjaxSource.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\sDom.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\sPaginationType.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\sScrollXY.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\th_in_body.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\_getDataFunctions.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\_setDataFunctions.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\1_dom\_zero_config.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\39-nested-null.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\6872-default-content-missing-props.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\8549--string-sorting-nonstrings.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aaSorting.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aaSortingFixed.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aoColumns.bSearchable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aoColumns.bSortable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aoColumns.bUseRendered.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aoColumns.bVisible.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aoColumns.fnRender.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aoColumns.iDataSort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aoColumns.sClass.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aoColumns.sName.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aoColumns.sTitle.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aoColumns.sWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\aoSearchCols.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\asStripClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\bAutoWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\bFilter.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\bInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\bLengthChange.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\bPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\bProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\bServerSide.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\bSort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\bSortClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\fnCreatedCell.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\fnCreatedRow.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\fnDrawCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\fnFooterCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\fnHeaderCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\fnInitComplete.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\fnRowCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\iDisplayLength.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\js_data_mixed_types.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\oLanguage.oPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\oLanguage.sInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\oLanguage.sInfoEmpty.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\oLanguage.sInfoPostFix.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\oLanguage.sLengthMenu.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\oLanguage.sProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\oLanguage.sSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\oLanguage.sUrl.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\oLanguage.sZeroRecords.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\oSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\sAjaxSource.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\sDom.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\sPaginationType.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\2_js\_zero_config.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aaSorting.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aaSortingFixed.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.bSearchable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.bSortable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.bUseRendered.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.bVisible.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.fnRender.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.iDataSort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.sClass.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.sName.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.sTitle.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.sWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\aoSearchCols.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\asStripClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\bAutoWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\bFilter.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\bInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\bLengthChange.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\bPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\bProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\bServerSide.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\bSort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\bSortClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\fnCreatedCell.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\fnCreatedRow.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\fnDrawCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\fnHeaderCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\fnInitComplete.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\fnRowCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\fnServerData.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\iDisplayLength.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.oPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sInfoEmpty.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sInfoPostFix.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sLengthMenu.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sLoadingRecords.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sUrl.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sZeroRecords.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\oSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\sAjaxDataProp.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\sAjaxDataProp2.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\sAjaxSource.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\sDom.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\sPaginationType.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\3_ajax\_zero_config.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\-iDraw.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\2440.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\2569.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\2600.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aaSorting.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aaSortingFixed.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.bSearchable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.bSortable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.bUseRendered.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.bVisible.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.fnRender.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.sClass.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.sName.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.sTitle.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.sWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\aoSearchCols.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\asStripClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\bAutoWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\bFilter.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\bInfiniteScroll.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\bInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\bLengthChange.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\bPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\bProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\bServerSide.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\bSort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\bSortClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\fnCreatedCell.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\fnCreatedRow.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\fnDrawCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\fnHeaderCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\fnInitComplete.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\fnRowCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\iDeferLoading.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\iDisplayLength.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.oPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sInfoEmpty.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sInfoPostFix.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sLengthMenu.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sUrl.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sZeroRecords.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\oSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\sAjaxDataProp.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\sAjaxSource.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\sDom.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\sPaginationType.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\4_server-side\_zero_config.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aaSorting.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aaSortingFixed.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.bSearchable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.bSortable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.bUseRendered.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.bVisible.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.fnRender.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.iDataSort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.sClass.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.sName.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.sTitle.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.sWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\aoSearchCols.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\asStripClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\bAutoWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\bFilter.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\bInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\bLengthChange.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\bPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\bProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\bServerSide.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\bSort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\bSortClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\fnDrawCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\fnHeaderCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\fnInitComplete.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\fnRowCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\fnServerData.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\iDisplayLength.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.oPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sInfoEmpty.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sInfoPostFix.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sLengthMenu.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sUrl.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sZeroRecords.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\oSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\sAjaxSource.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\sDom.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\sPaginationType.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_arrays_subobjects.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_deep.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_mDataProp.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_null_source.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_objects.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_objects_subarrays.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aaSorting.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aaSortingFixed.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.bSearchable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.bSortable.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.bUseRendered.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.bVisible.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.fnRender.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.iDataSort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.sClass.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.sName.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.sTitle.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.sWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoSearchCols.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\asStripClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\bAutoWidth.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\bFilter.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\bInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\bLengthChange.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\bPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\bProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\bServerSide.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\bSort.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\bSortClasses.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\fnDrawCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\fnHeaderCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\fnInitComplete.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\fnRowCallback.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\fnServerData.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\iDisplayLength.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.oPaginate.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sInfo.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sInfoEmpty.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sInfoPostFix.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sLengthMenu.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sProcessing.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sUrl.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sZeroRecords.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\oSearch.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\sAjaxDataProp.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\sAjaxDataProp2.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\sAjaxSource.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\sDom.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\sPaginationType.js" />
+    <Content Include="vendors\datatables\unit_testing\tests_onhold\6_delayed_rendering\_zero_config.js" />
+    <Content Include="vendors\datatables\unit_testing\unit_test.js" />
+    <Content Include="vendors\datepicker.css" />
+    <Content Include="vendors\easypiechart\examples\excanvas.js" />
+    <Content Include="vendors\easypiechart\examples\index.html" />
+    <Content Include="vendors\easypiechart\examples\style.css" />
+    <Content Include="vendors\easypiechart\jquery.easy-pie-chart.css" />
+    <Content Include="vendors\easypiechart\jquery.easy-pie-chart.js" />
+    <Content Include="vendors\flot\examples\ajax\index.html" />
+    <Content Include="vendors\flot\examples\annotating\index.html" />
+    <Content Include="vendors\flot\examples\axes-interacting\index.html" />
+    <Content Include="vendors\flot\examples\axes-multiple\index.html" />
+    <Content Include="vendors\flot\examples\axes-time-zones\date.js" />
+    <Content Include="vendors\flot\examples\axes-time-zones\index.html" />
+    <Content Include="vendors\flot\examples\axes-time\index.html" />
+    <Content Include="vendors\flot\examples\background.png" />
+    <Content Include="vendors\flot\examples\basic-canvas.html" />
+    <Content Include="vendors\flot\examples\basic-options\index.html" />
+    <Content Include="vendors\flot\examples\basic-usage\index.html" />
+    <Content Include="vendors\flot\examples\canvas\index.html" />
+    <Content Include="vendors\flot\examples\categories\index.html" />
+    <Content Include="vendors\flot\examples\examples.css" />
+    <Content Include="vendors\flot\examples\image\hs-2004-27-a-large-web.jpg" />
+    <Content Include="vendors\flot\examples\image\index.html" />
+    <Content Include="vendors\flot\examples\index.html" />
+    <Content Include="vendors\flot\examples\interacting\index.html" />
+    <Content Include="vendors\flot\examples\navigate\arrow-down.gif" />
+    <Content Include="vendors\flot\examples\navigate\arrow-left.gif" />
+    <Content Include="vendors\flot\examples\navigate\arrow-right.gif" />
+    <Content Include="vendors\flot\examples\navigate\arrow-up.gif" />
+    <Content Include="vendors\flot\examples\navigate\index.html" />
+    <Content Include="vendors\flot\examples\percentiles\index.html" />
+    <Content Include="vendors\flot\examples\realtime\index.html" />
+    <Content Include="vendors\flot\examples\resize\index.html" />
+    <Content Include="vendors\flot\examples\selection\index.html" />
+    <Content Include="vendors\flot\examples\series-errorbars\index.html" />
+    <Content Include="vendors\flot\examples\series-pie\index.html" />
+    <Content Include="vendors\flot\examples\series-toggle\index.html" />
+    <Content Include="vendors\flot\examples\series-types\index.html" />
+    <Content Include="vendors\flot\examples\shared\jquery-ui\jquery-ui.min.css" />
+    <Content Include="vendors\flot\examples\stacking\index.html" />
+    <Content Include="vendors\flot\examples\symbols\index.html" />
+    <Content Include="vendors\flot\examples\threshold\index.html" />
+    <Content Include="vendors\flot\examples\tracking\index.html" />
+    <Content Include="vendors\flot\examples\visitors\index.html" />
+    <Content Include="vendors\flot\examples\zooming\index.html" />
+    <Content Include="vendors\flot\excanvas.js" />
+    <Content Include="vendors\flot\excanvas.min.js" />
+    <Content Include="vendors\flot\jquery.colorhelpers.js" />
+    <Content Include="vendors\flot\jquery.flot.canvas.js" />
+    <Content Include="vendors\flot\jquery.flot.categories.js" />
+    <Content Include="vendors\flot\jquery.flot.crosshair.js" />
+    <Content Include="vendors\flot\jquery.flot.errorbars.js" />
+    <Content Include="vendors\flot\jquery.flot.fillbetween.js" />
+    <Content Include="vendors\flot\jquery.flot.image.js" />
+    <Content Include="vendors\flot\jquery.flot.js" />
+    <Content Include="vendors\flot\jquery.flot.navigate.js" />
+    <Content Include="vendors\flot\jquery.flot.pie.js" />
+    <Content Include="vendors\flot\jquery.flot.resize.js" />
+    <Content Include="vendors\flot\jquery.flot.selection.js" />
+    <Content Include="vendors\flot\jquery.flot.stack.js" />
+    <Content Include="vendors\flot\jquery.flot.symbol.js" />
+    <Content Include="vendors\flot\jquery.flot.threshold.js" />
+    <Content Include="vendors\flot\jquery.flot.time.js" />
+    <Content Include="vendors\flot\jquery.js" />
+    <Content Include="vendors\flot\LICENSE.txt" />
+    <Content Include="vendors\fullcalendar\fullcalendar.css" />
+    <Content Include="vendors\fullcalendar\fullcalendar.js" />
+    <Content Include="vendors\fullcalendar\fullcalendar.min.js" />
+    <Content Include="vendors\fullcalendar\fullcalendar.print.css" />
+    <Content Include="vendors\fullcalendar\gcal.js" />
+    <Content Include="vendors\jGrowl\examples\iphone.png" />
+    <Content Include="vendors\jGrowl\examples\jgrowl-pool.html" />
+    <Content Include="vendors\jGrowl\examples\jgrowl.html" />
+    <Content Include="vendors\jGrowl\examples\multiple-containers.html" />
+    <Content Include="vendors\jGrowl\examples\sideways.html" />
+    <Content Include="vendors\jGrowl\examples\smoke.png" />
+    <Content Include="vendors\jGrowl\jquery.jgrowl.css" />
+    <Content Include="vendors\jGrowl\jquery.jgrowl.js" />
+    <Content Include="vendors\jquery-1.9.1.js" />
+    <Content Include="vendors\jquery-1.9.1.min.js" />
+    <Content Include="vendors\jquery-ui-1.10.3.js" />
+    <Content Include="vendors\jquery-validation\changelog.txt" />
+    <Content Include="vendors\jquery-validation\demo\ajaxSubmit-integration-demo.html" />
+    <Content Include="vendors\jquery-validation\demo\captcha\captcha.js" />
+    <Content Include="vendors\jquery-validation\demo\captcha\images\button.png" />
+    <Content Include="vendors\jquery-validation\demo\captcha\style.css" />
+    <Content Include="vendors\jquery-validation\demo\css\cmxform.css" />
+    <Content Include="vendors\jquery-validation\demo\css\cmxformTemplate.css" />
+    <Content Include="vendors\jquery-validation\demo\css\core.css" />
+    <Content Include="vendors\jquery-validation\demo\css\reset.css" />
+    <Content Include="vendors\jquery-validation\demo\css\screen.css" />
+    <Content Include="vendors\jquery-validation\demo\custom-messages-data-demo.html" />
+    <Content Include="vendors\jquery-validation\demo\custom-methods-demo.html" />
+    <Content Include="vendors\jquery-validation\demo\dynamic-totals.html" />
+    <Content Include="vendors\jquery-validation\demo\errorcontainer-demo.html" />
+    <Content Include="vendors\jquery-validation\demo\file_input.html" />
+    <Content Include="vendors\jquery-validation\demo\images\bg.gif" />
+    <Content Include="vendors\jquery-validation\demo\images\checked.gif" />
+    <Content Include="vendors\jquery-validation\demo\images\cmxform-divider.gif" />
+    <Content Include="vendors\jquery-validation\demo\images\cmxform-fieldset.gif" />
+    <Content Include="vendors\jquery-validation\demo\images\loading.gif" />
+    <Content Include="vendors\jquery-validation\demo\images\unchecked.gif" />
+    <Content Include="vendors\jquery-validation\demo\index.html" />
+    <Content Include="vendors\jquery-validation\demo\jquerymobile.html" />
+    <Content Include="vendors\jquery-validation\demo\login\images\bg.gif" />
+    <Content Include="vendors\jquery-validation\demo\login\images\header1.jpg" />
+    <Content Include="vendors\jquery-validation\demo\login\images\page.gif" />
+    <Content Include="vendors\jquery-validation\demo\login\images\required_star.gif" />
+    <Content Include="vendors\jquery-validation\demo\login\index.html" />
+    <Content Include="vendors\jquery-validation\demo\login\screen.css" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\backRequiredGray.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\back_green-fade.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\back_nav_blue.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\blank.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\button-submit.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\favicon.ico" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\help.png" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\left-nav-callout-long.png" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\login-sprite.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\logo_marketo.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\sf.png" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\step1-24.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\step2-24.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\step3-24.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\tab-sprite.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\tab_green.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\time.png" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\toggle.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\images\warning.gif" />
+    <Content Include="vendors\jquery-validation\demo\marketo\index.html" />
+    <Content Include="vendors\jquery-validation\demo\marketo\jquery.maskedinput.js" />
+    <Content Include="vendors\jquery-validation\demo\marketo\mktSignup.js" />
+    <Content Include="vendors\jquery-validation\demo\marketo\step2.htm" />
+    <Content Include="vendors\jquery-validation\demo\marketo\stylesheet.css" />
+    <Content Include="vendors\jquery-validation\demo\milk\bg.gif" />
+    <Content Include="vendors\jquery-validation\demo\milk\index.html" />
+    <Content Include="vendors\jquery-validation\demo\milk\left_white.png" />
+    <Content Include="vendors\jquery-validation\demo\milk\milk.css" />
+    <Content Include="vendors\jquery-validation\demo\milk\milk.png" />
+    <Content Include="vendors\jquery-validation\demo\milk\right_white.png" />
+    <Content Include="vendors\jquery-validation\demo\multipart\index.html" />
+    <Content Include="vendors\jquery-validation\demo\multipart\js\jquery.maskedinput-1.0.js" />
+    <Content Include="vendors\jquery-validation\demo\multipart\js\ui.accordion.js" />
+    <Content Include="vendors\jquery-validation\demo\multipart\js\ui.core.js" />
+    <Content Include="vendors\jquery-validation\demo\multipart\style.css" />
+    <Content Include="vendors\jquery-validation\demo\radio-checkbox-select-demo.html" />
+    <Content Include="vendors\jquery-validation\demo\tabs\index.html" />
+    <Content Include="vendors\jquery-validation\demo\themerollered.html" />
+    <Content Include="vendors\jquery-validation\demo\tinymce\index.html" />
+    <Content Include="vendors\jquery-validation\demo\tinymce\themes\simple\editor_template.js" />
+    <Content Include="vendors\jquery-validation\demo\tinymce\themes\simple\img\icons.gif" />
+    <Content Include="vendors\jquery-validation\demo\tinymce\themes\simple\langs\en.js" />
+    <Content Include="vendors\jquery-validation\demo\tinymce\themes\simple\skins\default\ui.css" />
+    <Content Include="vendors\jquery-validation\demo\tinymce\tiny_mce.js" />
+    <Content Include="vendors\jquery-validation\dist\additional-methods.js" />
+    <Content Include="vendors\jquery-validation\dist\additional-methods.min.js" />
+    <Content Include="vendors\jquery-validation\dist\jquery.validate.js" />
+    <Content Include="vendors\jquery-validation\dist\jquery.validate.min.js" />
+    <Content Include="vendors\jquery-validation\lib\jquery-1.6.4.js" />
+    <Content Include="vendors\jquery-validation\lib\jquery-1.7.2.js" />
+    <Content Include="vendors\jquery-validation\lib\jquery-1.8.3.js" />
+    <Content Include="vendors\jquery-validation\lib\jquery-1.9.0.js" />
+    <Content Include="vendors\jquery-validation\lib\jquery.form.js" />
+    <Content Include="vendors\jquery-validation\lib\jquery.js" />
+    <Content Include="vendors\jquery-validation\lib\jquery.mockjax.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_ar.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_bg.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_ca.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_cs.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_da.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_de.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_el.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_es.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_et.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_eu.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_fa.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_fi.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_fr.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_he.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_hr.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_hu.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_it.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_ja.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_ka.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_kk.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_ko.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_lt.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_lv.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_my.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_nl.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_no.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_pl.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_pt_BR.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_pt_PT.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_ro.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_ru.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_si.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_sk.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_sl.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_sr.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_sv.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_th.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_tr.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_uk.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_vi.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_zh.js" />
+    <Content Include="vendors\jquery-validation\localization\messages_zh_TW.js" />
+    <Content Include="vendors\jquery-validation\localization\methods_de.js" />
+    <Content Include="vendors\jquery-validation\localization\methods_nl.js" />
+    <Content Include="vendors\jquery-validation\localization\methods_pt.js" />
+    <Content Include="vendors\jquery-validation\test\events.html" />
+    <Content Include="vendors\jquery-validation\test\firebug\errorIcon.png" />
+    <Content Include="vendors\jquery-validation\test\firebug\firebug.css" />
+    <Content Include="vendors\jquery-validation\test\firebug\firebug.html" />
+    <Content Include="vendors\jquery-validation\test\firebug\firebug.js" />
+    <Content Include="vendors\jquery-validation\test\firebug\firebugx.js" />
+    <Content Include="vendors\jquery-validation\test\firebug\infoIcon.png" />
+    <Content Include="vendors\jquery-validation\test\firebug\warningIcon.png" />
+    <Content Include="vendors\jquery-validation\test\index.html" />
+    <Content Include="vendors\jquery-validation\test\jquery.js" />
+    <Content Include="vendors\jquery-validation\test\large.html" />
+    <Content Include="vendors\jquery-validation\test\messages.js" />
+    <Content Include="vendors\jquery-validation\test\methods.js" />
+    <Content Include="vendors\jquery-validation\test\qunit\qunit.css" />
+    <Content Include="vendors\jquery-validation\test\qunit\qunit.js" />
+    <Content Include="vendors\jquery-validation\test\rules.js" />
+    <Content Include="vendors\jquery-validation\test\selects\index.html" />
+    <Content Include="vendors\jquery-validation\test\tabs.html" />
+    <Content Include="vendors\jquery-validation\test\test.js" />
+    <Content Include="vendors\jquery.knob.js" />
+    <Content Include="vendors\jquery.uniform.min.js" />
+    <Content Include="vendors\modernizr-2.6.2-respond-1.1.0.min.js" />
+    <Content Include="vendors\morris\morris.css" />
+    <Content Include="vendors\morris\morris.js" />
+    <Content Include="vendors\morris\morris.min.js" />
+    <Content Include="vendors\raphael-min.js" />
+    <Content Include="vendors\tinymce\changelog.txt" />
+    <Content Include="vendors\tinymce\js\tinymce\jquery.tinymce.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\license.txt" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\advlist\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\anchor\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\autolink\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\autoresize\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\autosave\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\bbcode\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\charmap\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\code\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\compat3x\editable_selects.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\compat3x\form_utils.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\compat3x\mctabs.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\compat3x\tiny_mce_popup.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\compat3x\validate.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\contextmenu\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\directionality\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-cool.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-cry.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-embarassed.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-foot-in-mouth.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-frown.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-innocent.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-kiss.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-laughing.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-money-mouth.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-sealed.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-smile.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-surprised.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-tongue-out.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-undecided.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-wink.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\img\smiley-yell.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\emoticons\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\example\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\example_dependency\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\fullpage\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\fullscreen\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\hr\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\image\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\importcss\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\insertdatetime\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\layer\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\legacyoutput\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\link\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\lists\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\media\moxieplayer.swf" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\media\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\nonbreaking\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\noneditable\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\pagebreak\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\paste\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\preview\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\print\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\save\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\searchreplace\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\spellchecker\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\tabfocus\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\table\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\template\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\textcolor\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\visualblocks\css\visualblocks.css" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\visualblocks\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\visualchars\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\plugins\wordcount\plugin.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\skins\lightgray\content.inline.min.css" />
+    <Content Include="vendors\tinymce\js\tinymce\skins\lightgray\content.min.css" />
+    <Content Include="vendors\tinymce\js\tinymce\skins\lightgray\img\anchor.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\skins\lightgray\img\loader.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\skins\lightgray\img\object.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\skins\lightgray\img\trans.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\skins\lightgray\img\wline.gif" />
+    <Content Include="vendors\tinymce\js\tinymce\skins\lightgray\skin.ie7.min.css" />
+    <Content Include="vendors\tinymce\js\tinymce\skins\lightgray\skin.min.css" />
+    <Content Include="vendors\tinymce\js\tinymce\themes\modern\theme.min.js" />
+    <Content Include="vendors\tinymce\js\tinymce\tinymce.min.js" />
+    <Content Include="vendors\tinymce\LICENSE.TXT" />
+    <Content Include="vendors\uniform.default.css" />
+    <Content Include="vendors\wizard\jquery.bootstrap.wizard.js" />
+    <Content Include="vendors\wizard\jquery.bootstrap.wizard.min.js" />
+    <Content Include="vendors\wysiwyg\bootstrap-wysihtml5.css" />
+    <Content Include="vendors\wysiwyg\bootstrap-wysihtml5.js" />
+    <Content Include="vendors\wysiwyg\wysihtml5-0.3.0.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Content\Site.css" />
+    <Content Include="Scripts\_references.js" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Account\_ChangePasswordPartial.cshtml" />
+    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
+    <Content Include="Views\Account\_RemoveExternalLoginsPartial.cshtml" />
+    <Content Include="Views\Account\_SetPasswordPartial.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Manage.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Account\ExternalLoginFailure.cshtml" />
+    <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_LoginPartial.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Website_Content\custom.js" />
+    <Content Include="Website_Content\flaunt.js" />
+    <Content Include="Website_Content\ga.js" />
+    <Content Include="Website_Content\Images\banner.jpg" />
+    <Content Include="Website_Content\Images\banner_2.jpg" />
+    <Content Include="Website_Content\Images\banner_3.jpg" />
+    <Content Include="Website_Content\Images\banner_4.jpg" />
+    <Content Include="Website_Content\Images\banner_5.jpg" />
+    <Content Include="Website_Content\Images\banner_6.jpg" />
+    <Content Include="Website_Content\Images\product_1.jpg" />
+    <Content Include="Website_Content\Images\product_2.jpg" />
+    <Content Include="Website_Content\Images\product_3.jpg" />
+    <Content Include="Website_Content\Images\product_4.jpg" />
+    <Content Include="Website_Content\Images\product_5.jpg" />
+    <Content Include="Website_Content\Images\product_6.jpg" />
+    <Content Include="Website_Content\Images\product_7.jpg" />
+    <Content Include="Website_Content\jquery-1.10.2.js" />
+    <Content Include="Website_Content\jquery.flexisel.js" />
+    <Content Include="Website_Content\jquery.themepunch.revolution.min.js" />
+    <Content Include="Website_Content\jquery.totemticker.js" />
+    <Content Include="Website_Content\minify.css" />
+    <Content Include="Website_Content\minify.js" />
+    <Content Include="Website_Content\minify_002.js" />
+    <Content Include="Website_Content\modernizr-2.6.2.js" />
+    <Content Include="Website_Content\responsive-css.css" />
+    <Content Include="Website_Content\style.css" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Filters\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="Models\MilkDistribution.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>MilkDistribution.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\MilkDistribution.edmx.diagram">
+      <DependentUpon>MilkDistribution.edmx</DependentUpon>
+    </Content>
+    <Content Include="App_Browsers\qt.browser" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\fonts\fontawesome-webfont.eot" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\fonts\fontawesome-webfont.woff" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\fonts\FontAwesome.otf" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\animated.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\bordered-pulled.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\core.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\fixed-width.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\font-awesome.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\icons.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\larger.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\list.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\mixins.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\path.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\rotated-flipped.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\screen-reader.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\stacked.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\less\variables.less" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\font-awesome.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_animated.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_bordered-pulled.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_core.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_fixed-width.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_icons.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_larger.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_list.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_mixins.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_path.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_rotated-flipped.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_screen-reader.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_stacked.scss" />
+    <Content Include="Content\New_Login\fonts\font-awesome-4.7.0\scss\_variables.scss" />
+    <Content Include="Content\New_Login\fonts\iconic\fonts\Material-Design-Iconic-Font.eot" />
+    <Content Include="Content\New_Login\fonts\iconic\fonts\Material-Design-Iconic-Font.svg" />
+    <Content Include="Content\New_Login\fonts\iconic\fonts\Material-Design-Iconic-Font.ttf" />
+    <Content Include="Content\New_Login\fonts\iconic\fonts\Material-Design-Iconic-Font.woff" />
+    <Content Include="Content\New_Login\fonts\iconic\fonts\Material-Design-Iconic-Font.woff2" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-Black.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-BlackItalic.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-Bold.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-BoldItalic.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-ExtraBold.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-ExtraBoldItalic.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-ExtraLight.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-ExtraLightItalic.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-Italic.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-Light.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-LightItalic.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-Medium.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-MediumItalic.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-Regular.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-SemiBold.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-SemiBoldItalic.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-Thin.ttf" />
+    <Content Include="Content\New_Login\fonts\poppins\Poppins-ThinItalic.ttf" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap-grid.css.map" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap-grid.min.css.map" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap-reboot.css.map" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap.css.map" />
+    <Content Include="Content\New_Login\vendor\bootstrap\css\bootstrap.min.css.map" />
+    <Content Include="Content\vendors\datatables.net-bs\.bower.json" />
+    <Content Include="Content\vendors\datatables.net-bs\bower.json" />
+    <Content Include="Content\vendors\datatables.net-bs\Readme.md" />
+    <Content Include="Content\vendors\datatables.net-buttons-bs\.bower.json" />
+    <Content Include="Content\vendors\datatables.net-buttons-bs\bower.json" />
+    <Content Include="Content\vendors\datatables.net-buttons-bs\Readme.md" />
+    <Content Include="Content\vendors\datatables.net-buttons\.bower.json" />
+    <Content Include="Content\vendors\datatables.net-buttons\bower.json" />
+    <Content Include="Content\vendors\datatables.net-buttons\Readme.md" />
+    <Content Include="Content\vendors\datatables.net-fixedheader-bs\.bower.json" />
+    <Content Include="Content\vendors\datatables.net-fixedheader-bs\bower.json" />
+    <Content Include="Content\vendors\datatables.net-fixedheader-bs\Readme.md" />
+    <Content Include="Content\vendors\datatables.net-fixedheader\.bower.json" />
+    <Content Include="Content\vendors\datatables.net-fixedheader\bower.json" />
+    <Content Include="Content\vendors\datatables.net-fixedheader\Readme.md" />
+    <Content Include="Content\vendors\datatables.net-keytable\.bower.json" />
+    <Content Include="Content\vendors\datatables.net-keytable\bower.json" />
+    <Content Include="Content\vendors\datatables.net-keytable\Readme.md" />
+    <Content Include="Content\vendors\datatables.net-responsive-bs\.bower.json" />
+    <Content Include="Content\vendors\datatables.net-responsive-bs\bower.json" />
+    <Content Include="Content\vendors\datatables.net-responsive-bs\Readme.md" />
+    <Content Include="Content\vendors\datatables.net-responsive\.bower.json" />
+    <Content Include="Content\vendors\datatables.net-responsive\bower.json" />
+    <Content Include="Content\vendors\datatables.net-responsive\Readme.md" />
+    <Content Include="Content\vendors\datatables.net-scroller-bs\.bower.json" />
+    <Content Include="Content\vendors\datatables.net-scroller-bs\bower.json" />
+    <Content Include="Content\vendors\datatables.net-scroller-bs\Readme.md" />
+    <Content Include="Content\vendors\datatables.net-scroller\.bower.json" />
+    <Content Include="Content\vendors\datatables.net-scroller\bower.json" />
+    <Content Include="Content\vendors\datatables.net-scroller\Readme.md" />
+    <Content Include="Content\vendors\datatables.net\.bower.json" />
+    <Content Include="Content\vendors\datatables.net\bower.json" />
+    <Content Include="Content\vendors\datatables.net\Readme.md" />
+    <Content Include="Content\vendors\jszip\.bower.json" />
+    <Content Include="Content\vendors\jszip\bower.json" />
+    <Content Include="Content\vendors\jszip\CHANGES.md" />
+    <Content Include="Content\vendors\jszip\component.json" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\constructor.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\constructor_load.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\file_data.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\file_name.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\file_regex.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\filter.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\folder_data.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\folder_regex.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\generate.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\load.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\remove.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_jszip\support.md" />
+    <Content Include="Content\vendors\jszip\documentation\api_zipobject.md" />
+    <Content Include="Content\vendors\jszip\documentation\contributing.md" />
+    <Content Include="Content\vendors\jszip\documentation\examples.md" />
+    <Content Include="Content\vendors\jszip\documentation\faq.md" />
+    <Content Include="Content\vendors\jszip\documentation\howto\read_zip.md" />
+    <Content Include="Content\vendors\jszip\documentation\howto\write_zip.md" />
+    <Content Include="Content\vendors\jszip\documentation\limitations.md" />
+    <Content Include="Content\vendors\jszip\documentation\upgrade_guide.md" />
+    <Content Include="Content\vendors\jszip\LICENSE.markdown" />
+    <Content Include="Content\vendors\jszip\package.json" />
+    <Content Include="Content\vendors\jszip\README.markdown" />
+    <Content Include="Content\vendors\jszip\_config.yml" />
+    <Content Include="Content\vendors\pdfmake\.bower.json" />
+    <Content Include="Content\vendors\pdfmake\bower.json" />
+    <Content Include="Content\vendors\pdfmake\build\pdfmake.min.js.map" />
+    <Content Include="Content\vendors\pdfmake\LICENSE" />
+    <None Include="Models\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </None>
+    <None Include="Models\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </None>
+    <None Include="vendors\bootstrap-wysihtml5\.gitignore" />
+    <None Include="vendors\bootstrap-wysihtml5\.settings\.gitignore" />
+    <None Include="vendors\bootstrap-wysihtml5\component.json" />
+    <None Include="vendors\bootstrap-wysihtml5\Gemfile" />
+    <None Include="vendors\bootstrap-wysihtml5\Gemfile.lock" />
+    <None Include="vendors\bootstrap-wysihtml5\LICENCE" />
+    <None Include="vendors\bootstrap-wysihtml5\Rakefile" />
+    <None Include="vendors\bootstrap-wysihtml5\readme.textile" />
+    <None Include="vendors\bootstrap-wysihtml5\test\lib" />
+    <None Include="vendors\bootstrap-wysihtml5\test\README" />
+    <None Include="vendors\bootstrap-wysihtml5\VERSION" />
+    <None Include="vendors\ckeditor\CHANGES.md" />
+    <None Include="vendors\ckeditor\LICENSE.md" />
+    <None Include="vendors\ckeditor\plugins\scayt\LICENSE.md" />
+    <None Include="vendors\ckeditor\plugins\scayt\README.md" />
+    <None Include="vendors\ckeditor\plugins\wsc\LICENSE.md" />
+    <None Include="vendors\ckeditor\plugins\wsc\README.md" />
+    <None Include="vendors\ckeditor\README.md" />
+    <None Include="vendors\ckeditor\samples\assets\posteddata.php" />
+    <None Include="vendors\ckeditor\samples\plugins\htmlwriter\assets\outputforflash\outputforflash.fla" />
+    <None Include="vendors\ckeditor\samples\sample_posteddata.php" />
+    <None Include="vendors\ckeditor\skins\moono\readme.md" />
+    <None Include="vendors\datatables\images\Sorting icons.psd" />
+    <None Include="vendors\datatables\unit_testing\controller.php" />
+    <None Include="vendors\datatables\unit_testing\performance\large.php" />
+    <None Include="vendors\datatables\unit_testing\templates\-complex_header.php" />
+    <None Include="vendors\datatables\unit_testing\templates\2512.php" />
+    <None Include="vendors\datatables\unit_testing\templates\6776.php" />
+    <None Include="vendors\datatables\unit_testing\templates\complex_header_2.php" />
+    <None Include="vendors\datatables\unit_testing\templates\deferred_table.php" />
+    <None Include="vendors\datatables\unit_testing\templates\dom_data.php" />
+    <None Include="vendors\datatables\unit_testing\templates\dom_data_th.php" />
+    <None Include="vendors\datatables\unit_testing\templates\dom_data_two_headers.php" />
+    <None Include="vendors\datatables\unit_testing\templates\dymanic_table.php" />
+    <None Include="vendors\datatables\unit_testing\templates\empty_table.php" />
+    <None Include="vendors\datatables\unit_testing\templates\html_table.php" />
+    <None Include="vendors\datatables\unit_testing\templates\js_data.php" />
+    <None Include="vendors\datatables\unit_testing\templates\js_data_mixed_types.php" />
+    <None Include="vendors\datatables\unit_testing\templates\two_tables.php" />
+    <None Include="vendors\flot\.gitignore" />
+    <None Include="vendors\flot\.travis.yml" />
+    <None Include="vendors\flot\API.md" />
+    <None Include="vendors\flot\component.json" />
+    <None Include="vendors\flot\CONTRIBUTING.md" />
+    <None Include="vendors\flot\examples\ajax\data-eu-gdp-growth-1.json" />
+    <None Include="vendors\flot\examples\ajax\data-eu-gdp-growth-2.json" />
+    <None Include="vendors\flot\examples\ajax\data-eu-gdp-growth-3.json" />
+    <None Include="vendors\flot\examples\ajax\data-eu-gdp-growth-4.json" />
+    <None Include="vendors\flot\examples\ajax\data-eu-gdp-growth-5.json" />
+    <None Include="vendors\flot\examples\ajax\data-eu-gdp-growth.json" />
+    <None Include="vendors\flot\examples\ajax\data-japan-gdp-growth.json" />
+    <None Include="vendors\flot\examples\ajax\data-usa-gdp-growth.json" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\africa" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\antarctica" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\asia" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\australasia" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\backward" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\etcetera" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\europe" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\factory" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\iso3166.tab" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\leapseconds" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\northamerica" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\pacificnew" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\solar87" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\solar88" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\solar89" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\southamerica" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\systemv" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\yearistype.sh" />
+    <None Include="vendors\flot\examples\axes-time-zones\tz\zone.tab" />
+    <None Include="vendors\flot\FAQ.md" />
+    <None Include="vendors\flot\flot.jquery.json" />
+    <None Include="vendors\flot\Makefile" />
+    <None Include="vendors\flot\NEWS.md" />
+    <None Include="vendors\flot\package.json" />
+    <None Include="vendors\flot\PLUGINS.md" />
+    <None Include="vendors\flot\README.md" />
+    <None Include="vendors\jGrowl\.gitignore" />
+    <None Include="vendors\jGrowl\jgrowl.jquery.json" />
+    <None Include="vendors\jGrowl\LICENSE" />
+    <None Include="vendors\jGrowl\README.md" />
+    <None Include="vendors\jquery-validation\demo\captcha\fonts\Anorexia.ttf" />
+    <None Include="vendors\jquery-validation\demo\captcha\images\image.php" />
+    <None Include="vendors\jquery-validation\demo\captcha\image_req.php" />
+    <None Include="vendors\jquery-validation\demo\captcha\index.php" />
+    <None Include="vendors\jquery-validation\demo\captcha\newsession.php" />
+    <None Include="vendors\jquery-validation\demo\captcha\process.php" />
+    <None Include="vendors\jquery-validation\demo\captcha\rand.php" />
+    <None Include="vendors\jquery-validation\package.json" />
+    <None Include="vendors\jquery-validation\README.md" />
+    <None Include="vendors\tinymce\js\tinymce\langs\readme.md" />
+    <None Include="vendors\tinymce\js\tinymce\skins\lightgray\fonts\icomoon-small.eot" />
+    <None Include="vendors\tinymce\js\tinymce\skins\lightgray\fonts\icomoon-small.svg" />
+    <None Include="vendors\tinymce\js\tinymce\skins\lightgray\fonts\icomoon-small.ttf" />
+    <None Include="vendors\tinymce\js\tinymce\skins\lightgray\fonts\icomoon-small.woff" />
+    <None Include="vendors\tinymce\js\tinymce\skins\lightgray\fonts\icomoon.eot" />
+    <None Include="vendors\tinymce\js\tinymce\skins\lightgray\fonts\icomoon.svg" />
+    <None Include="vendors\tinymce\js\tinymce\skins\lightgray\fonts\icomoon.ttf" />
+    <None Include="vendors\tinymce\js\tinymce\skins\lightgray\fonts\icomoon.woff" />
+    <None Include="vendors\tinymce\js\tinymce\skins\lightgray\fonts\readme.md" />
+    <Content Include="Views\MilkMaster\MilkMasterLog.cshtml" />
+    <Content Include="Views\MilkMaster\CreateMilkType.cshtml" />
+    <Content Include="Views\MilkMaster\ZoneList.cshtml" />
+    <Content Include="Views\MilkMaster\CreateZone.cshtml" />
+    <Content Include="Views\MilkMaster\MilkSalesList.cshtml" />
+    <Content Include="Views\MilkMaster\CreateMilkSalesRate.cshtml" />
+    <Content Include="Views\MilkMaster\RetailerList.cshtml" />
+    <Content Include="Views\MilkMaster\CreateRetailer.cshtml" />
+    <Content Include="Views\MilkMaster\ProdiuctList.cshtml" />
+    <Content Include="Views\MilkMaster\CreateProduct.cshtml" />
+    <Content Include="Views\MilkMaster\BasicProductList.cshtml" />
+    <Content Include="Views\MilkMaster\CreateBasicProduct.cshtml" />
+    <Content Include="Views\MilkMaster\EditMilkType.cshtml" />
+    <Content Include="Views\MilkMaster\EditZone.cshtml" />
+    <Content Include="Views\MilkMaster\EditMilkSalesRate.cshtml" />
+    <Content Include="Views\MilkMaster\CreateRoute.cshtml" />
+    <Content Include="Views\MilkMaster\RouteList.cshtml" />
+    <Content Include="Views\MilkMaster\EditRoute.cshtml" />
+    <Content Include="Views\MilkMaster\TripList.cshtml" />
+    <Content Include="Views\MilkMaster\CreateTrip.cshtml" />
+    <Content Include="Views\MilkMaster\EditTrip.cshtml" />
+    <Content Include="Views\MilkMaster\EditRetailer.cshtml" />
+    <Content Include="Views\MilkMaster\EditBasicProduct.cshtml" />
+    <Content Include="Views\Home\DashBoard.cshtml" />
+    <Content Include="Views\MilkMaster\UnitList.cshtml" />
+    <Content Include="Views\MilkMaster\CreateUnit.cshtml" />
+    <Content Include="Views\MilkMaster\EditUnit.cshtml" />
+    <Content Include="Views\MilkMaster\PackUnitList.cshtml" />
+    <Content Include="Views\MilkMaster\CreatePackUnit.cshtml" />
+    <Content Include="Views\MilkMaster\EditPackUnit.cshtml" />
+    <Content Include="Views\MilkMaster\EditProduct.cshtml" />
+    <Content Include="Views\MilkMaster\DepoList.cshtml" />
+    <Content Include="Views\MilkMaster\EditDepo.cshtml" />
+    <Content Include="Views\MilkMaster\CreateDepo.cshtml" />
+    <Content Include="Views\MilkMaster\BankList.cshtml" />
+    <Content Include="Views\MilkMaster\CreateBank.cshtml" />
+    <Content Include="Views\MilkMaster\EditBank.cshtml" />
+    <Content Include="Views\MilkMaster\DepoRateList.cshtml" />
+    <Content Include="Views\MilkMaster\CreateDepoRate.cshtml" />
+    <Content Include="Views\MilkMaster\EditDepoRate.cshtml" />
+    <Content Include="Views\MilkMaster\PartyList.cshtml" />
+    <Content Include="Views\MilkMaster\CreateParty.cshtml" />
+    <Content Include="Views\MilkMaster\EditParty.cshtml" />
+    <Content Include="Views\MilkMaster\DisplayMilkType.cshtml" />
+    <Content Include="Views\MilkMaster\DisplayZone.cshtml" />
+    <Content Include="Views\MilkMaster\CreditLimitList.cshtml" />
+    <Content Include="Views\MilkMaster\EditCreditLimit.cshtml" />
+    <Content Include="Views\MilkMaster\ViewRoute.cshtml" />
+    <Content Include="Views\MilkMaster\OperationAreaList.cshtml" />
+    <Content Include="Views\Shared\_LayoutArea.cshtml" />
+    <Content Include="Views\MilkMaster\DisplayRetailer.cshtml" />
+    <Content Include="Views\MilkDemand\MilkDemandList.cshtml" />
+    <Content Include="Views\MilkDemand\CreateMilkDemand.cshtml" />
+    <Content Include="Views\ProductDemand\CreateProductDemand.cshtml" />
+    <Content Include="Views\ProductDemand\ProductDemandList.cshtml" />
+    <Content Include="Views\ProductPurchase\CreateProductPurchase.cshtml" />
+    <Content Include="Views\ProductPurchase\ProductPurchaseList.cshtml" />
+    <Content Include="Views\MilkPurchase\CreateMilkPurchase.cshtml" />
+    <Content Include="Views\MilkPurchase\MilkPurchaseList.cshtml" />
+    <Content Include="Views\PartyPayment\CreatePartyPayment.cshtml" />
+    <Content Include="Views\PartyPayment\PartyPaymentList.cshtml" />
+    <Content Include="Views\PenaltyPayment\PenaltyPaymentList.cshtml" />
+    <Content Include="Views\PenaltyPayment\CreatePenaltyPayment.cshtml" />
+    <Content Include="Views\RetailerDiscount\RetailerDiscountList.cshtml" />
+    <Content Include="Views\RetailerDiscount\CreateRetailerDiscount.cshtml" />
+    <Content Include="Views\Milk_TripAdjustment\MilkTripList.cshtml" />
+    <Content Include="Views\DemandReport\DailyMilkDemandReport.cshtml" />
+    <Content Include="Views\DemandReport\DailyMilkDemandDetails.cshtml" />
+    <Content Include="Views\DemandReport\DailyProductDemandReport.cshtml" />
+    <Content Include="Views\DemandReport\DailyProdctDemandDetails.cshtml" />
+    <Content Include="Views\DistributionSheet\MilkDistributionSheet.cshtml" />
+    <Content Include="Views\DistributionSheet\MilkDistributionList.cshtml" />
+    <Content Include="Views\DistributionSheet\ProductDistributionSheet.cshtml" />
+    <Content Include="Views\DistributionSheet\ProductDistributionList.cshtml" />
+    <Content Include="Views\LedgerReport\CreatePartyLedger.cshtml" />
+    <Content Include="Views\LedgerReport\GetPartyLedgerDetails.cshtml" />
+    <Content Include="Views\LedgerReport\CreateRetailerLedger.cshtml" />
+    <Content Include="Views\FinancialYear\CreateFinancial.cshtml" />
+    <Content Include="Views\LedgerReport\GetRetailerLedgerDetails.cshtml" />
+    <Content Include="Views\PurchaseReport\MilkPurchaseReport.cshtml" />
+    <Content Include="Views\PurchaseReport\MilkPurchaseReportDetail.cshtml" />
+    <Content Include="Views\PurchaseReport\ProductPurchaseReport.cshtml" />
+    <Content Include="Views\PurchaseReport\ProductPurchaseReportDetail.cshtml" />
+    <Content Include="Views\ProductSalesReport\ProductSalesReport.cshtml" />
+    <Content Include="Views\ProductSalesReport\ProductSalesReportDetail.cshtml" />
+    <Content Include="Views\PurchaseReport\DepoWiseMilkPurchaseReport.cshtml" />
+    <Content Include="Views\PurchaseReport\DepoWiseMilkPurchaseReportDetail.cshtml" />
+    <Content Include="Views\ProductSalesReport\ZoneWiseProductSalesReport.cshtml" />
+    <Content Include="Views\ProductSalesReport\ZoneWiseProductSalesReportDetail.cshtml" />
+    <Content Include="Views\RetailerBalanceReport\RetailerBalanceReport.cshtml" />
+    <Content Include="Views\RetailerBalanceReport\GetRetailerBalanceDetails.cshtml" />
+    <Content Include="Views\RetailerMilkSalesReport\MilkSalesReport.cshtml" />
+    <Content Include="Views\RetailerMilkSalesReport\RetailerMilkSalesDetails.cshtml" />
+    <Content Include="Views\RetailerProductSalesReport\ProductSalesReport.cshtml" />
+    <Content Include="Views\RetailerProductSalesReport\ProductSalesReportDetails.cshtml" />
+    <Content Include="Views\RetailerConsolidateReport\RetailerConsoleReport.cshtml" />
+    <Content Include="Views\RetailerConsolidateReport\RetailerConsoleReportDetails.cshtml" />
+    <Content Include="Views\DateWiseCashCollection\CashCollection.cshtml" />
+    <Content Include="Views\DateWiseCashCollection\CashCollectionDetails.cshtml" />
+    <Content Include="Views\ZoneWiseMilkSalesReport\ZoneWiseMilkSales.cshtml" />
+    <Content Include="Views\ZoneWiseMilkSalesReport\ZoneWiseMilkSalesDetails.cshtml" />
+    <Content Include="Views\CompleteSalesReport\ConjugateSalesReportDetails.cshtml" />
+    <Content Include="Views\CompleteSalesReport\ConjugateSalesReport.cshtml" />
+    <Content Include="Views\CompletePurchaseReport\ConjugatePurchaseReport.cshtml" />
+    <Content Include="Views\StockReport\MilkProductStockReport.cshtml" />
+    <Content Include="Views\StockReport\MilkProductStockReportDetail.cshtml" />
+    <Content Include="Views\SalesTaxReport\SaleTax.cshtml" />
+    <Content Include="Views\GrossProfitReport\GrossProfit.cshtml" />
+    <Content Include="Views\GrossProfitReport\GrossProfitDetails.cshtml" />
+    <Content Include="Views\SalePurchaseComparison\Comparison.cshtml" />
+    <Content Include="Views\SalePurchaseComparison\ComparisonDetails.cshtml" />
+    <Content Include="Views\RetailerWiseAvgSale\SaleComparisonDetails.cshtml" />
+    <Content Include="Views\RetailerWiseAvgSale\SaleComparison.cshtml" />
+    <Content Include="Views\RetailerWiseTurnoverReport\Turnover.cshtml" />
+    <Content Include="Views\RetailerWiseTurnoverReport\TurnoverDetails.cshtml" />
+    <Content Include="Views\RetailerPhysicalPerformance\RetailerPhysicalPerformance.cshtml" />
+    <Content Include="Views\RetailerPhysicalPerformance\RetailerPhysicalPerformanceDetails.cshtml" />
+    <Content Include="Views\SalesTaxReport\SalesTaxReportDetail.cshtml" />
+    <Content Include="Views\MilkDemand\EditMilkDemand.cshtml" />
+    <Content Include="Views\MilkPurchase\EditMilkPurchase.cshtml" />
+    <Content Include="Views\ProductPurchase\EditProductPurchase.cshtml" />
+    <Content Include="Views\ProductDemand\EditProductDemand.cshtml" />
+    <Content Include="Views\RoleUser\CreateRole.cshtml" />
+    <Content Include="Views\RoleUser\RoleList.cshtml" />
+    <Content Include="Views\RoleUser\EditRole.cshtml" />
+    <Content Include="Views\RoleUser\CreateUser.cshtml" />
+    <Content Include="Views\RoleUser\EditUser.cshtml" />
+    <Content Include="Views\RoleUser\UserList.cshtml" />
+    <Content Include="Views\MilkMaster\CreateOperationArea.cshtml" />
+    <Content Include="Views\MilkMaster\EditOperationArea.cshtml" />
+    <Content Include="Views\MilkMaster\AreaList.cshtml" />
+    <Content Include="Views\Menu\ShowAllMenu.cshtml" />
+    <Content Include="Views\NoMilkDemand\NoMilk.cshtml" />
+    <Content Include="Views\NoMilkDemand\NoMilkDetails.cshtml" />
+    <Content Include="Views\CashCollectionReport\ZoneWiseCashSummary.cshtml" />
+    <Content Include="Views\CashCollectionReport\ZoneWiseCashSummaryDetails.cshtml" />
+    <Content Include="Views\CashCollectionReport\BankWiseCashSummary.cshtml" />
+    <Content Include="Views\CashCollectionReport\BankWiseCashSummaryDetails.cshtml" />
+    <Content Include="Views\CashCollectionReport\ZoneWiseCashSummary_PDF.cshtml" />
+    <Content Include="Views\CashCollectionReport\BankWiseCashSummary_PDF.cshtml" />
+    <Content Include="Views\CompleteSalesReport\CompleteSales_PDF.cshtml" />
+    <Content Include="Views\NoMilkDemand\NoMilkDemand_PDF.cshtml" />
+    <Content Include="Views\ProductSalesReport\ZoneWiseProductSales_PDF.cshtml" />
+    <Content Include="Views\ProductSalesReport\ProductSales_PDF.cshtml" />
+    <Content Include="Views\SalesTaxReport\SaleTax_PDF.cshtml" />
+    <Content Include="Views\ZoneWiseMilkSalesReport\ZoneWiseMilkSales_PDF.cshtml" />
+    <Content Include="Views\CompletePurchaseReport\CompletePurchase_PDF.cshtml" />
+    <Content Include="Views\PurchaseReport\MilkPurchase_PDF.cshtml" />
+    <Content Include="Views\PurchaseReport\ProductPurchase_PDF.cshtml" />
+    <Content Include="Views\PurchaseReport\DepoWiseMilk_PDF.cshtml" />
+    <Content Include="Views\DemandReport\MilkDemand_PDF.cshtml" />
+    <Content Include="Views\DemandReport\ProductDemand_PDF.cshtml" />
+    <Content Include="Views\DistributionSheet\MilkDistribution_PDF.cshtml" />
+    <Content Include="Views\DistributionSheet\ProductDistribution_PDF.cshtml" />
+    <Content Include="Views\StockReport\Stock_PDF.cshtml" />
+    <Content Include="Views\LedgerReport\PartyLedger_PDF.cshtml" />
+    <Content Include="Views\GrossProfitReport\GrossProfit_PDF.cshtml" />
+    <Content Include="Views\SalePurchaseComparison\Comparison_PDF.cshtml" />
+    <Content Include="Views\DateWiseCashCollection\CashCollection_PDF.cshtml" />
+    <Content Include="Views\RetailerBalanceReport\RetailerBalance_PDF.cshtml" />
+    <Content Include="Views\LedgerReport\RetailerLedger_PDF.cshtml" />
+    <Content Include="Views\RetailerMilkSalesReport\RetailerMilkSales_PDF.cshtml" />
+    <Content Include="Views\RetailerProductSalesReport\RetailerProductSales_PDF.cshtml" />
+    <Content Include="Views\RetailerPhysicalPerformance\RetailerPhysical_PDF.cshtml" />
+    <Content Include="Views\RetailerWiseAvgSale\SaleComparison_PDF.cshtml" />
+    <Content Include="Views\RetailerWiseTurnoverReport\Turnover_PDF.cshtml" />
+    <Content Include="Views\TripAdjustmentMilk\MilkTripAdjustment.cshtml" />
+    <Content Include="Views\CrateDeposite\CreateCrateDeposite.cshtml" />
+    <Content Include="Views\CrateDeposite\CrateDepositeList.cshtml" />
+    <Content Include="Views\CrateDeposite\EditCrateDeposite.cshtml" />
+    <Content Include="Views\CrateDeposite\CrateDepositeReport.cshtml" />
+    <Content Include="Views\CrateDeposite\GetCrateDepositeReport.cshtml" />
+    <Content Include="Views\CrateDeposite\CrateDeposite_PDF.cshtml" />
+    <Content Include="Views\RetailerConsolidateReport\RetailerConsoleReport_PDF.cshtml" />
+    <Content Include="Views\TripAdjustmentMilk\CreateMilkTripAdjustment.cshtml" />
+    <Content Include="Views\ChangePassword\ChangePasswordCreate.cshtml" />
+    <Content Include="Views\CrateDeposite\DepoWisrCrateReport.cshtml" />
+    <Content Include="Views\CrateDeposite\DateWiseCrateDeposite_PDF.cshtml" />
+    <Content Include="Views\CashCollectionReport\RetailerWiseCashCollection.cshtml" />
+    <Content Include="Views\CashCollectionReport\retailerWiseCollection_PDF.cshtml" />
+    <Content Include="Views\CashCollectionReport\BankWiseRetailerCashDetails.cshtml" />
+    <Content Include="Views\CashCollectionReport\BankWiseRetailerCashDetails_PDF.cshtml" />
+    <Content Include="Views\GeneralSetting\EditAllow.cshtml" />
+    <Content Include="Views\GeneralSetting\CreditLimitAction.cshtml" />
+    <Content Include="Views\RetailerDiscount\EditRetailerDiscount.cshtml" />
+    <Content Include="Views\DistributionSheet\ProductDistribution_SLIP.cshtml" />
+    <Content Include="Views\Upload\UploadMilkDemand.cshtml" />
+    <Content Include="Views\Upload\UploadProductDemand.cshtml" />
+    <Content Include="Views\LedgerReport\RetailerLedger_PDFALL.cshtml" />
+    <Content Include="Views\LedgerReport\DirectRetailerAll.cshtml" />
+    <Content Include="Views\PartyPayment\EditPartyPayment.cshtml" />
+    <Content Include="Views\PenaltyPayment\EditPenaltyPayment.cshtml" />
+    <Content Include="Views\RetailerDemand\RetailerMilkDemand.cshtml" />
+    <Content Include="Views\RetailerDemand\RetailerProductDemand.cshtml" />
+    <Content Include="Views\RetailerDemand\RetailerProductDemandList.cshtml" />
+    <Content Include="Views\RetailerDemand\RetailerMilkDemandList.cshtml" />
+    <Content Include="Views\RetailerDemand\EditRetailerMilkDemand.cshtml" />
+    <Content Include="Views\RetailerDemand\EditRetailerProductDemand.cshtml" />
+    <Content Include="Views\DateWisePurchaseSales\DateWisePurchase.cshtml" />
+    <Content Include="Views\DateWisePurchaseSales\DateWisePurchaseReportDetail.cshtml" />
+    <Content Include="Views\DateWisePurchaseSales\DateWiseSalesReportDetail.cshtml" />
+    <Content Include="Views\DateWisePurchaseSales\DateWiseSalesReport.cshtml" />
+    <Content Include="Views\DateWisePurchaseSales\DateWisePurchaseReport_PDF.cshtml" />
+    <Content Include="Views\DateWisePurchaseSales\DateWiseSalesReport_PDF.cshtml" />
+    <Content Include="Views\MilkDemand\MilkListSHow.cshtml" />
+    <Content Include="Views\ProductDemand\ProductDemandListShow.cshtml" />
+    <Content Include="Views\ProductPurchase\ProductPurchaseListShow.cshtml" />
+    <Content Include="Views\MilkPurchase\MilkPurchaseListShow.cshtml" />
+    <Content Include="Views\PartyPayment\PartyPaymentListShow.cshtml" />
+    <Content Include="Views\LedgerReport\RetailerOwnLedger.cshtml" />
+    <Content Include="Views\DistributionSheet\MilkDistributionListZoneWise.cshtml" />
+    <Content Include="Views\Invoice\InvoiceSearch.cshtml" />
+    <Content Include="Views\Invoice\RetailerInvoice.cshtml" />
+    <Content Include="Views\Invoice\RetailerInvoiceProduct.cshtml" />
+    <Content Include="Views\MilkDemand\EditMilkDemandNew.cshtml" />
+    <Content Include="Views\ProductDemand\EditProductDemandNew.cshtml" />
+    <Content Include="Views\MilkPurchase\EditMilkPurchaseNew.cshtml" />
+    <Content Include="Views\ProductPurchase\EditProductPurchaseNew.cshtml" />
+    <Content Include="Views\GeneralSetting\EditSetting.cshtml" />
+    <Content Include="Views\Home\RetailerDashBoard.cshtml" />
+    <Content Include="Views\Home\MobileLogin.cshtml" />
+    <Content Include="Views\CrateDeposite\CrateDepositeListShow.cshtml" />
+    <Content Include="Views\LedgerReport\DeliverySMSTest.cshtml" />
+    <Content Include="Views\LedgerReport\DeliverySMS.cshtml" />
+    <Content Include="Views\RetailerPerformance\RetailerPerformance.cshtml" />
+    <Content Include="Views\RetailerPerformance\RetailerPerformanceDetails.cshtml" />
+    <Content Include="Views\PurchaseReport\PhycicalProductPurchaseReport.cshtml" />
+    <Content Include="Views\PurchaseReport\PhycicalProductPurchaseReportDetail.cshtml" />
+    <Content Include="Views\PurchaseReport\PhysicalProductPurchase_PDF.cshtml" />
+    <Content Include="Views\ProductAdjustment\ProductTripAdjustment.cshtml" />
+    <Content Include="Views\ProductAdjustment\TripAdjustProduct.cshtml" />
+    <Content Include="Views\DateWisePurchaseSales\DateWisePurchaseReportDetailTest.cshtml" />
+    <Content Include="Views\CompletePurchaseReport\ConjugatePurchaseReportDetails.cshtml" />
+    <Content Include="Views\DateWisePurchaseSales\DateWiseSalesReportAll.cshtml" />
+    <Content Include="Views\ProductSalesReport\ZoneWiseProductSalesReportAll.cshtml" />
+    <Content Include="Views\Home\ForgotPassword.cshtml" />
+    <Content Include="Views\Home\ForgotPasswordMobile.cshtml" />
+    <Content Include="Views\GeneralSetting\CreditLimit.cshtml" />
+    <Content Include="Views\MilkDemand\CreateOldMilkDemand.cshtml" />
+    <Content Include="Views\ProductDemand\DemandOnOldDate.cshtml" />
+    <Content Include="Views\ProductDemand\CreateProductDemandOld.cshtml" />
+    <Content Include="Views\RetailerPurchase\DateWisePurchase.cshtml" />
+    <Content Include="Views\RetailerPurchase\DateWisePurchaseReportDetailTest.cshtml" />
+    <Content Include="Views\RetailerPurchase\DateWisePurchaseReport_PDF.cshtml" />
+    <Content Include="Views\GeneralSetting\CreditLimit_Product.cshtml" />
+    <Content Include="Views\Deposite\CreateDeposite.cshtml" />
+    <Content Include="Views\Deposite\DepositeListShow.cshtml" />
+    <Content Include="Views\Deposite\DepositeList.cshtml" />
+    <Content Include="Views\Deposite\EditDeposite.cshtml" />
+    <Content Include="Views\Notification\SendNotification.cshtml" />
+    <Content Include="Views\Invoice\RetailerInvoiceProduct_GST.cshtml" />
+    <Content Include="Views\GST_Report\Gst_B2B.cshtml" />
+    <Content Include="Views\GST_Report\Gst_B2B_Details.cshtml" />
+    <Content Include="Views\GST_Report\Gst_B2C.cshtml" />
+    <Content Include="Views\GST_Report\Gst_B2C_Details.cshtml" />
+    <Content Include="Views\GST_Report\ConjugateHSNReport.cshtml" />
+    <Content Include="Views\GST_Report\ConjugateHSNReportDetails.cshtml" />
+    <Content Include="Views\RetailerSales\ConjugateSalesReport.cshtml" />
+    <Content Include="Views\RetailerSales\ConjugateSalesReportDetails.cshtml" />
+    <Content Include="Views\GST_Report\Get_BillNo.cshtml" />
+    <Content Include="Views\GST_Report\BillNo.cshtml" />
+    <Content Include="Views\Reset_AllInvoice\Blank.cshtml" />
+    <Content Include="Views\RetailerOpening\CalculateOpening.cshtml" />
+    <Content Include="Views\IceCreamMaster\IceCreamTypeList.cshtml" />
+    <Content Include="Views\IceCreamMaster\CreateIceCreamType.cshtml" />
+    <Content Include="Views\IceCreamMaster\EditIceCreamType.cshtml" />
+    <Content Include="Views\IceCreamMaster\IceCreamList.cshtml" />
+    <Content Include="Views\IceCreamMaster\CreateIceCreamProduct.cshtml" />
+    <Content Include="Views\IceCreamMaster\EditIceCreamProduct.cshtml" />
+    <Content Include="Views\IceCreamTransaction\IceCreamDemandListShow.cshtml" />
+    <Content Include="Views\IceCreamTransaction\IceCreamDemandList.cshtml" />
+    <Content Include="Views\IceCreamTransaction\CreateIceCreamDemand.cshtml" />
+    <Content Include="Views\IceCreamTransaction\EditIceCreamDemand.cshtml" />
+    <Content Include="Views\IceCreamTransaction\EditIceCreamDemandNew.cshtml" />
+    <Content Include="Views\IceCreamReport\ZoneWiseIceCreamReport.cshtml" />
+    <Content Include="Views\IceCreamReport\ZoneWiseIceCreamReportAll.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamSalesReport.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamSalesReportDetail.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamSales_PDF.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamPurchaseReport.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamPurchaseReportDetail.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamPurchase_PDF.cshtml" />
+    <Content Include="Views\IceCreamReport\DailyIceCreamDemandReport.cshtml" />
+    <Content Include="Views\IceCreamReport\DailyIceCreamDemandReportDetails.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamDemand_PDF.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamDistributionSheet.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamDistributionList.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamDistribution_PDF.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamDistribution_SLIP.cshtml" />
+    <Content Include="Views\IceCreamReport\RetailerIceCreamSalesReport.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamSalesReportDetails.cshtml" />
+    <Content Include="Views\IceCreamReport\RetailerIceCreamSales_PDF.cshtml" />
+    <Content Include="Views\IceCreamTransaction\IceCreamPurchaseListShow.cshtml" />
+    <Content Include="Views\IceCreamTransaction\IceCreamPurchaseList.cshtml" />
+    <Content Include="Views\IceCreamTransaction\CreateIceCreamPurchase.cshtml" />
+    <Content Include="Views\IceCreamTransaction\EditIceCreamPurchase.cshtml" />
+    <Content Include="Views\IceCreamTransaction\EditIceCreamPurchaseNew.cshtml" />
+    <Content Include="Views\IceCreamTransaction\IceCreamTripAdjustment.cshtml" />
+    <Content Include="Views\IceCreamTransaction\TripAdjustIceCream.cshtml" />
+    <Content Include="Views\LedgerReport\RetailerIceCreamLedger.cshtml" />
+    <Content Include="Views\LedgerReport\GetIceCreamLedgerDetails.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamStock.cshtml" />
+    <Content Include="Views\IceCreamReport\IceCreamStockReportDetail.cshtml" />
+    <Content Include="Views\IceCreamReport\Stock_PDF.cshtml" />
+    <Content Include="Views\IceCreamReport\RetailerIceCreamBalanceReport.cshtml" />
+    <Content Include="Views\IceCreamReport\GetRetailerIceBalanceDetails.cshtml" />
+    <Content Include="Views\IceCreamReport\RetailerIceCreamBalance_PDF.cshtml" />
+    <Content Include="Views\IceCreamReport\CashCollection.cshtml" />
+    <Content Include="Views\IceCreamReport\CashCollection_PDF.cshtml" />
+    <Content Include="Views\IceCreamReport\BankWiseCashSummary.cshtml" />
+    <Content Include="Views\IceCreamReport\BankWiseCashSummaryDetails.cshtml" />
+    <Content Include="Views\IceCreamReport\BankWiseRetailerCashDetails.cshtml" />
+    <Content Include="Views\IceCreamReport\BankWiseCashSummary_PDF.cshtml" />
+    <Content Include="Views\IceCreamReport\BankWiseRetailerCashDetails_PDF.cshtml" />
+    <Content Include="Views\IceCreamReport\CashCollectionDetails.cshtml" />
+    <Content Include="Views\GST_Report\Gst_B2C_Register.cshtml" />
+    <Content Include="Views\GST_Report\Gst_B2C_Details_Register.cshtml" />
+    <Content Include="Views\RetailerPhysicalPerformance\MonthReportDetails.cshtml" />
+    <Content Include="Views\RetailerPhysicalPerformance\MonthReport.cshtml" />
+    <Content Include="Views\CashCollectionReport\DateWiseCashSummaryDetails.cshtml" />
+    <Content Include="Views\CashCollectionReport\DateWiseCashSummary.cshtml" />
+    <Content Include="Views\Invoice\RetailerInvoiceIceCream_GST.cshtml" />
+    <Content Include="Views\RetailerSales\RetailerGstReportDetails.cshtml" />
+    <Content Include="Views\RetailerSales\RetailerGstReport.cshtml" />
+    <Content Include="Views\RetailerSales\DateWiseSale.cshtml" />
+    <Content Include="Views\RetailerSales\DateWiseSalesDetails.cshtml" />
+    <Content Include="Views\MilkDemand\MilkDemandToday.cshtml" />
+    <Content Include="Views\DemandReport\ProductDemandSummary.cshtml" />
+    <Content Include="Views\DemandReport\ProductDemandSummaryDetails.cshtml" />
+    <Content Include="Views\Home\Login.cshtml" />
+    <Content Include="Views\StockReport\MilkStockReport.cshtml" />
+    <Content Include="Views\StockReport\MilkStockReportDetail.cshtml" />
+    <Content Include="Views\StockReport\ProductStockReport.cshtml" />
+    <Content Include="Views\StockReport\ProductStockReportDetail.cshtml" />
+    <Content Include="Views\CashCollectionReport\DayCollectionDetails.cshtml" />
+    <Content Include="Views\CashCollectionReport\DayCollection.cshtml" />
+    <Content Include="Views\Home\OtpLogin.cshtml" />
+    <Content Include="Views\CrateDeposite\CrateDepositeListReceipt.cshtml" />
+    <Content Include="Views\CrateDeposite\DepoWiseCrate.cshtml" />
+    <Content Include="Views\CrateDeposite\DepoWiseCrateDetails.cshtml" />
+    <Content Include="Views\CrateDeposite\ZoneWiseCrate.cshtml" />
+    <Content Include="Views\CrateDeposite\ZoneWiseCrateDetails.cshtml" />
+    <Content Include="Views\Home\LandWebsite.cshtml" />
+    <Content Include="Views\Home\NoticeList.cshtml" />
+    <Content Include="Views\Home\CreateNotice.cshtml" />
+    <Content Include="Views\Home\EditNotice.cshtml" />
+    <Content Include="Views\RetailerPhysicalPerformance\ProductRetailerSheet.cshtml" />
+    <Content Include="Views\RetailerPhysicalPerformance\ProductRetailerSheetDetails.cshtml" />
+    <Content Include="Views\RetailerPhysicalPerformance\RetailerSheet.cshtml" />
+    <Content Include="Views\RetailerPhysicalPerformance\RetailerSheetDetails.cshtml" />
+    <Content Include="Views\GST_Report\B2BproductHSNReport.cshtml" />
+    <Content Include="Views\GST_Report\B2BproductHSNReportDetails.cshtml" />
+    <Content Include="Views\GST_Report\B2CproductHSNReport.cshtml" />
+    <Content Include="Views\GST_Report\B2CproductHSNReportDetails.cshtml" />
+    <Content Include="Views\GST_Report\B2BmilkHSNReport.cshtml" />
+    <Content Include="Views\GST_Report\B2BmilkHSNReportDetails.cshtml" />
+    <Content Include="Views\GST_Report\B2CmilkHSNReport.cshtml" />
+    <Content Include="Views\GST_Report\B2CmilkHSNReportDetails.cshtml" />
+    <Content Include="Views\GST_Report\Gstr_1.cshtml" />
+    <Content Include="Views\GST_Report\Gstr_1_Details.cshtml" />
+    <Content Include="Views\MilkDemand\EditedMilkDemand.cshtml" />
+    <Content Include="Views\ProductDemand\EditedProductDemand.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>11968</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>
+          </IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

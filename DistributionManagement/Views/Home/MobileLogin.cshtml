@@ -1,0 +1,112 @@
+﻿@model DistributionManagement.Models.Users_MSTR
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Login</title>
+ 
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <!-- Bootstrap -->
+    @*<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link href="bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet" media="screen">
+    <link href="assets/styles.css" rel="stylesheet" media="screen">
+    <script src="vendors/jquery-1.9.1.min.js"></script>
+    <script src="bootstrap/js/bootstrap.min.js"></script>
+    <script src="js/vendor/modernizr-2.6.2-respond-1.1.0.min.js"></script>*@
+    <link href="~/bootstrap/css/responsive-style.css" rel="stylesheet" />
+    <link href="~/bootstrap/css/mob_logn.css" rel="stylesheet" />
+
+      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+      <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    
+
+
+    <script type="text/javascript">
+        var j$ = jQuery.noConflict();
+        j$(document).ready(function () {
+            j$('.forgot').click(function () {
+                j$("#myModal").modal('show');
+                j$.post("/Home/ForgotPasswordMobile", function (data) {
+                    j$("#modalresult").html(data);
+                });
+            });
+        });
+    </script>
+
+
+</head>
+<body id="login">
+    <div class="container">
+
+        @using (Html.BeginForm("MobileLogin", "Home", FormMethod.Post, new { @class = "babare_bg form-signin" }))
+        {
+            if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+            @Html.ValidationSummary(true)
+    <div class="lognn">
+        <h2>Please Login Here</h2>
+        <div class="cllr"></div>
+        @Html.TextBoxFor(m => m.UserName, new { @class = "logr-txtr", @placeholder = "User Name" })
+      
+        
+        @*<input class="logr-txtr" type="text" placeholder="Type Name" id="" name="">*@
+        <div class="cllr"></div>
+        @Html.PasswordFor(m => m.Password, new { @class = "logr-txtr", @placeholder = "Password" })
+        @*<input class="logr-txtr" type="password" placeholder="Type Password" id="" name="">*@
+        <div class="cllr"></div>
+        <button class="logr-btnnr" type="submit">Sign in</button>
+        <button type="button" class="btn btn-danger forgot">Forgot Password</button>
+        @*<input class="logr-btnnr" type="submit" value="SUBMIT" name="" id="">*@
+    </div>
+
+        }
+
+    </div> <!-- /container -->
+
+    @*---------------------------------------------------For POP UP----------------------------------------------*@
+  
+
+        <div class="modal fade" id="myModal" role="dialog">
+         
+                <div class="modal-dialog">
+
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="myModalLabel" style="font-size:18px">Forgot your password?<small>Enter your mobile number, we will send you a code for password reset.</small></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div id="modalresult"></div>
+                        </div>
+                        @*<div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        </div>*@
+                    </div>
+
+                </div>
+            </div>
+
+   
+    @*-----------------------------------------------------------------For POP UP----------------------------------------------*@
+
+</body>
+
+</html>

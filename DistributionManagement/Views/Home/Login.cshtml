@@ -1,0 +1,150 @@
+﻿@model DistributionManagement.Models.Users_MSTR
+@{Layout = null;}
+
+
+<head>
+    <title>Login Sinhamarketing</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--===============================================================================================-->
+    <link rel="icon" type="image/png" href="~/Content/New_Login/images/icons/favicon.ico" />
+
+    <!--===============================================================================================-->
+    @*<link rel="stylesheet" type="text/css" href="vendor/bootstrap/css/bootstrap.min.css">*@
+    <link href="~/Content/New_Login/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <!--===============================================================================================-->
+    @*<link rel="stylesheet" type="text/css" href="fonts/font-awesome-4.7.0/css/font-awesome.min.css">*@
+    <link href="~/Content/New_Login/fonts/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <!--===============================================================================================-->
+    @*<link rel="stylesheet" type="text/css" href="fonts/iconic/css/material-design-iconic-font.min.css">*@
+    <link href="~/Content/New_Login/fonts/iconic/css/material-design-iconic-font.min.css" rel="stylesheet" />
+    @*<link href="~/Content/New_Login/fonts/iconic/css/material-design-iconic-font.css" rel="stylesheet" />*@
+    <!--===============================================================================================-->
+    @*<link rel="stylesheet" type="text/css" href="vendor/animate/animate.css">*@
+    <link href="~/Content/New_Login/vendor/animate/animate.css" rel="stylesheet" />
+    <!--===============================================================================================-->
+    @*<link rel="stylesheet" type="text/css" href="vendor/css-hamburgers/hamburgers.min.css">*@
+    <link href="~/Content/New_Login/vendor/css-hamburgers/hamburgers.min.css" rel="stylesheet" />
+    <!--===============================================================================================-->
+    @*<link rel="stylesheet" type="text/css" href="vendor/animsition/css/animsition.min.css">*@
+    <link href="~/Content/New_Login/vendor/animsition/css/animsition.min.css" rel="stylesheet" />
+    <!--===============================================================================================-->
+    @*<link rel="stylesheet" type="text/css" href="vendor/select2/select2.min.css">*@
+    <link href="~/Content/New_Login/vendor/select2/select2.min.css" rel="stylesheet" />
+    <!--===============================================================================================-->
+    @*<link rel="stylesheet" type="text/css" href="vendor/daterangepicker/daterangepicker.css">*@
+    <!--===============================================================================================-->
+    @*<link rel="stylesheet" type="text/css" href="css/util.css">*@
+    <link href="~/Content/New_Login/css/util.css" rel="stylesheet" />
+    <link href="~/Content/New_Login/css/main.css" rel="stylesheet" />
+    @*<link rel="stylesheet" type="text/css" href="css/main.css">*@
+    <!--===============================================================================================-->
+
+
+    <style>
+        .login100-form-logo {
+        }
+    </style>
+
+    
+</head>
+
+
+
+
+<body>
+    <div class="limiter">
+        <div class="container-login100" style="background-image: url('/Content/New_Login/images/bg-01.jpg')">
+
+
+            <div class="wrap-login100">
+                @*<form class="login100-form validate-form">*@
+                @using (Html.BeginForm("Login", "Home", FormMethod.Post, new { @class = "login100-form validate-form" }))
+                {
+                    <span class="login100-form-logo">
+                        @*<i class="zmdi zmdi-landscape"></i>*@
+                        <img src="~/Images/sinha_first.png" />
+                    </span>
+                    if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger alert-dismissable">
+                            <i class="fa fa-ban"></i>
+                            <button class="close" aria-hidden="true" data-dismiss="alert" type="button">×</button>
+                            <b>Error!</b>
+                            @ViewBag.Error
+                        </div>
+                    }
+                    @*<span class="login100-form-title p-b-34 p-t-27">
+                            Log in
+                        </span>*@
+
+                    <div class="wrap-input100 validate-input" data-validate="Enter Email Id">
+                        @Html.TextBoxFor(m => m.UserName, new { @class = "input100", @placeholder = "User Id" })
+
+                        @*<input class="input100"  type="text" placeholder="Username">*@
+                        <span class="focus-input100" data-placeholder="&#xf207;"></span>
+                    </div>
+
+                    <div class="wrap-input100 validate-input" data-validate="Enter password">
+                        @*<input class="input100" type="password" name="pass" placeholder="Password">*@
+                        @Html.PasswordFor(m => m.Password, new { @class = "input100", @placeholder = "Password" })
+
+                        <span class="focus-input100" data-placeholder="&#xf191;"></span>
+                    </div>
+
+                    @*<div class="contact100-form-checkbox">
+                            <input class="input-checkbox100" id="ckb1" type="checkbox" name="remember-me">
+                            <label class="label-checkbox100" for="ckb1">
+                                Remember me
+                            </label>
+                        </div>*@
+
+                    <div class="container-login100-form-btn">
+
+                        <button class="login100-form-btn">
+                            Login
+                        </button>
+                    </div>
+
+                    <div class="text-center p-t-20">
+                        <a href="#" class="txt1 pull-left"><b>Forgot Password</b></a>
+                        @*<a class="txt1" href="#">
+                                Forgot Password?
+                            </a>*@
+                    </div>
+
+                    <div class="text-center p-t-50">
+                        <div style="color:black" class="txt1">Best viewed with Mozilla Firefox® 62.x or higher,Chrome 67 or higher & the screen resolution is 1366 x 768 pixels. </div>
+
+                    </div>
+                }
+                @*</form>*@
+            </div>
+        </div>
+    </div>
+
+
+    @*<div id="dropDownSelect1"></div>*@
+    <!--===============================================================================================-->
+    @*<script src="vendor/jquery/jquery-3.2.1.min.js"></script>*@
+    <script src="~/Content/New_Login/vendor/jquery/jquery-3.2.1.min.js"></script>
+    <!--===============================================================================================-->
+    @*<script src="vendor/animsition/js/animsition.min.js"></script>*@
+    <script src="~/Content/New_Login/vendor/animsition/js/animsition.min.js"></script>
+    <!--===============================================================================================-->
+    @*<script src="vendor/bootstrap/js/popper.js"></script>*@
+    @*<script src="vendor/bootstrap/js/bootstrap.min.js"></script>*@
+    <script src="~/Content/New_Login/vendor/bootstrap/js/popper.js"></script>
+    <script src="~/Content/New_Login/vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <!--===============================================================================================-->
+    @*<script src="vendor/select2/select2.min.js"></script>*@
+    <!--===============================================================================================-->
+    @*<script src="vendor/daterangepicker/moment.min.js"></script>*@
+    @*<script src="vendor/daterangepicker/daterangepicker.js"></script>*@
+    <!--===============================================================================================-->
+    @*<script src="vendor/countdowntime/countdowntime.js"></script>*@
+    <!--===============================================================================================-->
+    @*<script src="js/main.js"></script>*@
+    <script src="~/Content/New_Login/js/main.js"></script>
+</body>

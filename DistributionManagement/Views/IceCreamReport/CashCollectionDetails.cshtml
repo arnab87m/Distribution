@@ -1,0 +1,138 @@
+﻿@model DistributionManagement.Models.DailyMilkDemandReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Retailer Milk Sales";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+}
+
+
+<style>
+    .table th, .table td {
+        text-align: center;
+    }
+</style>
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Daily Cash Collection Details</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th class="center">Sl No</th>
+                            <th align="center">Date</th>
+                            @{var List = Model.milkDemandList.GroupBy(g => g.zoneName).OrderBy(g => g.Key);
+
+                            }
+                            @foreach (var item in List)
+                            {
+                                <th>
+                                    @item.Key
+                                </th>
+                            }
+
+                            <th>Total</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @*@foreach (var item1 in Model.milkDemandList.GroupBy(g => new { g.Date, g.zoneName }).ToList())*@
+                        @foreach (var item1 in Model.milkDemandList.GroupBy(g => g.Date).ToList())
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+                                <td>@slNo</td>
+                                <td>
+                                    @item1.Key
+                                </td>
+
+
+                                @{var zonewise = Model.milkDemandList.Where(r => r.Date == item1.Key).OrderBy(d => d.Date).ThenBy(g => g.zoneName);
+                                int chk = 0;
+                                decimal? totalRow = 0;
+                                }
+
+
+                                @foreach (var grp1 in List)
+                                {
+                                    chk = 0;
+
+                                    foreach (var item in zonewise)
+                                    {
+
+                                        if (item.zoneName == grp1.Key)
+                                        {
+                                            totalRow = totalRow + item.DepositeAmount;
+                                            <td>@item.DepositeAmount</td>
+                                            chk++;
+
+                                        }
+                                    }
+                                    if (chk == 0)
+                                    {
+                                        <td>0</td>
+                                    }
+
+                                }
+                                <td>@totalRow</td>
+
+                            </tr>
+                        }
+
+                        <tr>
+                            <td colspan="2">Grand Total</td>
+
+                            @{var zone = Model.milkDemandList.GroupBy(g => g.zoneName).ToList();
+                            int chk1 = 0;
+                            decimal? totalRow1 = 0;
+                            }
+
+
+                            @foreach (var grp1 in List)
+                            {
+                                chk1 = 0;
+
+                                foreach (var item in zone)
+                                {
+
+                                    if (item.Key == grp1.Key)
+                                    {
+                                        totalRow1 = totalRow1 + item.Sum(s => s.DepositeAmount);
+                                        <td>@item.Sum(s => s.DepositeAmount)</td>
+                                        chk1++;
+
+                                    }
+                                }
+                                if (chk1 == 0)
+                                {
+                                    <td>0</td>
+                                }
+
+                            }
+                            <td>@totalRow1</td>
+                        </tr>
+
+
+
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

@@ -1,0 +1,70 @@
+﻿@model DistributionManagement.Models.MilkPurchaseReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Milk Purchase Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Milk Purchase Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Date</th>
+                            <th> Invoice No </th>
+                            <th> Particular </th>
+                            <th> Amount </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.milkPurchaseList)
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+
+                                <td>@slNo</td>
+                                <td>@item.Date</td>
+                                <td>@item.InvoiceNo</td>
+                                <td>@item.MilkName</td>
+                                <td>@item.Amount</td>
+                            </tr>
+                        }
+
+
+                        <tr>
+                            <td colspan="3"><b>Total</b></td>
+                            <td>
+                            @foreach (var item in Model.milkPurchaseListMain)
+                            {
+                                @item.IndividualMilkName
+                            }
+                                </td>
+                            <td>@Model.milkPurchaseList.Sum(s=>s.Amount)</td>
+                        </tr>
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

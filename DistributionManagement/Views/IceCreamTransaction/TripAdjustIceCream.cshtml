@@ -1,0 +1,131 @@
+﻿@model DistributionManagement.Models.TripAdjustmentModelView
+
+@{
+    ViewBag.Title = "Trip adjustment Ice Cream";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+
+}
+
+<script>
+    $(document).ready(function () {
+
+        var Supply = 0;
+
+
+        $('.supply').each(function () {
+            Supply += parseFloat(this.value) || 0;
+        });
+
+        $('#GrandSupply').val(Supply);
+
+    });
+
+    $('.supply').keyup(function (event) {
+
+        var Supply = 0;
+        var comptd = $(this).closest('td');
+        var comptr = comptd.closest('tr');
+        var demand = $(this).val();
+
+
+        $('.supply').each(function () {
+            Supply += parseFloat(this.value) || 0;
+        });
+
+        $('#GrandSupply').val(Supply);
+
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        $(".supply").keydown(function (e) {
+            // Allow: backspace, delete, tab, escape, enter and .
+            if ($.inArray(e.keyCode, [46, 8, 9, 27, 13, 110, 190]) !== -1 ||
+                // Allow: Ctrl+A, Command+A
+                (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+                // Allow: home, end, left, right, down, up
+                (e.keyCode >= 35 && e.keyCode <= 40)) {
+                // let it happen, don't do anything
+                return;
+            }
+            // Ensure that it is a number and stop the keypress
+            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                e.preventDefault();
+            }
+        });
+    });
+
+</script>
+
+
+
+@using (Html.BeginForm("AdjustTripForIceCream", "IceCreamTransaction", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+
+    <div class="row-fluid">
+        <!-- block -->
+        <div class="block">
+
+            <div class="wht_pdng block-content collapse in">
+                <div class="mkl_hdng">
+                    Trip Adjustment
+                    <button type="submit" class="btn btn-success pull-right" id="btnshow">Adjust Ice Cream</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="alag table table-bordered">
+
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th> Zone </th>
+                                <th> Place </th>
+                                <th> Demand </th>
+                                <th> Supply </th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @Html.HiddenFor(m => m.TimeDate)
+                            @Html.HiddenFor(m => m.ProductId)
+                            @Html.HiddenFor(m => m.TripId)
+                            @Html.HiddenFor(m => m.ZoneId)
+
+                            @for (int i = 0; i < Model.adjustProduct.Count(); i++)
+                            {
+                                <tr>
+                                    <td>@Html.TextBoxFor(model => Model.adjustProduct[i].RetailerCode, new { @class = "input-xlarge demand", @readonly = "readonly", @tabindex = "-1" })</td>
+                                    <td>@Html.TextBoxFor(model => Model.adjustProduct[i].ZoneName, new { @class = "input-xlarge demand", @readonly = "readonly", @tabindex = "-1" })</td>
+                                    <td>@Html.TextBoxFor(model => Model.adjustProduct[i].Place, new { @class = "input-xlarge demand", @readonly = "readonly", @tabindex = "-1" })</td>
+                                    <td>
+                                        @Html.TextBoxFor(model => Model.adjustProduct[i].TotalDemand, new { @class = "input-xlarge demand", @readonly = "readonly", @tabindex = "-1" })
+                                    @Html.HiddenFor(model => Model.adjustProduct[i].DemandId)
+                                </td>
+                                <td>@Html.TextBoxFor(model => Model.adjustProduct[i].TotalSupply, new { @class = "input-xlarge supply" })</td>
+                            </tr>
+
+                            }
+
+                            <tr>
+                                <td colspan="3">Total</td>
+                                <td>@Model.adjustProduct.Sum(s => s.TotalDemand)</td>
+                                <td>@Html.TextBoxFor(model => Model.GrandSupply, new { @class = "input-xlarge GSupp", @readonly = "readonly", @tabindex = "-1" })</td>
+
+
+                            </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- /block -->
+    </div>
+}

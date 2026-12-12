@@ -1,0 +1,307 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+
+    int slNo = 0;
+}
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <script src="~/vendors/bootstrap-datepicker.js"></script>
+    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
+
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+
+        .ui-autocomplete-loading {
+            background: white url('../../Images/ajax-loader(1).gif') right center no-repeat;
+        }
+    </style>
+    <script>
+        $(document).ready(function () {
+            $(".datepicker").datepicker();
+        });
+
+    </script>
+    <script type="text/javascript">
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        $j("#SendMsg").hide();
+        $j('#btnshow').click(function () {
+
+            var fromdate = $j("#DateFrom").val();
+            var todate = $j("#DateTo").val();
+            var retailerId = $j("#RetailerId").val();
+
+            if (fromdate == "") {
+                messageBox1("From Date Can Not Be Left Blank")
+                return false;
+            }
+
+            if (todate == "") {
+                messageBox1("To Date Can Not Be Left Blank")
+                return false;
+            }
+
+            if (retailerId == "") {
+                messageBox1("Please Enter Retailer Code")
+                return false;
+            }
+
+
+            if ((Date.parse(fromdate)) > (Date.parse(todate))) {
+                messageBox1("From Date cannot be greater than To Date")
+                return false;
+            }
+            $j("#please-wait").show();
+            $j.post("/LedgerReport/GetIceCreamLedgerDetails", { retailerId: retailerId, dateFrom: fromdate, DateTo: todate }, function (data) {
+                $j("#CustomerDetails").css("display", "block");
+                $j("#CustomerDetails").html(data);
+                $j("#btnshow").show();
+                $j("#please-wait").hide();
+            });
+
+           // window.location.href = "/DemandReport/DailyMilkDemandDetails?date=" + fromdate + "&&shift=" + Shift;
+
+            $j("#pdf").show();
+            $j("#excel").show();
+        });
+
+        function messageBox1(str) {
+            $j("<div>" + str + "</div>").dialog({
+                resizable: false,
+                autoOpen: true,
+                hide: "puff",
+                show: "slide",
+                height: 150,
+                position: {
+                    my: "center",
+                    at: "center"
+                },
+                title: "Message...",
+                buttons: {
+                    OK: function () { $j(this).dialog("close"); }
+                }
+
+            });
+        }
+
+
+    });
+    </script>
+
+    <script type="text/javascript">
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        $j("#RetailerCode").autocomplete({
+            source: function (request, response) {
+                $j.ajax({
+                    url: '/MilkDemand/getRetail',
+                    data: { query: request.term },
+                    dataType: 'json',
+                    type: 'POST',
+                    success: function (data) {
+                        response($.map(data, function (item) {
+
+                            return {
+                                value: item.Id,
+                                label: item.Code
+                            }
+                        }));
+                    }
+                })
+            },
+            select: function (event, ui) {
+
+                if (ui.item == null || ui.item == undefined) {
+                    $('#RetailerCode').val('');
+                    $('#RetailerName').val('');
+                }
+                else {
+
+                    $.get('/LedgerReport/chkRetailerDtls', { 'id': ui.item.value }, function (data, status) {
+                        if (data == '') {
+                            $('#RetailerName').val('');
+
+                        }
+                        else {
+                            $('#RetailerId').val(data.Id);
+                            $('#RetailerCode').val(data.RetailerCode);
+                            $('#RetailerName').val(data.RetailerName);
+
+                        }
+                    });
+                }
+            },
+
+            minLength: 1,
+            autoFocus:true
+        });
+
+
+    });
+
+    </script>
+
+
+
+
+
+
+
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+
+
+            <!--/span-->
+            <div class="span12" id="content">
+                @using (Html.BeginForm())
+                {
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Retailer Ice Cream Ledger
+                                    </h3>
+                                </div>
+
+                                <div class="pull-right">
+                                    <button type="button" class="btn btn-success" id="btnshow">Show</button>
+                                    @*<button type="button" class="btn btn-success" id="btnPDFAll">All Retailer Report</button>*@
+                                    @*<button type="button" class="btn btn-success" id="btnPDF">PDF</button>*@
+                                    @*<button type="button" class="btn btn-success" id="btnsmstest">Test SMS</button>*@
+                                    @*<button type="button" class="btn btn-success" id="btnsms">Send SMS</button>*@
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+
+
+
+                                <div class="span6 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            From Date
+                                        </label>
+                                        <div class="our_cont controls">
+                                            <input type="text" class="input-xlarge datepicker" id="DateFrom" />
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="span6 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            To Date
+                                        </label>
+                                        <div class="our_cont controls">
+                                            <input type="text" class="input-xlarge datepicker" id="DateTo" />
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+
+
+
+                            </div>
+
+                            <div class="block-content collapse in">
+
+                                <div class="span6 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Retailer Code
+                                        </label>
+                                        <div class="our_cont controls">
+                                            <input type="text" class="input-xlarge" id="RetailerCode" />
+                                            <input type="hidden" class="input-xlarge" id="RetailerId" />
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="span6 form-horizontal">
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Retailer Name
+                                        </label>
+                                        <div class="our_cont controls">
+                                            <input type="text" class="input-xlarge" id="RetailerName" readonly="readonly" />
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+
+
+                            </div>
+                        </div>
+
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+        <div id="CustomerDetails">
+        </div>
+        <div id="DepoDetails">
+        </div>
+        <div id="please-wait" class="please-wait" style="display: none;">
+            <div class="modal"></div>
+            <div class="spinner">
+                <img src="~/Images/220.GIF" />
+                <br />Loading...
+            </div>
+        </div>
+
+        <div id="SendMsg" class="please-wait" style="display: none;">
+            <div class="modal"></div>
+            <div class="spinner">
+                <img src="~/Images/220.GIF" />
+                <br />Sending Message...
+            </div>
+        </div>
+    </div>
+
+</body>

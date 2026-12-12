@@ -1,0 +1,255 @@
+﻿@model DistributionManagement.Models.DailyMilkDemandReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Retailer Milk Sales";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    int slNo1 = 0;
+}
+
+
+<style>
+    .table th, .table td {
+        text-align: center;
+    }
+</style>
+
+<script language="javascript" type="text/javascript">
+    $(document).ready(function () {
+        $("#printorder1").hide();
+        $('#btnprint').click(function () {
+
+            //Get the HTML of div
+            var divElements = document.getElementById("printorder1").innerHTML;
+
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+              "<html><head><title></title></head><body>" +
+              divElements + "</body>";
+
+            //Print Page
+            window.print();
+
+            //Restore orignal HTML
+            document.body.innerHTML = oldPage;
+        });
+    });
+</script>
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">
+                Retailer Performance Report
+                <button type="button" class="btn btn-success pull-right" id="btnprint">Print</button>
+            </div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th class="center">Sl No</th>
+                            <th align="center">Retailer Code</th>
+                            <th align="center">Total</th>
+                            <th align="center">Morning Avg</th>
+                            <th align="center">Evening Avg</th>
+                            <th align="center">Milk Average</th>
+                            <th align="center">Morning Lift</th>
+                            <th align="center">Evening Lift</th>
+                            <th align="center"> Product Value</th>
+                            <th align="center">Product Avg.</th>
+                            <th align="center">Product Lift</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item1 in Model.milkDemandList)
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+                                <td>@slNo</td>
+                                <td>
+                                    @item1.RetailerCode
+                                </td>
+                                <td>
+                                    @item1.Quantity
+                                </td>
+                                <td>
+                                    @Math.Round(item1.MilkAverageMorning)
+                                </td>
+                                <td>
+                                    @Math.Round(item1.MilkAverageEvening)
+                                </td>
+                                <td>
+                                    @Math.Round(item1.MilkAverage)
+                                </td>
+                                <td>
+                                    @item1.MorningDemand
+                                </td>
+                                <td>
+                                    @item1.EveningDemand
+                                </td>
+                                <td>
+                                    @item1.TotalDemand
+                                </td>
+                                <td>
+                                    @Math.Round(item1.ProductAverage)
+                                </td>
+                                <td>
+                                    @item1.ProductLift
+                                </td>
+                            </tr>
+                        }
+
+                        <tr>
+                            <td colspan="2"></td>
+                           
+                            <td >
+                                @Model.GrandMilkTotal
+                            </td>
+                         
+                            <td>
+                                @Math.Round(Model.GrandMilkAvgMorning)
+                            </td>
+                            <td>
+                                @Math.Round(Model.GrandMilkAvgEvening)
+                            </td>
+                            <td>
+                                @Math.Round(Model.GrandMilkAvg)
+                            </td>
+                            <td>
+                                @Model.GrandMilkMorning
+                            </td>
+                            <td>
+                                @Model.GrandMilkEvening
+                            </td>
+                            <td>
+                                @Model.GrandProductTotal
+                            </td>
+                            <td>
+                                @Math.Round(Model.GrandProductAvg)
+                            </td>
+                            <td>
+                                @Model.GrandProductLift
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+
+
+<div class="row-fluid" id="printorder1">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Zone</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Retailer Performance Report</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date From :@ViewBag.FromDate &nbsp; &nbsp; Date To:@ViewBag.ToDate</div>
+
+            <div>
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" class="center">Sl No</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" align="center">Retailer Code</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" align="center">Total</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" class="center" align="center">Morning Avg</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" class="center" align="center">Evening Avg</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" align="center">Milk Average</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" align="center">Morning Lift</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" align="center">Evening Lift</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" align="center"> Product Value</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" align="center">Product Avg.</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" align="center">Product Lift</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item1 in Model.milkDemandList)
+                        {
+                            slNo1 = slNo1 + 1;
+                            <tr>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@slNo1</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.RetailerCode</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.Quantity</td>
+                                <td style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" class="center">
+                                    @Math.Round(item1.MilkAverageMorning)
+                                </td>
+                                <td style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" class="center">
+                                    @Math.Round(item1.MilkAverageEvening)
+                                </td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(item1.MilkAverage)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.MorningDemand</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.EveningDemand</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.TotalDemand</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(item1.ProductAverage)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.ProductLift</td>
+                            </tr>
+                        }
+
+                        <tr>
+                            <td colspan="2" style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"></td>
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                @Model.GrandMilkTotal
+                            </td>
+                            <td style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" class="center">
+                                @Math.Round(Model.GrandMilkAvgMorning)
+                            </td>
+                            <td style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" class="center">
+                                @Math.Round(Model.GrandMilkAvgEvening)
+                            </td>
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                @Math.Round(Model.GrandMilkAvg)
+                            </td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                @Model.GrandMilkMorning
+                            </td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                @Model.GrandMilkEvening
+                            </td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                @Model.GrandProductTotal
+                            </td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                @Math.Round(Model.GrandProductAvg)
+                            </td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                @Model.GrandProductLift
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+
+
+
+
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

@@ -1,0 +1,86 @@
+﻿@model DistributionManagement.Models.SaleTaxModelView
+
+@{
+    ViewBag.Title = "Sale Tax Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Sale Tax Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th> Particular </th>
+                            <th> Net Sales Value </th>
+                            <th> Vat Amount </th>
+                            <th> Gross Amount </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td><b>Sales Details</b> </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                     
+                        </tr>
+                        @foreach (var item in Model.listSalesDetails)
+                        {
+                            <tr>
+                                <td>@item.Section </td>
+                                <td>@Math.Round(Convert.ToDecimal( item.NetPurchaseValue),2)</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.VatAmount),2)</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.NetPurchaseValue + item.VatAmount),2)</td>
+                               
+                            </tr>
+
+                        }
+
+                        <tr>
+                            <td><b>Purchase Details</b> </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                         
+                        </tr>
+                        @foreach (var item1 in Model.listPurchaseDetails)
+                        {
+                            <tr>
+                                <td>@(item1.VatPercentage + item1.Section)</td>
+                                <td>@item1.NetPurchaseValue</td>
+                                <td>@item1.VatAmount</td>
+                                <td>@item1.GrossValue</td>
+                            </tr>
+
+                        }
+
+                        <tr>
+                            <td><b>Total</b></td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.NetPurchaseValue),2)</td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.VatAmount), 2)</td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.GrossValue), 2)</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

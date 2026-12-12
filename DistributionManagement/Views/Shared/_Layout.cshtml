@@ -1,0 +1,1206 @@
+﻿@using DistributionManagement.Models;
+
+@{
+
+    sinhamarketingEntities db = new sinhamarketingEntities();
+    int areaId = Convert.ToInt32(Session["areaid"]);
+    int userid = Convert.ToInt32(Session["userid"]);
+}
+<!DOCTYPE html>
+<html class="no-js">
+<head>
+    <title>Sinha Marketing</title>
+    <link href="~/Images/Sinha-Marketing-Logo.png" rel="shortcut icon" type="image/x-icon" />
+    <!-- Mobile Specific Meta -->
+    <style type="text/css">
+        #loading {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.8);
+            z-index: 1000;
+        }
+
+        #loadingcontent {
+            display: table;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #loadingspinner {
+            display: table-cell;
+            vertical-align: middle;
+            width: 100%;
+            text-align: center;
+            font-size: larger;
+            padding-top: 80px;
+        }
+    </style>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <!-- Bootstrap -->
+
+    <link href="../../bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="../../bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet" type="text/css" />
+    <link href="../../bootstrap/css/styles.css" rel="stylesheet" type="text/css" />
+    <link href="~/bootstrap/css/slicknav.css" rel="stylesheet" />
+
+    <script src="../../bootstrap/js/jquery-1.9.1.min.js" type="text/javascript"></script>
+
+    <script src="../../bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+
+    <script src="../../vendors/modernizr-2.6.2-respond-1.1.0.min.js" type="text/javascript"></script>
+    <script src="~/bootstrap/js/jquery.slicknav.js"></script>
+    <script src="~/bootstrap/js/modernizr.js"></script>
+    <script src="../../vendors/jquery-validation/dist/jquery.validate.min.js" type="text/javascript"></script>
+    @*<script src="../../assets/form-validation.js" type="text/javascript"></script>*@
+    <script src="../../Scripts/jquery.validate.unobtrusive.js" type="text/javascript"></script>
+    <link href="~/bootstrap/css/responsive-style.css" rel="stylesheet" />
+
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#menu').slicknav();
+            $('a.drop_toggle_button').click(function (e) {
+                $('ul.dropdownmenu').slideToggle();
+                return false
+            });
+        });
+    </script>
+
+
+
+</head>
+
+
+<body>
+
+
+    <div class="navbar navbar-fixed-top">
+        <div class="top_head_menu_bg">
+            <div class="container-fluid clearfix">
+                <a class="left_logo" href="#">@Session["companyname"]</a>
+                <div class="right_d_down">
+                    <div class="d_down_inner">
+                        <a href="#" class="drop_toggle_button">
+                            <i class="icon-user"></i> @Session["UsrName"]-(@Session["Role"]) <i class="caret"></i>
+                        </a>
+                        <ul class="dropdownmenu">
+                            <li><a href="#">Profile</a> </li>
+                            <li><a href="@Url.Action("Logout", "Home")">Logout</a> </li>
+                        </ul>
+                    </div>
+
+                    @{
+                        string roleName1 = Convert.ToString(Session["Role"]);
+                        var roleId = Convert.ToInt32(Session["RoleId"]);
+                        var roleDetails = db.Role_MSTR.Where(r => r.Id == roleId).FirstOrDefault();
+                    }
+
+                    @if (roleName1 == "Super Admin")
+                    {
+                        <div class="m_outer">
+                            <div class="middle_nav" id="menu">
+                                <ul>
+                                    <li><a href="@Url.Action("DashBoard", "Home", new { id = Session["areaid"] })">Dashboard</a> </li>
+                                    <li><a href="@Url.Action("OperationAreaList", "MilkMaster")">Change Area</a> </li>
+                                    <li>
+                                        <a href="#">Entry <i class="caret"></i></a>
+                                        <ul>
+
+                                            <li><a href="@Url.Action("MilkDemandToday", "MilkDemand")">New Milk Demand</a> </li>
+                                            <li><a href="@Url.Action("CreateProductDemand", "ProductDemand")"> New Product Demand</a> </li>
+                                            <li><a href="@Url.Action("CreateIceCreamDemand", "IceCreamTransaction")"> New Ice Cream Demand</a> </li>
+                                            <li><a href="@Url.Action("DepositeListShow", "Deposite")"> Deposite</a> </li>
+                                            <li>
+                                                <a href="#">Order Entry <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("MilkListSHow", "MilkDemand")"> Milk Demand</a> </li>
+                                                    <li><a href="@Url.Action("ProductDemandListShow", "ProductDemand")"> Product Demand</a> </li>
+                                                    <li><a href="@Url.Action("IceCreamDemandListShow", "IceCreamTransaction")"> Ice Cream Demand</a> </li>
+
+                                                </ul>
+                                            </li>
+
+                                            <li>
+                                                <a href="#">Old Demand Entry <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("CreateOldMilkDemand", "MilkDemand")"> Milk Demand</a> </li>
+                                                    <li><a href="@Url.Action("DemandOnOldDate", "ProductDemand")"> Product Demand</a> </li>
+                                                    @*<li><a href="@Url.Action("DemandOnOldDate", "IceCreamTransaction")"> Ice Cream Demand</a> </li>*@
+
+
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <a href="#">Purchase Entry <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("ProductPurchaseListShow", "ProductPurchase")"> Product Purchase</a> </li>
+                                                    <li><a href="@Url.Action("MilkPurchaseListShow", "MilkPurchase")"> Milk purchase</a> </li>
+                                                    <li><a href="@Url.Action("IceCreamPurchaseListShow", "IceCreamTransaction")"> Ice Cream purchase</a> </li>
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <a href="#">General Entry <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("PartyPaymentListShow", "PartyPayment")"> Party Payment</a> </li>
+                                                    <li><a href="@Url.Action("PenaltyPaymentList", "PenaltyPayment")"> Penalty Payment</a> </li>
+                                                    <li><a href="@Url.Action("RetailerDiscountList", "RetailerDiscount")"> Retailer’s Discount</a> </li>
+                                                    <li><a href="@Url.Action("CrateDepositeListShow", "CrateDeposite")">Crate Deposit Entry</a> </li>
+                                                    @*<li><a href="#">No Milk Demand Entry</a> </li>*@
+
+                                                </ul>
+                                            </li>
+
+                                            <li>
+                                                <a href="#">Invoice <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("InvoiceSearch", "Invoice")"> Invoice</a> </li>
+                                                </ul>
+                                            </li>
+
+                                            <li><a href="@Url.Action("UploadMilkDemand", "Upload")"> Upload Milk Demand</a> </li>
+                                            <li><a href="@Url.Action("UploadProductDemand", "Upload")"> Upload Product Demand</a> </li>
+                                            @*<li>
+                                                    <a href="#">Cash Summary <i class="caret"></i></a>
+                                                    <ul class="submenu1">
+                                                        <li><a href="#">Zone Wise Cash Summary</a> </li>
+                                                        <li><a href="#">Bank Wise Cash Summary</a> </li>
+                                                        <li><a href="#">Date wise Cash Collection</a> </li>
+                                                    </ul>
+                                                </li>*@
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="#">Master <i class="caret"></i></a>
+                                        <ul>
+                                            <li><a href="@Url.Action("ZoneList", "MilkMaster")"> Zone</a> </li>
+                                            <li><a href="@Url.Action("RouteList", "MilkMaster")"> Route</a> </li>
+                                            <li><a href="@Url.Action("TripList", "MilkMaster")"> Trip</a> </li>
+                                            <li><a href="@Url.Action("RetailerList", "MilkMaster")"> Retailer</a> </li>
+                                            <li><a href="@Url.Action("MilkMasterLog", "MilkMaster")"> Milk Type</a> </li>
+                                            <li><a href="@Url.Action("MilkSalesList", "MilkMaster")"> Milk Sales Rate</a> </li>
+
+                                            <li><a href="@Url.Action("BasicProductList", "MilkMaster")"> Product Type</a> </li>
+                                            <li><a href="@Url.Action("ProdiuctList", "MilkMaster")"> Product</a> </li>
+                                            <li><a href="@Url.Action("IceCreamTypeList", "IceCreamMaster")">Ice Cream Type</a> </li>
+                                            <li><a href="@Url.Action("IceCreamList", "IceCreamMaster")">Ice Cream Product</a> </li>
+                                            <li><a href="@Url.Action("PartyList", "MilkMaster")"> Party</a> </li>
+                                            <li><a href="@Url.Action("DepoList", "MilkMaster")"> Milk Depot</a> </li>
+                                            <li><a href="@Url.Action("DepoRateList", "MilkMaster")"> Milk Depot Rate</a> </li>
+                                            <li><a href="@Url.Action("BankList", "MilkMaster")"> Bank</a> </li>
+                                            <li><a href="@Url.Action("UnitList", "MilkMaster")"> Unit</a> </li>
+                                            <li><a href="@Url.Action("PackUnitList", "MilkMaster")"> Pack Unit</a> </li>
+                                            <li><a href="@Url.Action("CreditLimitList", "MilkMaster")"> Credit Limit</a> </li>
+                                            @*<li class="divider"></li>
+                                                <li> <a href="#">FAQ</a> </li>*@
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="#">General Report <i class="caret"></i></a>
+                                        <ul>
+                                            <li>
+                                                <a>Sales Report <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("ConjugateSalesReport", "CompleteSalesReport")">Sales Report</a> </li>
+                                                    <li><a href="@Url.Action("NoMilk", "NoMilkDemand")">No Milk Demand</a> </li>
+                                                    <li><a href="@Url.Action("ZoneWiseProductSalesReport", "ProductSalesReport")">Zone Wise Product Sales</a> </li>
+                                                    <li><a href="@Url.Action("ProductSalesReport", "ProductSalesReport")">Product Sales</a> </li>
+                                                    <li><a href="@Url.Action("SaleTax", "SalesTaxReport")">Sales Tax Report</a> </li>
+                                                    <li><a href="@Url.Action("ZoneWiseMilkSales", "ZoneWiseMilkSalesReport")">Zone Wise Milk Sales</a> </li>
+                                                    <li><a href="@Url.Action("DateWiseSalesReport", "DateWisePurchaseSales")">Date Wise Sales</a> </li>
+                                                    <li><a href="@Url.Action("DateWiseSale", "RetailerSales")">Date & Retailer Wise Sales</a> </li>
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <a href="#">Purchase Report <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("ConjugatePurchaseReport", "CompletePurchaseReport")">Purchase Report</a> </li>
+                                                    <li><a href="@Url.Action("DateWisePurchase", "DateWisePurchaseSales")">Date Wise Purchase</a> </li>
+                                                    <li><a href="@Url.Action("MilkPurchaseReport", "PurchaseReport")">Bill Wise Milk Purchase</a> </li>
+                                                    <li><a href="@Url.Action("ProductPurchaseReport", "PurchaseReport")">Bill Wise Product Purchase</a> </li>
+                                                    <li><a href="@Url.Action("DepoWiseMilkPurchaseReport", "PurchaseReport")">Depot Wise Milk Purchase</a> </li>
+                                                    <li><a href="@Url.Action("PhycicalProductPurchaseReport", "PurchaseReport")">Physical Product Purchase</a> </li>
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <a href="#">Order Report <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("DailyMilkDemandReport", "DemandReport")"> Daily Milk Demand</a> </li>
+                                                    <li><a href="@Url.Action("ProductDemandSummary", "DemandReport")"> Daily Product Demand</a> </li>
+
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <a href="#">DistributionReport <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("MilkDistributionSheet", "DistributionSheet")"> Milk Distribution Sheet</a> </li>
+
+                                                    <li><a href="@Url.Action("ProductDistributionSheet", "DistributionSheet")"> Product Distribution Sheet</a> </li>
+
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <a href="#">Trip Report <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("MilkTripAdjustment", "TripAdjustmentMilk")"> Trip Adjustment Milk</a> </li>
+                                                    <li><a href="@Url.Action("ProductTripAdjustment", "ProductAdjustment")"> Trip Adjustment Product</a> </li>
+                                                    @*<li><a href="#">Trip Adjustment Product</a> </li>
+                                                        <li><a href="#">Date Wise Trip</a> </li>*@
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <a href="#">Stock Report <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    @*<li><a href="@Url.Action("MilkProductStockReport", "StockReport")"> Milk & Milk Product Stock</a> </li>*@
+                                                    <li><a href="@Url.Action("MilkStockReport", "StockReport")"> Milk Stock</a> </li>
+                                                    <li><a href="@Url.Action("ProductStockReport", "StockReport")"> Milk Product Stock</a> </li>
+
+
+                                                    @*<li><a href="#">Zone Wise Stock Of Milk & Products</a> </li>*@
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <a href="#">Misc. Report <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("CreatePartyLedger", "LedgerReport")"> Party Ledger</a> </li>
+                                                    <li><a href="@Url.Action("GrossProfit", "GrossProfitReport")"> Gross Profit</a> </li>
+
+
+                                                    <li><a href="@Url.Action("Comparison", "SalePurchaseComparison")"> Sales & Purchase Comparison</a> </li>
+                                                    <li><a href="@Url.Action("CashCollection", "DateWiseCashCollection")"> Date Wise Cash Collection</a> </li>
+                                                    <li><a href="@Url.Action("ZoneWiseCashSummary", "CashCollectionReport")"> Zone Wise Cash Summary</a> </li>
+                                                    <li><a href="@Url.Action("DateWiseCashSummary", "CashCollectionReport")">Date Wise Bank Summary</a> </li>
+                                                    <li><a href="@Url.Action("BankWiseCashSummary", "CashCollectionReport")"> Bank Wise Summary</a> </li>
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <a href="#">Crate Report <i class="caret"></i></a>
+                                                <ul class="submenu1">
+                                                    <li><a href="@Url.Action("CrateDepositeReport", "CrateDeposite")"> Crate Report</a> </li>
+                                                    <li><a href="@Url.Action("DepoWiseCrate", "CrateDeposite")"> Depo Wise Report</a> </li>
+                                                    <li><a href="@Url.Action("ZoneWiseCrate", "CrateDeposite")"> Zone Wise Report</a> </li>
+                                                </ul>
+                                            </li>
+
+                                            <li><a href="@Url.Action("DayCollection", "CashCollectionReport")">Daily Deposit</a> </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="#">Retailer Report <i class="caret"></i></a>
+                                        <ul>
+                                            <li><a href="@Url.Action("ConjugateSalesReport", "RetailerSales")"> Retailer GST</a> </li>
+                                            <li><a href="@Url.Action("RetailerBalanceReport", "RetailerBalanceReport")"> Retailer Balance</a> </li>
+                                            <li><a href="@Url.Action("CreateRetailerLedger", "LedgerReport")"> Retailer Ledger</a> </li>
+                                            <li><a href="@Url.Action("DateWisePurchase", "RetailerPurchase")"> Retailer Purchase (Date Wise)</a> </li>
+                                            <li><a href="@Url.Action("MilkSalesReport", "RetailerMilkSalesReport")"> Retailer Milk Sales</a> </li>
+                                            <li><a href="@Url.Action("ProductSalesReport", "RetailerProductSalesReport")"> Retailer Product Sales</a> </li>
+                                            <li><a href="@Url.Action("RetailerSheet", "RetailerPhysicalPerformance")"> Retailer Product Purchase</a> </li>
+                                            @*<li><a href="#">Send Balance SMS</a> </li>
+                                                <li><a href="#">Retailer Performance</a> </li>*@
+                                            <li><a href="@Url.Action("MonthReport", "RetailerPhysicalPerformance")"> Retailer Wise Avg Monthly Sales</a> </li>
+
+                                            <li><a href="@Url.Action("RetailerPhysicalPerformance", "RetailerPhysicalPerformance")"> Retailer Physical Performance</a> </li>
+                                            <li><a href="@Url.Action("ProductRetailerSheet", "RetailerPhysicalPerformance")"> Product Wise Retailer Sales</a> </li>
+                                            <li><a href="@Url.Action("SaleComparison", "RetailerWiseAvgSale")"> Retailer Wise System Sales Comparison</a> </li>
+                                            <li><a href="@Url.Action("Turnover", "RetailerWiseTurnoverReport")"> Retailer Wise Turnover Comparison</a> </li>
+                                            @*<li><a href="#">Invoice Printing</a> </li>*@
+                                            <li><a href="@Url.Action("RetailerConsoleReport", "RetailerConsolidateReport")"> Retailer Report</a> </li>
+                                            <li><a href="@Url.Action("RetailerPerformance", "RetailerPerformance")"> Retailer Performance</a> </li>
+                                            <li><a href="@Url.Action("RetailerGstReport", "RetailerSales")"> Bill Wise GST</a> </li>
+                                            @*<li><a href="#">Retailer Performance</a> </li>
+                                                <li><a href="#">Retailer Product distribution Slip</a> </li>*@
+                                        </ul>
+                                    </li>
+
+                                    <li>
+                                        <a href="#">Create Access <i class="caret"></i></a>
+                                        <ul>
+
+                                            <li><a href="@Url.Action("RoleList", "RoleUser")"> Role</a> </li>
+                                            <li><a href="@Url.Action("UserList", "RoleUser")"> User</a> </li>
+                                            <li><a href="@Url.Action("ShowAllMenu", "Menu", new { RoleId = 0 })"> Menu Access</a> </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="#">Settings <i class="caret"></i></a>
+                                        <ul>
+                                            <li><a href="@Url.Action("NoticeList", "Home")">Notice</a> </li>
+                                            <li><a href="@Url.Action("SendNotification", "Notification")">Send Message</a> </li>
+                                            <li><a href="@Url.Action("AreaList", "MilkMaster")">Operational Area</a> </li>
+                                            @*<li><a href="@Url.Action("EditAllow", "GeneralSetting")">Edit Action Set</a> </li>*@
+                                            @*<li><a href="@Url.Action("CreditLimitAction", "GeneralSetting")">Credit Limit Enable Or Disable</a> </li>*@
+                                            <li><a href="@Url.Action("CreditLimit", "GeneralSetting")">Milk Credit Limit Enable Or Disable</a> </li>
+                                            <li><a href="@Url.Action("CreditLimit_Product", "GeneralSetting")">Product Credit Limit Enable Or Disable</a> </li>
+                                            <li><a href="@Url.Action("EditSetting", "GeneralSetting")">Edit Action Set</a> </li>
+                                            <li><a href="@Url.Action("ChangePasswordCreate", "ChangePassword")">Change Password</a> </li>
+                                            @*<li><a href="#">Cancel User Authorization</a> </li>*@
+                                            <li><a href="@Url.Action("CreateFinancial", "FinancialYear", new { areaId = Session["areaid"] })"> Set Financial Year</a> </li>
+                                            <li><a href="@Url.Action("CalculateOpening", "RetailerOpening")"> Calculate Retailer FY Opening</a> </li>
+
+                                        </ul>
+                                    </li>
+
+                                    <li>
+                                        <a href="#">Ice Cream <i class="caret"></i></a>
+                                        <ul>
+                                            <li><a href="@Url.Action("IceCreamSalesReport", "IceCreamReport")">Ice Cream Sales Report</a> </li>
+                                            <li><a href="@Url.Action("ZoneWiseIceCreamReport", "IceCreamReport")">Zone Wise Ice Cream Sales</a> </li>
+                                            <li><a href="@Url.Action("IceCreamPurchaseReport", "IceCreamReport")">Ice Cream Purchase Report</a> </li>
+                                            <li><a href="@Url.Action("ZoneWiseIceCreamReport", "IceCreamReport")">Zone Wise Ice Cream Sales</a> </li>
+                                            <li><a href="@Url.Action("DailyIceCreamDemandReport", "IceCreamReport")">Daily Ice Crean Demad</a> </li>
+                                            <li><a href="@Url.Action("IceCreamDistributionSheet", "IceCreamReport")">Ice Cream Distribution Sheet</a> </li>
+                                            <li><a href="@Url.Action("RetailerIceCreamSalesReport", "IceCreamReport")">Retailer Ice Cream Sales</a> </li>
+                                            <li><a href="@Url.Action("IceCreamTripAdjustment", "IceCreamTransaction")">Ice Cream Trip Adjustment</a> </li>
+                                            <li><a href="@Url.Action("RetailerIceCreamLedger", "LedgerReport")">Retailer Ice Cream Ledger</a> </li>
+                                            <li><a href="@Url.Action("RetailerIceCreamBalanceReport", "IceCreamReport")">Retailer Ice Cream Balance</a> </li>
+                                            <li><a href="@Url.Action("IceCreamStock", "IceCreamReport")">Ice Cream Stock</a> </li>
+                                            <li><a href="@Url.Action("CashCollection", "IceCreamReport")">Daily Cash Collection Report For Ice Cream</a> </li>
+                                            <li><a href="@Url.Action("BankWiseCashSummary", "IceCreamReport")">Bank Wise Collection Report For Ice Cream</a> </li>
+
+                                        </ul>
+                                    </li>
+
+                                    <li>
+                                        <a href="#">GST Report <i class="caret"></i></a>
+                                        <ul>
+                                            <li><a href="@Url.Action("E_Invoice", "GST_Report")">E-Invoice</a> </li>
+                                            <li><a href="@Url.Action("Gst_B2B", "GST_Report")">B2B Invoices-4A,4B,4C,6B,6C</a> </li>
+                                            <li><a href="@Url.Action("Gst_B2C", "GST_Report")">B2C(Small) Details - 7</a> </li>
+                                            <li><a href="@Url.Action("ConjugateHSNReport", "GST_Report")">HSN-wise Summary of Outward Supplies - 12</a> </li>
+                                            <li><a href="@Url.Action("Get_BillNo", "GST_Report")"> Bill Number</a> </li>
+                                            <li><a href="@Url.Action("Gst_B2C_Register", "GST_Report")"> Nill Rate Calculation</a> </li>
+
+                                            <li><a href="@Url.Action("B2BproductHSNReport", "GST_Report")">B2B Product HSN-wise Summary of Outward Supplies</a> </li>
+                                            <li><a href="@Url.Action("B2CproductHSNReport", "GST_Report")">B2C Product HSN-wise Summary of Outward Supplies</a> </li>
+                                            <li><a href="@Url.Action("B2BmilkHSNReport", "GST_Report")">B2B Milk HSN-wise Summary of Outward Supplies</a> </li>
+                                            <li><a href="@Url.Action("B2CmilkHSNReport", "GST_Report")">B2C Milk HSN-wise Summary of Outward Supplies</a> </li>
+                                            <li><a href="@Url.Action("Gstr_1", "GST_Report")">NEW GSTR 1</a> </li>
+
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    }
+
+
+                    else
+                    {
+
+                        DistributionManagement.Models.Repository.UserAccess rep = new DistributionManagement.Models.Repository.UserAccess();
+
+
+
+                        var menuheader = db.MenuHeader_MSTR.ToList();
+
+
+                        var list = rep.GetMenuheader(userid, areaId);
+
+                        <div class="m_outer">
+                            <div class="middle_nav" id="menu">
+
+                                <ul>
+                                    <li><a href="@Url.Action("DashBoard", "Home", new { id = Session["areaid"] })">Dashboard</a> </li>
+
+                                    @*@if (roleDetails.RoleName == "Retailer")
+                                        {
+                                            <li><a href="@Url.Action("RetailerMilkDemand", "RetailerDemand")">New Milk Demand</a> </li>
+                                            <li><a href="@Url.Action("RetailerProductDemand", "RetailerDemand")">New Product Demand</a> </li>
+                                            <li><a href="@Url.Action("RetailerMilkDemandList", "RetailerDemand")"> Milk Demand Edit</a> </li>
+                                            <li><a href="@Url.Action("RetailerProductDemandList", "RetailerDemand")"> Product Demand Edit</a> </li>
+
+
+                                            <li>
+                                                <a href="@Url.Action("ChangePasswordCreate", "ChangePassword")">Change Password</a>
+                                            </li>
+
+                                        }*@
+
+
+                                    @{var retMilkDem = list.Where(l => l.AccessMenuHeaderId == 16);
+
+                                        if (retMilkDem.Count() > 0)
+                                        {
+                                            <li><a href="@Url.Action("RetailerMilkDemand", "RetailerDemand")">New Milk Demand</a> </li>
+                                        }
+                                    }
+
+                                    @{var retProDem = list.Where(l => l.AccessMenuHeaderId == 17);
+                                        if (retProDem.Count() > 0)
+                                        {
+                                            <li><a href="@Url.Action("RetailerProductDemand", "RetailerDemand")">New Product Demand</a> </li>
+
+
+                                        }
+                                    }
+
+                                    @{var retMilkDemList = list.Where(l => l.AccessMenuHeaderId == 18);
+                                        if (retMilkDemList.Count() > 0)
+                                        {
+                                            <li><a href="@Url.Action("RetailerMilkDemandList", "RetailerDemand")"> Milk Demand Edit</a> </li>
+                                        }
+                                    }
+
+                                    @{var retProDemList = list.Where(l => l.AccessMenuHeaderId == 19);
+                                        if (retProDemList.Count() > 0)
+                                        {
+                                            <li><a href="@Url.Action("RetailerProductDemandList", "RetailerDemand")"> Product Demand Edit</a> </li>
+
+                                        }
+                                    }
+
+                                    @{var retLedgerList = list.Where(l => l.AccessMenuHeaderId == 20);
+                                        if (retLedgerList.Count() > 0)
+                                        {
+                                            <li><a href="@Url.Action("RetailerOwnLedger", "LedgerReport")">Retailer Ledger Report</a> </li>
+                                        }
+                                    }
+
+
+
+                                    @*---------------------------------------------------------------Entry--------------------------------------*@
+
+
+                                    @{
+                                        var orderList = list.Where(l => l.AccessMenuHeaderId == 1);
+                                        var purchaseList = list.Where(l => l.AccessMenuHeaderId == 2);
+                                        var generalEntry = list.Where(l => l.AccessMenuHeaderId == 3);
+                                        var upload = list.Where(l => l.AccessMenuHeaderId == 15);
+                                        var invoice = list.Where(l => l.AccessMenuHeaderId == 21);
+                                    }
+
+                                    @if (orderList.Count() > 0 || purchaseList.Count() > 0 || generalEntry.Count() > 0)
+                                    {
+                                        <li>
+                                            <a href="#">
+                                                Entry<i class="caret"></i>
+
+                                            </a>
+
+                                            <ul>
+                                                @*---------------------------------------------------------------ORDER ENTRY--------------------------------------*@
+
+                                                @{
+                                                    // var orderList = list.Where(l => l.AccessMenuHeaderId == 1);
+
+                                                }
+                                                @if (orderList.Count() > 0)
+                                                {
+
+
+                                                    <li>
+                                                        <a>Order Entry</a>
+                                                        <ul class="submenu1">
+
+                                                            @foreach (var order in orderList)
+                                                            {
+                                                                if (order.AccessMenuId == "NewMilkDemand")
+                                                                {
+                                                                    <li><a href="@Url.Action("CreateMilkDemand", "MilkDemand")">New Milk Demand</a> </li>
+                                                                    <li><a href="@Url.Action("CreateDeposite", "Deposite")"> Deposite</a> </li>
+                                                                }
+                                                                if (order.AccessMenuId == "NewProductEntry")
+                                                                {
+                                                                    <li><a href="@Url.Action("CreateProductDemand", "ProductDemand")"> New Product Demand</a> </li>
+                                                                    <li><a href="@Url.Action("CreateIceCreamDemand", "IceCreamTransaction")"> New Ice Cream Demand</a> </li>
+
+                                                                }
+                                                                if (order.AccessMenuId == "MilkDemand")
+                                                                {
+                                                                    <li><a href="@Url.Action("MilkListSHow", "MilkDemand")"> Milk Demand</a> </li>
+                                                                }
+                                                                if (order.AccessMenuId == "ProductDemand")
+                                                                {
+                                                                    <li><a href="@Url.Action("ProductDemandListShow", "ProductDemand")"> Product Demand</a> </li>
+                                                                    <li><a href="@Url.Action("IceCreamDemandListShow", "IceCreamTransaction")"> Ice Cream Demand</a> </li>
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+
+                                                @*---------------------------------------------------------------PURCHASE ENTRY--------------------------------------*@
+                                                @{
+                                                    // var purchaseList = list.Where(l => l.AccessMenuHeaderId == 2);
+                                                }
+                                                @if (purchaseList.Count() > 0)
+                                                {
+                                                    <li>
+                                                        <a>Purchase Entry</a>
+                                                        <ul class="submenu1">
+                                                            @foreach (var purchase in purchaseList)
+                                                            {
+                                                                if (purchase.AccessMenuId == "ProductPurchase")
+                                                                {
+                                                                    <li><a href="@Url.Action("ProductPurchaseListShow", "ProductPurchase")"> Product Purchase</a> </li>
+                                                                    <li><a href="@Url.Action("IceCreamPurchaseListShow", "IceCreamTransaction")"> Ice Cream purchase</a> </li>
+
+                                                                }
+
+                                                                if (purchase.AccessMenuId == "MilkPurchase")
+                                                                {
+                                                                    <li><a href="@Url.Action("MilkPurchaseListShow", "MilkPurchase")"> Milk purchase</a> </li>
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    </li>
+
+                                                }
+
+
+                                                @*---------------------------------------------------------------GENERAL ENTRY--------------------------------------*@
+
+                                                @{
+                                                    //var generalEntry = list.Where(l => l.AccessMenuHeaderId == 3);
+                                                }
+                                                @if (generalEntry.Count() > 0)
+                                                {
+                                                    <li>
+                                                        <a>General Entry</a>
+                                                        <ul class="submenu1">
+                                                            @foreach (var general in generalEntry)
+                                                            {
+                                                                if (general.AccessMenuId == "PartyPayment")
+                                                                {
+                                                                    <li><a href="@Url.Action("PartyPaymentListShow", "PartyPayment")"> Party Payment</a> </li>
+                                                                }
+                                                                if (general.AccessMenuId == "PenaltyPayment")
+                                                                {
+                                                                    <li><a href="@Url.Action("PenaltyPaymentList", "PenaltyPayment")"> Penalty Payment</a> </li>
+                                                                }
+                                                                if (general.AccessMenuId == "RetailerDiscount")
+                                                                {
+                                                                    <li><a href="@Url.Action("RetailerDiscountList", "RetailerDiscount")"> Retailer’s Discount</a> </li>
+                                                                }
+                                                                if (general.AccessMenuId == "CrateEntry")
+                                                                {
+                                                                    <li><a href="@Url.Action("CrateDepositeListShow", "CrateDeposite")">Crate Deposit Entry</a> </li>
+                                                                }
+                                                                @*<li><a href="#" tabindex="0">No Milk Demand Entry</a> </li>
+                                                                    <li><a href="#" tabindex="0">Crate Deposit Entry</a> </li>*@
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+
+                                                @if (invoice.Count() > 0)
+                                                {
+                                                    <li>
+                                                        <a>Invoice</a>
+                                                        <ul class="submenu1">
+                                                            @foreach (var general in invoice)
+                                                            {
+                                                                if (general.AccessMenuId == "Invoice")
+                                                                {
+                                                                    <li><a href="@Url.Action("InvoiceSearch", "Invoice")"> Invoice</a> </li>
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+
+
+                                                @if (upload.Count() > 0)
+                                                {
+                                                    <li>
+                                                        <a>Upload</a>
+                                                        <ul class="submenu1">
+                                                            @foreach (var general in upload)
+                                                            {
+                                                                if (general.AccessMenuId == "MilkDemandUpload")
+                                                                {
+                                                                    <li><a href="@Url.Action("UploadMilkDemand", "Upload")"> Upload Milk Demand</a> </li>
+                                                                }
+                                                                if (general.AccessMenuId == "ProductDemandUpload")
+                                                                {
+                                                                    <li><a href="@Url.Action("UploadProductDemand", "Upload")"> Upload Product Demand</a> </li>
+                                                                }
+
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+                                                @*<li><a>Cash Summary</a>
+                                                        <ul>
+                                                            <li><a href="#" tabindex="0">Zone Wise Cash Summary</a> </li>
+                                                            <li><a href="#" tabindex="0">Bank Wise Cash Summary</a> </li>
+                                                            <li><a href="#" tabindex="0">Date wise Cash Collection</a> </li>
+                                                        </ul>
+                                                    </li>*@
+                                            </ul>
+                                        </li>
+                                    }
+
+
+
+
+
+                                    @{
+                                        var master = list.Where(l => l.AccessMenuHeaderId == 4);
+                                    }
+                                    @if (master.Count() > 0)
+                                    {
+                                        <li>
+                                            <a href="#">
+                                                Master <i class="caret"></i>
+                                            </a>
+
+                                            <ul>
+                                                @foreach (var item in master)
+                                                {
+                                                    if (item.AccessMenuId == "Zone")
+                                                    {
+                                                        <li><a href="@Url.Action("ZoneList", "MilkMaster")"> Zone</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "Route")
+                                                    {
+                                                        <li><a href="@Url.Action("RouteList", "MilkMaster")"> Route</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "Trip")
+                                                    {
+                                                        <li><a href="@Url.Action("TripList", "MilkMaster")"> Trip</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "Retailer")
+                                                    {
+                                                        <li><a href="@Url.Action("RetailerList", "MilkMaster")"> Retailer</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "MilkType")
+                                                    {
+                                                        <li><a href="@Url.Action("MilkMasterLog", "MilkMaster")"> Milk Type</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "MilkSalesRate")
+                                                    {
+                                                        <li><a href="@Url.Action("MilkSalesList", "MilkMaster")"> Milk Sales Rate</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "ProductType")
+                                                    {
+                                                        <li><a href="@Url.Action("BasicProductList", "MilkMaster")"> Product Type</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "Product")
+                                                    {
+                                                        <li><a href="@Url.Action("ProdiuctList", "MilkMaster")"> Product</a> </li>
+                                                        <li><a href="@Url.Action("IceCreamTypeList", "IceCreamMaster")">Ice Cream Type</a> </li>
+                                                        <li><a href="@Url.Action("IceCreamList", "IceCreamMaster")">Ice Cream Product</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "Party")
+                                                    {
+                                                        <li><a href="@Url.Action("PartyList", "MilkMaster")"> Party</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "MilkDepot")
+                                                    {
+                                                        <li><a href="@Url.Action("DepoList", "MilkMaster")"> Milk Depot</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "MilkDepotRate")
+                                                    {
+                                                        <li><a href="@Url.Action("DepoRateList", "MilkMaster")"> Milk Depot Rate</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "Bank")
+                                                    {
+                                                        <li><a href="@Url.Action("BankList", "MilkMaster")"> Bank</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "Unit")
+                                                    {
+                                                        <li><a href="@Url.Action("UnitList", "MilkMaster")"> Unit</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "PackUnit")
+                                                    {
+                                                        <li><a href="@Url.Action("PackUnitList", "MilkMaster")"> Pack Unit</a> </li>
+                                                    }
+                                                    if (item.AccessMenuId == "CreditLimit")
+                                                    {
+                                                        <li><a href="@Url.Action("CreditLimitList", "MilkMaster")"> Credit Limit</a> </li>
+                                                    }
+                                                    <!--  <li class="divider"></li>
+                                                    <li> <a href="#">FAQ</a> </li>-->
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+
+
+
+                                    @{
+                                        var salesReportList = list.Where(l => l.AccessMenuHeaderId == 5);
+                                        var purchaseReportList = list.Where(l => l.AccessMenuHeaderId == 6);
+                                        var orderReport = list.Where(l => l.AccessMenuHeaderId == 7);
+                                        var distributionRep = list.Where(l => l.AccessMenuHeaderId == 8);
+                                        var tripRep = list.Where(l => l.AccessMenuHeaderId == 9);
+                                        var stockRep = list.Where(l => l.AccessMenuHeaderId == 10);
+                                        var miscRep = list.Where(l => l.AccessMenuHeaderId == 11);
+                                    }
+
+                                    @if (salesReportList.Count() > 0 || purchaseReportList.Count() > 0 || orderReport.Count() > 0 || distributionRep.Count() > 0 || tripRep.Count() > 0 || stockRep.Count() > 0 || miscRep.Count() > 0)
+                                    {
+                                        <li>
+
+                                            <a href="#">
+                                                Generel
+                                                Report <b class="caret"></b>
+                                            </a>
+                                            <ul>
+
+                                                @{
+                                                    // var salesReportList = list.Where(l => l.AccessMenuHeaderId == 5);
+                                                }
+                                                @if (salesReportList.Count() > 0)
+                                                {
+                                                    <li>
+                                                        <a>Sales Report</a>
+                                                        <ul class="submenu1">
+                                                            @foreach (var Sales in salesReportList)
+                                                            {
+                                                                if (Sales.AccessMenuId == "SalesReport")
+                                                                {
+                                                                    <li><a href="@Url.Action("ConjugateSalesReport", "CompleteSalesReport")">Sales Report</a> </li>
+                                                                }
+                                                                if (Sales.AccessMenuId == "NoMilkDemand")
+                                                                {
+                                                                    <li><a href="@Url.Action("NoMilk", "NoMilkDemand")">No Milk Demand</a> </li>
+                                                                }
+                                                                if (Sales.AccessMenuId == "ZoneWiseProductSales")
+                                                                {
+                                                                    <li><a href="@Url.Action("ZoneWiseProductSalesReport", "ProductSalesReport")">Zone Wise Product Sales</a> </li>
+                                                                }
+                                                                if (Sales.AccessMenuId == "ProductSales")
+                                                                {
+                                                                    <li><a href="@Url.Action("ProductSalesReport", "ProductSalesReport")">Product Sales</a> </li>
+                                                                }
+                                                                if (Sales.AccessMenuId == "SalesTaxReport")
+                                                                {
+                                                                    <li><a href="@Url.Action("SaleTax", "SalesTaxReport")">Sales Tax Report</a> </li>
+                                                                }
+                                                                if (Sales.AccessMenuId == "ZoneWiseMilkSales")
+                                                                {
+                                                                    <li><a href="@Url.Action("ZoneWiseMilkSales", "ZoneWiseMilkSalesReport")">Zone Wise Milk Sales</a> </li>
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+
+                                                @{
+                                                    // var purchaseReportList = list.Where(l => l.AccessMenuHeaderId == 6);
+                                                }
+
+                                                @if (purchaseReportList.Count() > 0)
+                                                {
+                                                    <li>
+                                                        <a>Purchase Report</a>
+                                                        <ul class="submenu1">
+                                                            @foreach (var purchase in purchaseReportList)
+                                                            {
+                                                                if (purchase.AccessMenuId == "PurchaseReport")
+                                                                {
+                                                                    <li><a href="@Url.Action("ConjugatePurchaseReport", "CompletePurchaseReport")">Purchase Report</a> </li>
+                                                                }
+                                                                if (purchase.AccessMenuId == "DateWisePurchase")
+                                                                {
+                                                                    <li><a href="@Url.Action("DateWisePurchase", "DateWisePurchaseSales")">Date Wise Purchase</a> </li>
+                                                                }
+                                                                if (purchase.AccessMenuId == "BillWiseMilkPurchase")
+                                                                {
+                                                                    <li><a href="@Url.Action("MilkPurchaseReport", "PurchaseReport")">Bill Wise Milk Purchase</a> </li>
+                                                                }
+                                                                if (purchase.AccessMenuId == "BillWiseProductPurchase")
+                                                                {
+                                                                    <li><a href="@Url.Action("ProductPurchaseReport", "PurchaseReport")">Bill Wise Product Purchase</a> </li>
+                                                                }
+                                                                if (purchase.AccessMenuId == "DepoWiseMilkPurchase")
+                                                                {
+                                                                    <li><a href="@Url.Action("DepoWiseMilkPurchaseReport", "PurchaseReport")">Depot Wise Milk Purchase</a> </li>
+                                                                }
+                                                                @*<li><a tabindex="0" href="#">Physical Product Purchase</a> </li>*@
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+
+
+                                                @{
+                                                    //var orderReport = list.Where(l => l.AccessMenuHeaderId == 7);
+                                                }
+                                                @if (orderReport.Count() > 0)
+                                                {
+                                                    <li>
+                                                        <a>Order Report</a>
+                                                        <ul class="submenu1">
+                                                            @foreach (var orRep in orderReport)
+                                                            {
+                                                                if (orRep.AccessMenuId == "DailyMilkDemand")
+                                                                {
+                                                                    <li><a href="@Url.Action("DailyMilkDemandReport", "DemandReport")"> Daily Milk Demand</a> </li>
+                                                                }
+                                                                if (orRep.AccessMenuId == "DailyProductDemand")
+                                                                {
+                                                                    <li><a href="@Url.Action("DailyProductDemandReport", "DemandReport")"> Daily Product Demand</a> </li>
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+
+                                                @{
+                                                    //var distributionRep = list.Where(l => l.AccessMenuHeaderId == 8);
+                                                }
+                                                @if (distributionRep.Count() > 0)
+                                                {
+                                                    <li>
+                                                        <a>
+                                                            Distribution Report
+                                                        </a>
+                                                        <ul class="submenu1">
+                                                            @foreach (var dist in distributionRep)
+                                                            {
+                                                                if (dist.AccessMenuId == "MilkDistributionSheet")
+                                                                {
+                                                                    <li><a href="@Url.Action("MilkDistributionSheet", "DistributionSheet")"> Milk Distribution Sheet</a> </li>
+                                                                }
+                                                                if (dist.AccessMenuId == "ProductDistributionSheet")
+                                                                {
+                                                                    <li><a href="@Url.Action("ProductDistributionSheet", "DistributionSheet")"> Product Distribution Sheet</a> </li>
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+
+                                                @{
+                                                    //var tripRep = list.Where(l => l.AccessMenuHeaderId == 9);
+                                                }
+                                                @if (tripRep.Count() > 0)
+                                                {
+                                                    <li>
+                                                        <a>Trip Report</a>
+                                                        <ul class="submenu1">
+                                                            @foreach (var trip in tripRep)
+                                                            {
+                                                                if (trip.AccessMenuId == "TripAdjustmentMilk")
+                                                                {
+                                                                    <li><a href="@Url.Action("MilkTripAdjustment", "TripAdjustmentMilk")"> Trip Adjustment Milk</a> </li>
+                                                                }
+
+                                                                if (trip.AccessMenuId == "TripAdjustmentProduct")
+                                                                {
+                                                                    <li><a href="@Url.Action("ProductTripAdjustment", "ProductAdjustment")"> Trip Adjustment Product</a> </li>
+                                                                }
+                                                                @*if (trip.AccessMenuId == "TripAdjustmentProduct")
+                                                                    {
+                                                                        <li><a tabindex="0" href="#">Trip Adjustment Product</a> </li>
+                                                                    }
+                                                                    if (trip.AccessMenuId == "DateWiseTrip")
+                                                                    {
+                                                                        <li><a tabindex="0" href="#">Date Wise Trip</a> </li>
+                                                                    }*@
+                                                            }
+                                                        </ul>
+                                                    </li>
+
+                                                }
+
+
+                                                @{
+                                                    //var stockRep = list.Where(l => l.AccessMenuHeaderId == 10);
+                                                }
+                                                @if (stockRep.Count() > 0)
+                                                {
+                                                    <li>
+                                                        <a>Stock Report</a>
+                                                        <ul class="submenu1">
+                                                            @foreach (var sto in stockRep)
+                                                            {
+                                                                if (sto.AccessMenuId == "MilkAndMilkProductStock")
+                                                                {
+                                                                    @*<li><a href="@Url.Action("MilkProductStockReport", "StockReport")"> Milk & Milk Product Stock</a> </li>*@
+                                                                    <li><a href="@Url.Action("MilkStockReport", "StockReport")"> Milk Stock</a> </li>
+                                                                    <li><a href="@Url.Action("ProductStockReport", "StockReport")"> Milk Product Stock</a> </li>
+
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+
+                                                @{
+                                                    //var miscRep = list.Where(l => l.AccessMenuHeaderId == 11);
+                                                }
+                                                @if (miscRep.Count() > 0)
+                                                {
+                                                    <li>
+                                                        <a>Misc. Report</a>
+                                                        <ul class="submenu1">
+                                                            @foreach (var misc in miscRep)
+                                                            {
+                                                                if (misc.AccessMenuId == "PartyLedger")
+                                                                {
+                                                                    <li><a href="@Url.Action("CreatePartyLedger", "LedgerReport")"> Party Ledger</a> </li>
+                                                                }
+                                                                if (misc.AccessMenuId == "GrossProfit")
+                                                                {
+                                                                    <li><a href="@Url.Action("GrossProfit", "GrossProfitReport")"> Gross Profit</a> </li>
+                                                                }
+
+
+
+                                                                @*<li><a tabindex="0" href="#">Crate Report</a> </li>*@
+                                                                if (misc.AccessMenuId == "SalesAndPurchaseComparison")
+                                                                {
+                                                                    <li><a href="@Url.Action("Comparison", "SalePurchaseComparison")"> Sales & Purchase Comparison</a> </li>
+                                                                }
+                                                                if (misc.AccessMenuId == "DateWiseCashCollection")
+                                                                {
+                                                                    <li><a href="@Url.Action("CashCollection", "DateWiseCashCollection")"> Date Wise Cash Collection</a> </li>
+                                                                }
+                                                                if (misc.AccessMenuId == "ZoneWiseCashSummary")
+                                                                {
+                                                                    <li><a href="@Url.Action("ZoneWiseCashSummary", "CashCollectionReport")"> Zone Wise Cash Summary</a> </li>
+                                                                }
+                                                                if (misc.AccessMenuId == "BankWiseCashSummary")
+                                                                {
+                                                                    <li><a href="@Url.Action("BankWiseCashSummary", "CashCollectionReport")"> Bank Wise Cash Summary</a> </li>
+                                                                    <li><a href="@Url.Action("DateWiseCashSummary", "CashCollectionReport")"> Date wise Bank Summary</a> </li>
+
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                }
+
+
+                                                <li>
+                                                    <a href="#">Crate Report <i class="caret"></i></a>
+                                                    <ul class="submenu1">
+                                                        @foreach (var misc in miscRep)
+                                                        {
+                                                            if (misc.AccessMenuId == "CrateReport")
+                                                            {
+                                                                <li><a href="@Url.Action("CrateDepositeReport", "CrateDeposite")"> Crate Report</a> </li>
+                                                                <li><a href="@Url.Action("DepoWiseCrate", "CrateDeposite")"> Depo Wise Report</a> </li>
+                                                                <li><a href="@Url.Action("ZoneWiseCrate", "CrateDeposite")"> Zone Wise Report</a> </li>
+                                                            }
+                                                        }
+
+
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+
+
+
+
+                                    @{
+                                        var retRep = list.Where(l => l.AccessMenuHeaderId == 12);
+                                    }
+                                    @if (retRep.Count() > 0)
+                                    {
+                                        <li>
+                                            <a href="#">
+                                                Retailer Report <i class="caret"></i>
+                                            </a>
+                                            <ul>
+                                                <li><a href="@Url.Action("DateWisePurchase", "RetailerPurchase")"> Retailer Purchase (Date Wise)</a> </li>
+                                                @foreach (var ret in retRep)
+                                                {
+                                                    <li><a href="@Url.Action("ConjugateSalesReport", "RetailerSales")"> Retailer GST</a> </li>
+                                                    if (ret.AccessMenuId == "RetailerBalance")
+                                                    {
+                                                        <li><a href="@Url.Action("RetailerBalanceReport", "RetailerBalanceReport")"> Retailer Balance</a> </li>
+                                                    }
+
+                                                    if (ret.AccessMenuId == "RetailerLedger")
+                                                    {
+                                                        <li><a href="@Url.Action("CreateRetailerLedger", "LedgerReport")"> Retailer Ledger</a> </li>
+                                                    }
+
+                                                    if (ret.AccessMenuId == "RetailerMilkSales")
+                                                    {
+                                                        <li><a href="@Url.Action("MilkSalesReport", "RetailerMilkSalesReport")"> Retailer Milk Sales</a> </li>
+                                                    }
+                                                    if (ret.AccessMenuId == "RetailerProductSales")
+                                                    {
+                                                        <li><a href="@Url.Action("ProductSalesReport", "RetailerProductSalesReport")"> Retailer Product Sales</a> </li>
+                                                    }
+
+                                                    @*<li><a href="#">Send Balance SMS</a> </li>
+                                                        <li><a href="#">Retailer Performance</a> </li>*@
+                                                    if (ret.AccessMenuId == "RetailerPhysicalPerformance")
+                                                    {
+                                                        <li><a href="@Url.Action("RetailerPhysicalPerformance", "RetailerPhysicalPerformance")"> Retailer Physical Performance</a> </li>
+                                                    }
+                                                    if (ret.AccessMenuId == "RetailerWiseAvgSalesComparison")
+                                                    {
+                                                        <li><a href="@Url.Action("SaleComparison", "RetailerWiseAvgSale")"> Retailer Wise System Sales Comparison</a> </li>
+                                                    }
+                                                    if (ret.AccessMenuId == "RetailerWiseTurnoverComparison")
+                                                    {
+                                                        <li><a href="@Url.Action("Turnover", "RetailerWiseTurnoverReport")"> Retailer Wise Turnover Comparison</a> </li>
+                                                    }
+                                                    @*<li><a href="#">Invoice Printing</a> </li>*@
+                                                    if (ret.AccessMenuId == "RetailerReport")
+                                                    {
+                                                        <li><a href="@Url.Action("RetailerConsoleReport", "RetailerConsolidateReport")"> Retailer Report</a> </li>
+                                                    }
+                                                    if (ret.AccessMenuId == "RetailerPerformance")
+                                                    {
+                                                        <li><a href="@Url.Action("RetailerPerformance", "RetailerPerformance")"> Retailer Performance</a> </li>
+                                                    }
+                                                    @*<li><a href="#">Retailer Performance</a> </li>
+                                                        <li><a href="#">Retailer Product distribution Slip</a> </li>*@
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+
+
+                                    @{
+                                        var creAcc = list.Where(l => l.AccessMenuHeaderId == 13);
+                                    }
+                                    @if (creAcc.Count() > 0)
+                                    {
+                                        <li>
+                                            <a href="#">
+                                                Create Access <i class="caret"></i>
+                                            </a>
+                                            <ul>
+                                                @foreach (var acc in creAcc)
+                                                {
+                                                    if (acc.AccessMenuId == "CreateRole")
+                                                    {
+                                                        <li><a href="@Url.Action("RoleList", "RoleUser")"> Role</a> </li>
+                                                    }
+                                                    if (acc.AccessMenuId == "CreateUser")
+                                                    {
+                                                        <li><a href="@Url.Action("UserList", "RoleUser")"> User</a> </li>
+                                                    }
+                                                    @* if (acc.AccessMenuId == "CreateMenuAccess")
+                                                        {
+                                                            <li><a href="@Url.Action("ShowAllMenu", "Menu")"> Menu Access</a> </li>
+                                                        }*@
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+
+                                    @{
+                                        var set = list.Where(l => l.AccessMenuHeaderId == 14);
+                                    }
+                                    @if (set.Count() > 0)
+                                    {
+                                        <li>
+                                            <a href="#">
+                                                Settings <i class="caret"></i>
+                                            </a>
+                                            <ul>
+                                                @foreach (var setting in set)
+                                                {
+                                                    if (setting.AccessMenuId == "OperationalArea")
+                                                    {
+                                                        <li><a href="@Url.Action("AreaList", "MilkMaster")">Operational Area</a> </li>
+                                                    }
+                                                    if (setting.AccessMenuId == "ChangePassword")
+                                                    {
+
+                                                        <li><a href="@Url.Action("ChangePasswordCreate", "ChangePassword")">Change Password</a> </li>
+                                                    }
+                                                    if (setting.AccessMenuId == "CancelUserAuthorization")
+                                                    {
+                                                        <li><a href="#">Cancel User Authorization</a> </li>
+                                                    }
+                                                    if (setting.AccessMenuId == "SetFinancialYear")
+                                                    {
+                                                        <li><a href="@Url.Action("CreateFinancial", "FinancialYear", new { areaId = Session["areaid"] })"> Set Financial Year</a> </li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+
+                                    @if (roleName1 == "Sub Admin")
+                                    {
+                                        <li>
+                                            <a href="#">Ice Cream <i class="caret"></i></a>
+                                            <ul>
+                                                <li><a href="@Url.Action("IceCreamSalesReport", "IceCreamReport")">Ice Cream Sales Report</a> </li>
+                                                <li><a href="@Url.Action("ZoneWiseIceCreamReport", "IceCreamReport")">Zone Wise Ice Cream Sales</a> </li>
+                                                <li><a href="@Url.Action("IceCreamPurchaseReport", "IceCreamReport")">Ice Cream Purchase Report</a> </li>
+                                                <li><a href="@Url.Action("ZoneWiseIceCreamReport", "IceCreamReport")">Zone Wise Ice Cream Sales</a> </li>
+                                                <li><a href="@Url.Action("DailyIceCreamDemandReport", "IceCreamReport")">Daily Ice Crean Demad</a> </li>
+                                                <li><a href="@Url.Action("IceCreamDistributionSheet", "IceCreamReport")">Ice Cream Distribution Sheet</a> </li>
+                                                <li><a href="@Url.Action("RetailerIceCreamSalesReport", "IceCreamReport")">Retailer Ice Cream Sales</a> </li>
+                                                <li><a href="@Url.Action("IceCreamTripAdjustment", "IceCreamTransaction")">Ice Cream Trip Adjustment</a> </li>
+                                                <li><a href="@Url.Action("RetailerIceCreamLedger", "LedgerReport")">Retailer Ice Cream Ledger</a> </li>
+                                                <li><a href="@Url.Action("RetailerIceCreamBalanceReport", "IceCreamReport")">Retailer Ice Cream Balance</a> </li>
+
+                                                <li><a href="@Url.Action("IceCreamStock", "IceCreamReport")">Ice Cream Stock</a> </li>
+                                                <li><a href="@Url.Action("CashCollection", "IceCreamReport")">Daily Cash Collection Report For Ice Cream</a> </li>
+                                                <li><a href="@Url.Action("BankWiseCashSummary", "IceCreamReport")">Bank Wise Collection Report For Ice Cream</a> </li>
+
+
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <a href="#">GST Report <i class="caret"></i></a>
+                                            <ul>
+                                                <li><a href="@Url.Action("Gst_B2B", "GST_Report")">B2B Invoices-4A,4B,4C,6B,6C</a> </li>
+                                                <li><a href="@Url.Action("Gst_B2C", "GST_Report")">B2C(Small) Details - 7</a> </li>
+                                                <li><a href="@Url.Action("ConjugateHSNReport", "GST_Report")">HSN-wise Summary of Outward Supplies - 12</a> </li>
+
+
+                                                <li><a href="@Url.Action("B2BproductHSNReport", "GST_Report")">B2B Product HSN-wise Summary of Outward Supplies</a> </li>
+                                                <li><a href="@Url.Action("B2CproductHSNReport", "GST_Report")">B2C Product HSN-wise Summary of Outward Supplies</a> </li>
+                                                <li><a href="@Url.Action("B2BmilkHSNReport", "GST_Report")">B2B Milk HSN-wise Summary of Outward Supplies</a> </li>
+                                                <li><a href="@Url.Action("B2CmilkHSNReport", "GST_Report")">B2C Milk HSN-wise Summary of Outward Supplies</a> </li>
+                                                <li><a href="@Url.Action("Gstr_1", "GST_Report")">NEW GSTR 1</a> </li>
+                                            </ul>
+                                        </li>
+                                    }
+
+                                    @if (roleName1 == "ACCOUNTS")
+                                    {
+                                        <li><a href="@Url.Action("OperationAreaList", "MilkMaster")">Change Area</a> </li>
+                                        <li>
+                                            <a href="#">GST Report <i class="caret"></i></a>
+                                            <ul>
+                                                <li><a href="@Url.Action("Gst_B2B", "GST_Report")">B2B Invoices-4A,4B,4C,6B,6C</a> </li>
+                                                <li><a href="@Url.Action("Gst_B2C", "GST_Report")">B2C(Small) Details - 7</a> </li>
+                                                <li><a href="@Url.Action("ConjugateHSNReport", "GST_Report")">HSN-wise Summary of Outward Supplies - 12</a> </li>
+
+
+                                                <li><a href="@Url.Action("B2BproductHSNReport", "GST_Report")">B2B Product HSN-wise Summary of Outward Supplies</a> </li>
+                                                <li><a href="@Url.Action("B2CproductHSNReport", "GST_Report")">B2C Product HSN-wise Summary of Outward Supplies</a> </li>
+                                                <li><a href="@Url.Action("B2BmilkHSNReport", "GST_Report")">B2B Milk HSN-wise Summary of Outward Supplies</a> </li>
+                                                <li><a href="@Url.Action("B2CmilkHSNReport", "GST_Report")">B2C Milk HSN-wise Summary of Outward Supplies</a> </li>
+                                                <li><a href="@Url.Action("Gstr_1", "GST_Report")">NEW GSTR 1</a> </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+
+                    }
+
+
+
+
+                </div>
+                <!--/.nav-collapse -->
+            </div>
+        </div>
+    </div>
+    @RenderBody()
+
+    <footer> </footer>
+
+    <!--/.fluid-container-->
+</body>
+</html>

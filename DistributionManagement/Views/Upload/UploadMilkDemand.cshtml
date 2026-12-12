@@ -1,0 +1,86 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+            $('#dwnld').click(function () {
+                window.location.href = "/Upload/MilkDemandExport";
+            });
+        });
+        </script>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+            <!--/span-->
+            <div class="span12" id="content">
+                @using (Html.BeginForm("ReadMilkExcel", "Upload", FormMethod.Post, new { @class = "form-horizontal", enctype = "multipart/form-data" }))
+                {
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Upload Milk Demand
+                                    </h3>
+                                </div>
+
+                            </div>
+                            <div class="block-content collapse in">
+                                <div class="frmmo_nm span12">
+
+                       
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Choose Excel File :<span style="color:Red;">*</span>
+                                        </label>
+                                        <div class="controls">
+                                            <input id="excelUpload" type="file" name="excelUpload" />
+                                            <input type="submit" name="Upload Excel" title="Upload Excel" value="Upload Excel" class="btn btn-primary" />
+
+                                            <input type="button" name="Download Excel" title="Download Excel" value="Download Excel" class="btn btn-primary" id="dwnld" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</body>
+</html>

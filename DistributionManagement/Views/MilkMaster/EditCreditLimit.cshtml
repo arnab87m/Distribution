@@ -1,0 +1,361 @@
+﻿@model DistributionManagement.Models.Retailer_MSTR
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Retailer Creation</title>
+    <link href="~/bootstrap/css/responsive-style.css" rel="stylesheet" />
+    <!-- Bootstrap -->
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+    </style>
+
+
+    <script type="text/javascript">
+    $(document).ready(function () {
+
+        $("#ZoneCode").on('change', function () {
+            var zoneCode = $(this).val();
+            $.ajax({
+                url: "/MilkMaster/getZone",
+                type: "POST",
+                data: JSON.stringify({ code: zoneCode }),
+                dataType: "json",
+                contentType: "application/json",
+                success: function (data) {
+
+                    $("#Zone").val(data);
+
+                },
+                error: function () {
+
+                }
+
+            })
+        });
+
+
+    });
+
+    </script>
+
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+            <!--/span-->
+            <div class="span12" id="content">
+
+                @using (Html.BeginForm("EditCreditLimit", "MilkMaster", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                    @Html.ValidationSummary(true)
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Edit Credit Limit
+                                    </h3>
+                                </div>
+                                <div class="pull-right">
+                                    <button type="submit" class="btn btn-primary">
+                                        Update changes
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                            Zone Code<span class="required">*</span>
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(model => model.ZoneCode, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                          
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                            Zone
+                                        </label>
+                                        <div class="controls">
+                                            <input class="input-xlarge focused" id="zonename" type="text" value="@ViewBag.basic" readonly="readonly">
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                            Retailer Code<span class="required">*</span>
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(model => model.RetailerCode, new { @class = "input-xlarge", @readonly = "readonly" })
+                                          
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="typeahead">
+                                            Retailer Name
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.RetailerName, new { @class = "input-xlarge", @readonly = "readonly" })
+                                       
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Tin No
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.TinNo, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Mobile No
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.MobileNo, new { @class = "input-xlarge", @readonly = "readonly" })
+                                        
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Security Deposite
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.SecurityDeposite, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Description
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.Description, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Opening Balance
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.OpeningBalance, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Balance Limit
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.BalanceType, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Closing Balance
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.ClosingBalance, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Credit Limit
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.CreditLimit, new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Yearly Target
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.YearlyTarget, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Product Route
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(model => model.ProductRoute, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Milk Route (Morning)
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(model => model.MorningRoute, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Milk Route (Evening)
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(model => model.EveningRoute, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Serial No
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.SerialNo, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Is Active
+                                        </label>
+                                        <div class="controls">
+                                            @Html.CheckBoxFor(model => model.IsActive, new { @class = "form-control",@readonly="readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                          Extended Credit Limit
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.ExtendedCreditLimit, new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            
+                            </div>
+
+
+
+
+                        </div>
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

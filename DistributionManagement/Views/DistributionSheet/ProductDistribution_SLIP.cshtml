@@ -1,0 +1,129 @@
+﻿@model DistributionManagement.Models.ProductDistributionModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Product Distribution Sheet";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+}
+
+<style type="text/css">
+    .breakhere {
+        page-break-after: always;
+    }
+</style>
+<style>
+    tr {
+        page-break-inside: avoid;
+    }
+</style>
+
+@foreach (MilkDistributionList zone in ViewBag.ZRT)
+{
+
+    <div class="row-fluid" >
+        <!-- block -->
+        <div class="block">
+
+            <div class="wht_pdng block-content collapse in">
+
+
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Zone</div>
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Delivery Challan</div>
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Area : @ViewBag.Area &nbsp; Route: @ViewBag.route</div>
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Trip :@ViewBag.trip &nbsp;&nbsp; Date : @ViewBag.date</div>
+
+                <div class="table-responsive">
+                    <table class="alag table table-bordered">
+
+
+
+
+                        <thead>
+                            <tr>
+
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Retailers' Details</th>
+
+
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Particular </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Quantity </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Total </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Grand Total </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Signature </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+
+
+
+
+                            <tr>
+
+                                @{var zonewise = Model.productDistributionList.Where(d => d.RetailerId == zone.RetailerId && d.Quantity != 0).ToList();
+                                var List = Model.productDistributionList.GroupBy(g => g.ProductId);
+                                int chk = 0;
+                                var Name = zonewise.Count() == 0 ? "" : zonewise.FirstOrDefault().RetailerName;
+                                var code = zonewise.Count() == 0 ? "" : zonewise.FirstOrDefault().RetailerCode;
+                                var address = zonewise.Count() == 0 ? "" : zonewise.FirstOrDefault().RetailerAddress;
+                                }
+
+
+                                <td style="text-align:left; font-family:inherit; font-size:18px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">Name : @Name <br />  Retailer Code : @code <br /> Address : @address</td>
+                                <td style="text-align:left; font-family:inherit; font-size:18px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                    @foreach (var grp in zonewise)
+                                    {
+                                        if (grp.Quantity != 0)
+                                        {
+                                            @grp.ProductName @grp.PackSize @grp.PackUnit <br />
+                                        }
+                                    }
+                                </td>
+                                <td style="text-align:left; font-family:inherit; font-size:18px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                    @foreach (var grp in zonewise)
+                                    {
+                                        if (grp.Quantity != 0)
+                                        {
+                                            @grp.Quantity <br />
+                                        }
+                                    }
+                                </td>
+
+                                <td style="text-align:left; font-family:inherit; font-size:18px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                    @foreach (var grp in zonewise)
+                                    {
+                                        if (grp.Quantity != 0)
+                                        {
+                                            @grp.Amount <br />
+                                        }
+                                    }
+                                </td>
+                                <td style="text-align:left; font-family:inherit; font-size:18px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                    @zonewise.Sum(s => s.Amount)
+                                </td>
+                                <td style="text-align:left; font-family:inherit; font-size:18px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"></td>
+                            </tr>
+
+
+
+
+
+
+                        </tbody>
+                    </table>
+                   
+                </div>
+            </div>
+             
+        </div>
+        <!-- /block -->
+    </div>
+
+    <p class="breakhere"></p>
+    <br />
+    <br />
+
+    <br />
+}
+

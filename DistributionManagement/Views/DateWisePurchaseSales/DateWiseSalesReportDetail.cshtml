@@ -1,0 +1,84 @@
+﻿@model DistributionManagement.Models.ProductSalesReportModelView
+
+@{
+    ViewBag.Title = "Zone Wise Product Sales Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Date Wise Sales Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Date</th>
+                            <th> Milk Sales </th>
+                            <th> Exempted </th>
+                            <th> Amount (5%) </th>
+                            <th> GST (5%) </th>
+                            <th> Amount (13.5%) </th>
+                            <th> GST (13.5%) </th>
+                            <th> Amount (14.5%) </th>
+                            <th> GST (14.5%) </th>
+                            <th> Total Amount </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.dateWiseSalesList)
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+
+                                <td>@slNo</td>
+                                <td>@item.Date</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.MilkSaleValue),2)</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.ExemptedAmount),2)</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.FiveAmount),2)</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.FiveVat),2)</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.ThirteenAmount),2)</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.ThirteenVat),2)</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.FourteenAmount),2)</td>
+                                <td>@Math.Round(Convert.ToDecimal(item.FourteenVat), 2)</td>
+                                <td>@Math.Round(Convert.ToDecimal((item.MilkSaleValue + item.ExemptedAmount + item.FiveAmount + item.FiveVat + item.ThirteenAmount + item.ThirteenVat + item.FourteenAmount + item.FourteenVat)),2)</td>
+                            </tr>
+
+                        }
+                        <tr>
+
+                            <td colspan="2"><b>Total</b></td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s=>s.MilkSaleValue)),2)</td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.ExemptedAmount)),2)</td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.FiveAmount)),2)</td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.FiveVat)),2)</td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.ThirteenAmount)),2)</td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.ThirteenVat)),2)</td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.FourteenAmount)),2)</td>
+                            <td>@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.FourteenVat)),2)</td>
+                            <td>@Math.Round(Convert.ToDecimal((Model.dateWiseSalesList.Sum(s => s.MilkSaleValue) + Model.dateWiseSalesList.Sum(s => s.ExemptedAmount) + Model.dateWiseSalesList.Sum(s => s.FiveAmount) + Model.dateWiseSalesList.Sum(s => s.FiveVat) + Model.dateWiseSalesList.Sum(s => s.ThirteenAmount) + Model.dateWiseSalesList.Sum(s => s.ThirteenVat) + Model.dateWiseSalesList.Sum(s => s.FourteenAmount) + Model.dateWiseSalesList.Sum(s => s.FourteenVat))), 2)</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

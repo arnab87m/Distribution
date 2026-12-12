@@ -1,0 +1,83 @@
+﻿@model DistributionManagement.Models.ProductSalesReportModelView
+
+@{
+    ViewBag.Title = "Zone Wise Product Sales Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Zone Wise Product Sales Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Date</th>
+                            @*<th> Invoice No </th>*@
+                            <th> Exempted </th>
+                            <th> Amount (5%) </th>
+                            <th> GST (5%) </th>
+                            <th> Amount (13.5%) </th>
+                            <th> GST (13.5%) </th>
+                            <th> Amount (14.5%) </th>
+                            <th> GST (14.5%) </th>
+                            <th> Total Amount </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.zoneProductSalesList)
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+
+                                <td>@slNo</td>
+                                <td>@item.Date</td>
+                                @*<td>@item.InvoiceNo</td>*@
+                                <td>@item.ExemptedAmount</td>
+                                <td>@item.FiveAmount</td>
+                                <td>@item.FiveVat</td>
+                                <td>@item.ThirteenAmount</td>
+                                <td>@item.ThirteenVat</td>
+                                <td>@item.FourteenAmount</td>
+                                <td>@item.FourteenVat</td>
+                                <td>@item.GrossAmount</td>
+                            </tr>
+                    
+                        }
+                        <tr>
+
+                            <td colspan="2"><b>Total</b></td>
+                            <td>@Model.ExemptedAmount</td>
+                            <td>@Model.FiveAmount</td>
+                            <td>@Model.FiveVat</td>
+                            <td>@Model.ThirteenAmount</td>
+                            <td>@Model.ThirteenVat</td>
+                            <td>@Model.FourteenAmount</td>
+                            <td>@Model.FourteenVat</td>
+                            <td>@Model.GrossAmount</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

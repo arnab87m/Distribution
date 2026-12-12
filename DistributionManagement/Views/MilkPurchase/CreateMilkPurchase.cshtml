@@ -1,0 +1,493 @@
+﻿@model DistributionManagement.Models.MilkPurchaseModelView
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+
+    int slNo = 0;
+}
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <script src="~/vendors/bootstrap-datepicker.js"></script>
+    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+
+        .ui-autocomplete-loading {
+            background: white url('../../Images/ajax-loader(1).gif') right center no-repeat;
+        }
+    </style>
+
+
+
+    <script type="text/javascript">
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+      
+        $('#btnsubmit').on("keydown", function (event) {
+            if (event.which == 9) {
+                // alert('Click Next button to go to the next Page');
+                this.focus();
+                return false;
+            }
+        });
+    });
+
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var foc = '@ViewBag.focus';
+            if (foc == 1)
+            {
+               // $(".demand:first").focus();
+                $("#ShiftId").focus();
+            }
+            $(".datepicker").datepicker();
+
+            $('.demand').keyup(function (event) {
+                if ($("#ShiftId").val() == '') {
+
+                    alert("Please Enter Any Shift");
+                    $(this).val('');
+                    return false;
+                }
+                var comptd = $(this).closest('td');
+                var comptr = comptd.closest('tr');
+                var demand = $(this).val();
+
+                if (demand == '') {
+                    demand = 0;
+                }
+
+                var rate = comptr.find('.rate').val();
+                var amount = (parseFloat(rate) * parseFloat(demand)).toFixed(2);
+                comptr.find('.totalamount').val(amount);
+
+             
+
+                var grandVatTotal = 0;
+         
+                var grandTotal = 0;
+                $('.totalamount').each(function () {
+                    grandTotal += parseFloat(this.value) || 0;
+                });
+
+                $("#TotalAmount").val(parseFloat(grandTotal));
+
+              
+
+                if ($("#ShiftId").val() == 1)
+                {
+                    var morningCrate = comptr.find('.mCrate').val();
+                    var Crate = parseInt(demand) / parseInt(morningCrate);
+                    comptr.find('.onlyCrate').val(Crate);
+
+                    var TotalCrate = 0;
+                    $('.onlyCrate').each(function () {
+                        TotalCrate += parseInt(this.value) || 0;
+                    });
+                    $("#TotalCrate").val(TotalCrate);
+                    $("#Shift").val("Morning");
+                }
+
+                if ($("#ShiftId").val() == 2) {
+              
+                    var eveningCrate = comptr.find('.eCrate').val();
+                    var Crate = parseInt(demand) / parseInt(eveningCrate);
+                    comptr.find('.onlyCrate').val(Crate);
+                    var TotalCrate = 0;
+                    $('.onlyCrate').each(function () {
+                        TotalCrate += parseInt(this.value) || 0;
+                    });
+                    $("#TotalCrate").val(TotalCrate);
+                    $("#Shift").val("Evening");
+                }
+
+            });
+
+           
+
+        });
+
+    </script>
+
+    <script type="text/javascript">
+        var $j = jQuery.noConflict();
+        $j(document).ready(function () {
+            $j("#btnsubmit").click(function () {
+                var partyId = $('#PartyId').val();
+                var depo = $('#DepoId').val(); 
+                var shift = $('#ShiftId').val();
+                var challan = $('#ChallanNo').val();
+                if (partyId == '') {
+                    messageBox1("Please Select Any Party");
+                    return false;
+                }
+                if (depo == '') {
+                    messageBox1("Please Select Any Depo ");
+                    return false;
+                }
+
+                if (shift == '') {
+                    messageBox1("Please Select Any Shift");
+                    return false;
+                }
+
+                //if (challan == '') {
+                //    messageBox1("Please Enter Challan or Bill No");
+                //    return false;
+                //}
+
+                var Gdemand = $j("#GrandTotal").val();
+                if (Gdemand == '') {
+                    messageBox1("Please Enter Demand");
+                    return false;
+                }
+            });
+
+            $j('#PartyId').on('change', function (event) {
+                var partyId = $j('#PartyId').val();
+                var depo = $j('#DepoId').val();
+                //var shift = $('#ShiftId').val();
+               
+                if (partyId == '') {
+
+                    return false;
+                }
+                if (depo == '') {
+                   
+                    return false;
+                }
+                //if (shift == '') {
+                //    messageBox1("Please Select Any Shift");
+                //    return false;
+                //}
+                window.location.href = "/MilkPurchase/getAllMilkType?PartyId=" + partyId + '&&depoId=' + depo;
+            });
+
+            $j('#DepoId').on('change', function (event) {
+                var partyId = $j('#PartyId').val();
+                var depo = $j('#DepoId').val();
+                //var shift = $j('#ShiftId').val();
+                if (depo == '') {
+
+                    return false;
+                }
+                if (partyId == '') {
+                    messageBox1("Please Select Any Party");
+                    return false;
+                }
+                //if (shift == '') {
+                //    messageBox1("Please Select Any Shift");
+                //    return false;
+                //}
+                window.location.href = "/MilkPurchase/getAllMilkType?PartyId=" + partyId + '&&depoId=' + depo;
+            });
+
+            function messageBox1(str) {
+                $j("<div>" + str + "</div>").dialog({
+                    resizable: false,
+                    autoOpen: true,
+                    hide: "puff",
+                    show: "slide",
+                    height: 150,
+                    position: {
+                        my: "center",
+                        at: "center"
+                    },
+                    title: "Message...",
+                    buttons: {
+                        OK: function () { $j(this).dialog("close"); }
+                    }
+
+                });
+            }
+
+
+        });
+    </script>
+
+    <script>
+    $(document).ready(function () {
+        $(".demand").keydown(function (e) {
+            // Allow: backspace, delete, tab, escape, enter and .
+            if ($.inArray(e.keyCode, [46, 8, 9, 27, 13, 110, 190]) !== -1 ||
+                // Allow: Ctrl+A, Command+A
+                (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+                // Allow: home, end, left, right, down, up
+                (e.keyCode >= 35 && e.keyCode <= 40)) {
+                // let it happen, don't do anything
+                return;
+            }
+            // Ensure that it is a number and stop the keypress
+            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                e.preventDefault();
+            }
+        });
+
+        $("#ChallanNo").on('change', function () {
+            var value = $(this).val();
+            $.ajax({
+                url: '/MilkPurchase/ChkDupInv',
+                type: "GET",
+                dataType: "JSON",
+                data: { invoice: value },
+                success: function (data) {
+                    if (data==true)
+                    { alert("Challan No Already Exist"); return false;}
+
+                }
+            });
+
+        });
+    });
+
+    </script>
+
+    @*<script>
+            $(document).ready(function () {
+                $('#PartyId').on('change', function (event) {
+                    var partyId = $('#PartyId').val();
+                    $.ajax({
+                        url: '/MilkPurchase/getZone',
+                        type: "GET",
+                        dataType: "JSON",
+                        data: { party: partyId },
+                        success: function (data) {
+                            $('#Zone').val(data.name);
+                            $('#ZoneId').val(data.id);
+
+                        }
+                    });
+                });
+            });
+
+        </script>*@
+
+
+
+
+
+
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+
+
+            <!--/span-->
+            <div class="span12" id="content">
+                @using (Html.BeginForm("CreateMilkPurchase", "MilkPurchase", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Purchase Milk
+                                    </h3>
+                                </div>
+
+                                @*<div class="pull-right">
+                                    <button type="submit" class="btn btn-success" id="btnsubmit">
+                                        Save Purchase
+                                    </button>
+                                </div>*@
+
+                            </div>
+
+
+                            <div class="block-content collapse in">
+
+                            
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Party
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.DropDownListFor(model => model.PartyId, new SelectList(ViewBag.party, "Id", "Name"), "----Select----", new { @class = "new_putting input-xlarge",@autofocus="autofocus" })
+                                            @Html.ValidationMessageFor(model => model.PartyId)
+                                            @Html.HiddenFor(model => model.OpeningBalance)
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Depo
+                                        </label>
+
+                                        <div class="our_cont controls">
+                                            @Html.DropDownListFor(model => model.DepoId, new SelectList(ViewBag.depo, "Id", "Name"), "----Select----", new { @class = "new_putting input-xlarge", @onchange = "DepoList()",@tabindex="0" })
+                                            @Html.ValidationMessageFor(model => model.DepoId)
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="span4">
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Zone
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.TextBoxFor(m => m.Zone, new { @class = "new_putt input-xlarge", @disabled = "disabled" })
+                                            @Html.HiddenFor(m => m.ZoneId)
+                                        </div>
+                                    </div>
+                                </div>
+                             
+                              
+                            </div>
+
+                            <div class="block-content collapse in">
+
+                            
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Shift
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.DropDownListFor(model => model.ShiftId, new SelectList(ViewBag.shift, "Value", "Text"), "----Select----", new { @class = "new_putting input-xlarge",@tabindex="0" })
+                                           @Html.HiddenFor(model=>model.Shift)
+                                        </div>
+                                    </div>
+
+                                </div>
+                              
+
+                                <div class="span4">
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Challan/Bill No
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.TextBoxFor(m => m.ChallanNo, new { @class = "new_putt input-xlarge",@tabindex="0" })
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Date
+                                        </label>
+
+                                        <div class="our_cont controls">
+
+                                            @Html.TextBoxFor(m => m.Date, new { @class = "new_dtptng input-xlarge datepicker",@tabindex="0"})
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="row-fluid">
+                                <!-- block -->
+                                <div class="block">
+
+                                    <div class="block-content collapse in">
+                                        <div class="span12 table-responsive">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sl No</th>
+                                                        <th>Milk Type</th>
+                                                        <th>Rate</th>
+                                                        <th>Quantity</th>
+                                                        <th>Amount</th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                    @if (Model.PurchaseMilkList != null)
+                                                    {
+
+
+                                                        for (int i = 0; i < Model.PurchaseMilkList.Count(); i++)
+                                                        {
+                                                            slNo = slNo + 1;
+                                                            <tr>
+                                                                <td>@slNo</td>
+                                                                <td>@Model.PurchaseMilkList[i].MilkType @Html.HiddenFor(m => Model.PurchaseMilkList[i].MilkTypeId)@Html.HiddenFor(m => Model.PurchaseMilkList[i].storeCrate, new { @class="onlyCrate"})</td>
+                                                                <td>@Html.DisplayFor(model => Model.PurchaseMilkList[i].Rate)@Html.HiddenFor(model => Model.PurchaseMilkList[i].Rate, new { @class = "rate" })</td>
+                                                                <td>@Html.TextBoxFor(model => Model.PurchaseMilkList[i].Demand, new { @class = "input-xlarge demand" }) @Html.HiddenFor(m => Model.PurchaseMilkList[i].MorningCrate, new { @class="mCrate"}) @Html.HiddenFor(m => Model.PurchaseMilkList[i].EveningCrate, new { @class = "eCrate" })</td>
+                                                                <td>@Html.TextBoxFor(model => Model.PurchaseMilkList[i].Amount, new { @class = "totalamount", @readonly="readonly",@tabindex="-1" })@Html.HiddenFor(model => Model.PurchaseMilkList[i].Amount, new { @class = "amount" })</td>
+                                                            </tr>
+                                                        }
+                                                        <tr>
+
+                                                            <td align="right" colspan="4">  <b> Grand Total:</b></td>
+                                                            <td class="right-input"><b class="right-input"> @Html.TextBoxFor(model => model.TotalAmount, new { @class = "grandtotal", @readonly = "readonly", @tabindex = "-1" })</b> </td>
+                                                        </tr>
+
+                                                        <tr>
+
+                                                            <td align="right" colspan="4">  <b> Total Crate:</b></td>
+                                                            <td class="right-input"><b class="right-input"> @Html.TextBoxFor(model => model.TotalCrate, new { @class = "totalCrate" })</b> </td>
+                                                        </tr>
+                                                    }
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="frmblo form-actions">
+                                        <button type="submit" class="fmbtt btn btn-success" id="btnsubmit">Save changes</button>
+
+                                    </div>
+                                </div>
+                                <!-- /block -->
+                            </div>
+
+                        </div>
+
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</body>

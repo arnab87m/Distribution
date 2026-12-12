@@ -1,0 +1,98 @@
+﻿@model DistributionManagement.Models.FinancialYearMasterModelView
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <script src="~/vendors/bootstrap-datepicker.js"></script>
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+    </style>
+    <script>
+        $(document).ready(function () {
+            $(".datepicker").datepicker();
+        });
+    </script>
+
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row-fluid">
+            <!--/span-->
+
+
+
+            <div class="span12" id="content">
+                @using (Html.BeginForm("CreateFinancial", "FinancialYear", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                    @Html.ValidationSummary(true)
+                    <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Create Fiancial Year
+                                    </h3>
+                                </div>
+                                <div class="pull-right">
+                                    <button type="submit" class="btn btn-success">
+                                        Save
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <fieldset>
+
+                                        <div class="control-group">
+                                            <label class="control-label">Start Date<span class="required">*</span></label>
+                                            <div class="controls">
+                                                @Html.TextBoxFor(m => m.StartDate, new { @class = "input-xlarge datepicker" })
+                                                @*@Html.ValidationMessageFor(model => model.MilkCode)*@
+
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                </div>
+                                <div class="span6">
+
+                                    <fieldset>
+                                        <div class="control-group">
+                                            <label class="control-label" for="focusedInput">
+                                               End Date
+                                            </label>
+                                            <div class="controls">
+                                                @Html.TextBoxFor(m => m.EndDate, new { @class = "input-xlarge datepicker" })
+                                                @*@Html.ValidationMessageFor(model => model.MilkType)*@
+                                                @*<input class="input-xlarge focused" id="focusedInput" type="text" >*@
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                </div>
+                              
+                            </div>
+                        </div>
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,151 @@
+﻿@model DistributionManagement.Models.CrateDepositeModelView
+
+@{
+                /**/
+
+                ViewBag.Title = "Retailer Ledger";
+                // Layout = "~/Views/Shared/_Layout.cshtml";
+                Layout = null;
+                int slNo = 0;
+
+}
+
+
+
+
+<script language="javascript" type="text/javascript">
+
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        $j("#print").hide();
+        $j('#btnPDF').click(function () {
+
+            //Get the HTML of div
+            var divElements = document.getElementById("print").innerHTML;
+
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+              "<html><head><title></title></head><body>" +
+              divElements + "</body>";
+
+            //Print Page
+            window.print();
+            window.location.href = "/CrateDeposite/DepoWiseCrate";
+            //Restore orignal HTML
+            //document.body.innerHTML = oldPage;
+
+            // $("#print1").show();
+
+        });
+    });
+</script>
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Zone & Date Wise Crate Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th> Date </th>
+                            <th>Invoice/Ret. Slip </th>
+                            <th> Shift </th>
+                            <th> Crate Out </th>
+                            <th> Crate In</th>
+                            <th> (+)In (-)Out </th>
+                            <th>Depo</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @{long? closing = 0;}
+                        @foreach (var item in Model.crateDepositeList)
+                        {
+
+                            <tr>
+
+                                <td>
+                                    @item.Date
+                                </td>
+                                <td>@item.ReceiptNo</td>
+                                <td>@item.Shift</td>
+                                <td>@item.DepositeCrate</td>
+                                <td>@item.ReceiveCrate</td>
+                                @{closing = (closing + item.ReceiveCrate) - item.DepositeCrate;}
+                                <td>@closing</td>
+                                <td>@item.DepoName</td>
+                            </tr>
+
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="print">
+
+            <div class="wht_pdng block-content collapse in">
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Area</div>
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Crate Deposite Report</div>
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Depo Name :@ViewBag.depoName</div>
+                <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date From :@ViewBag.dateFrom &nbsp;&nbsp; Date To : @ViewBag.dateTo</div>
+
+                <div class="table-responsive">
+                    <table class="alag table table-bordered">
+
+                        <thead>
+                            <tr>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Date </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Invoice/Ret. Slip </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Shift </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Crate Out </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Crate In</th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> (+)In (-)Out </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Depo </th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @{long? closing1 = 0;}
+                            @foreach (var item in Model.crateDepositeList)
+                            {
+
+                            <tr>
+
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                    @item.Date
+                                </td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.ReceiptNo</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Shift</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.DepositeCrate</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.ReceiveCrate</td>
+                                @{closing1 = (closing1 + item.ReceiveCrate) - item.DepositeCrate;}
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@closing1</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.DepoName</td>
+
+                            </tr>
+
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

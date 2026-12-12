@@ -1,0 +1,663 @@
+﻿@model DistributionManagement.Models.TripAdjustmentModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "DailyMilkDemandDetails";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+
+}
+
+<style type="text/css">
+    body {
+        font-family: Arial;
+        font-size: 10pt;
+    }
+
+    table {
+        border: 1px solid #ccc;
+        border-collapse: collapse;
+    }
+
+        table th {
+            background-color: #468847;
+            color: #fff;
+            font-weight: normal;
+            padding: 10px 0;
+        }
+
+        table th, table td {
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+
+            .tblr table th, table td input, textarea, .uneditable-input {
+                width: 62px;
+            }
+
+    .tblr {
+        overflow-y: auto;
+        overflow-x: inherit;
+    }
+</style>
+
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<script src="~/bootstrap/js/ScrollableTablePlugin_1.0_min.js"></script>
+<script>
+    $(document).ready(function () {
+
+        var Trip1 = 0;
+        var Trip2 = 0;
+        var Trip3 = 0;
+        var Trip4 = 0;
+        var Trip5 = 0;
+        var Trip6 = 0;
+        var Trip7 = 0;
+        var Trip8 = 0;
+        var Trip9 = 0;
+        var Trip10 = 0;
+        var Trip11 = 0;
+        var Trip12 = 0;
+        var Trip13 = 0;
+        var Trip14 = 0;
+        var Trip15 = 0;
+        var Total = 0;
+
+        $('.TRIP1').each(function () {
+            Trip1 += parseFloat(this.value) || 0;
+        });
+        $('.trip1').val(Trip1);
+
+        $('.TRIP2').each(function () {
+            Trip2 += parseFloat(this.value) || 0;
+        });
+        $('.trip2').val(Trip2);
+
+        $('.TRIP3').each(function () {
+            Trip3 += parseFloat(this.value) || 0;
+        });
+        $('.trip3').val(Trip3);
+
+        $('.TRIP4').each(function () {
+            Trip4 += parseFloat(this.value) || 0;
+        });
+        $('.trip4').val(Trip4);
+
+        $('.TRIP5').each(function () {
+            Trip5 += parseFloat(this.value) || 0;
+        });
+        $('.trip5').val(Trip5);
+
+        $('.TRIP6').each(function () {
+            Trip6 += parseFloat(this.value) || 0;
+        });
+        $('.trip6').val(Trip6);
+
+        $('.TRIP7').each(function () {
+            Trip7 += parseFloat(this.value) || 0;
+        });
+        $('.trip7').val(Trip7);
+
+        $('.TRIP8').each(function () {
+            Trip8 += parseFloat(this.value) || 0;
+        });
+        $('.trip8').val(Trip8);
+
+        $('.TRIP9').each(function () {
+            Trip9 += parseFloat(this.value) || 0;
+        });
+        $('.trip9').val(Trip9);
+
+        $('.TRIP10').each(function () {
+            Trip10 += parseFloat(this.value) || 0;
+        });
+        $('.trip10').val(Trip10);
+
+        $('.TRIP11').each(function () {
+            Trip11 += parseFloat(this.value) || 0;
+        });
+        $('.trip11').val(Trip11);
+
+        $('.TRIP12').each(function () {
+            Trip12 += parseFloat(this.value) || 0;
+        });
+        $('.trip12').val(Trip12);
+
+        $('.TRIP13').each(function () {
+            Trip13 += parseFloat(this.value) || 0;
+        });
+        $('.trip13').val(Trip13);
+
+        $('.TRIP14').each(function () {
+            Trip14 += parseFloat(this.value) || 0;
+        });
+        $('.trip14').val(Trip14);
+
+        $('.TRIP15').each(function () {
+            Trip15 += parseFloat(this.value) || 0;
+        });
+        $('.trip15').val(Trip15);
+
+        $('.TOTAL').each(function () {
+            Total += parseFloat(this.value) || 0;
+        });
+        $('.total').val(Total);
+
+
+
+
+    });
+
+</script>
+
+<script>
+    $(document).ready(function () {
+        $("form").on("submit", function (event) {
+            var counter = 0;
+            var MyRows = $('table#Table1').find('tr');
+            for (var i = 0; i < MyRows.length - 1; i++) {
+
+                var total = $(MyRows[i]).find('td:eq(4)');
+                var total1 = total.find('input').val() || 0;
+                var trip1 = $(MyRows[i]).find('td:eq(5)');
+                var trip1Value = trip1.find('input').val() || 0;
+                var trip2 = $(MyRows[i]).find('td:eq(6)');
+                var trip2Value = trip2.find('input').val() || 0;
+                var trip3 = $(MyRows[i]).find('td:eq(7)');
+                var trip3Value = trip3.find('input').val() || 0;
+                var trip4 = $(MyRows[i]).find('td:eq(8)');
+                var trip4Value = trip4.find('input').val() || 0;
+                var trip5 = $(MyRows[i]).find('td:eq(9)');
+                var trip5Value = trip5.find('input').val() || 0;
+                var trip6 = $(MyRows[i]).find('td:eq(10)');
+                var trip6Value = trip6.find('input').val() || 0;
+                var trip7 = $(MyRows[i]).find('td:eq(11)');
+                var trip7Value = trip7.find('input').val() || 0;
+                var trip8 = $(MyRows[i]).find('td:eq(12)');
+                var trip8Value = trip8.find('input').val() || 0;
+                var trip9 = $(MyRows[i]).find('td:eq(13)');
+                var trip9Value = trip9.find('input').val() || 0;
+                var trip10 = $(MyRows[i]).find('td:eq(14)');
+                var trip10Value = trip10.find('input').val() || 0;
+
+                var trip11 = $(MyRows[i]).find('td:eq(15)');
+                var trip11Value = trip11.find('input').val() || 0;
+
+                var trip12 = $(MyRows[i]).find('td:eq(16)');
+                var trip12Value = trip12.find('input').val() || 0;
+
+                var trip13 = $(MyRows[i]).find('td:eq(17)');
+                var trip13Value = trip13.find('input').val() || 0;
+
+                var trip14 = $(MyRows[i]).find('td:eq(18)');
+                var trip14Value = trip14.find('input').val() || 0;
+
+                var trip15 = $(MyRows[i]).find('td:eq(19)');
+                var trip15Value = trip15.find('input').val() || 0;
+
+                var tripTotal = (parseFloat(trip1Value) + parseFloat(trip2Value) + parseFloat(trip3Value) + parseFloat(trip4Value) + parseFloat(trip5Value) + parseFloat(trip6Value) + parseFloat(trip7Value) + parseFloat(trip8Value) + parseFloat(trip9Value) + parseFloat(trip10Value) + parseFloat(trip11Value) + parseFloat(trip12Value) + parseFloat(trip13Value) + parseFloat(trip14Value) + parseFloat(trip15Value));
+
+                if (total1 != tripTotal) {
+                    $(MyRows[i]).find('td:eq(4)').css({ 'background-color': 'red' });
+                    counter++;
+                }
+                //  return false;
+            }
+            if (counter > 0) {
+                return false;
+            }
+        });
+
+    });
+
+</script>
+
+<script type="text/javascript">
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        $j('#Table1').Scrollable({
+            ScrollHeight: 500
+
+        });
+    });
+</script>
+
+
+
+
+
+@using (Html.BeginForm("AdjustmentOfMilkTrip", "TripAdjustmentMilk", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+    <div class="row-fluid">
+        <!-- block -->
+        <div class="block">
+            @Html.HiddenFor(mpdel => Model.Date)
+            @Html.HiddenFor(mpdel => Model.ShiftId)
+            <div class="wht_pdng block-content collapse in">
+                <div class="mkl_hdng">
+                    Trip Adjustment For Milk
+                    <button type="submit" class="btn btn-success pull-right" id="btnshow">Adjust Milk</button>
+                </div>
+
+                <div>
+                    <div class="tblr">
+                        <table cellspacing="0" rules="all" border="1" id="Table1" style="border-collapse: collapse;">
+                            <thead id="pin2" class="pin">
+                                <tr class="table_header">
+                                    <th>Sl No</th>
+                                    <th>Zone</th>
+                                    <th>Code</th>
+                                    <th>Milk Type</th>
+                                    <th>Total</th>
+                                    @*@foreach (var item in Model.tripList)
+                                        {
+                                            <th>@item.TripId</th>
+                                        }*@
+
+                                    <th>Trip 1</th>
+                                    <th>Trip 2</th>
+                                    <th>Trip 3</th>
+                                    <th>Trip 4</th>
+                                    <th>Trip 5</th>
+                                    <th>Trip 6</th>
+                                    <th>Trip 7</th>
+                                    <th>Trip 8</th>
+                                    <th>Trip 9</th>
+                                    <th>Trip 10</th>
+                                    <th>Trip 11</th>
+                                    <th>Trip 12</th>
+                                    <th>Trip 13</th>
+                                    <th>Trip 14</th>
+                                    <th>Trip 15</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @{ var details = Model.TripMilkAdjustment.ToList(); }
+
+                                @for (int j = 0; j < Model.finalMilkList.Count(); j++)
+                                {
+                                    slNo = slNo + 1;
+                                    var milkList = details.Where(r => r.RetailerId == Model.finalMilkList[j].RetailerId && r.MilkTypeId == Model.finalMilkList[j].MilkTypeId).OrderBy(o=>o.TripCode).ToList();
+                                    int milkCount = milkList.Count();
+                                    int counter = 0;
+                                    int a = 1;
+                                    <tr>
+                                        <td>@slNo</td>
+
+                                        <td><input style="width:150px" type="text" id="milkList[@(j)]__ZoneName" name="ZoneName" class="wi" value="@milkList.FirstOrDefault().zoneName" /> <input type="hidden" id="milkList[@(j)]__ZoneId" name="ZoneId" value="@milkList.FirstOrDefault().ZoneId" /></td>
+                                        <td><input type="text" id="milkList[@(j)]__RetailerCode" name="RetailerCode" value="@milkList.FirstOrDefault().RetailerCode" /> <input type="hidden" id="milkList[@(j)]__RetailerId" name="RetailerId" value="@milkList.FirstOrDefault().RetailerId" /></td>
+                                        <td><input type="text" id="milkList[@(j)]__MilkType" name="MilkType" value="@milkList.FirstOrDefault().MilkType" /> <input type="hidden" id="milkList[@(j)]__MilkTypeId" name="MilkTypeId" value="@milkList.FirstOrDefault().MilkTypeId" /></td>
+                                        <td><input type="text" class="TOTAL" id="milkList[@(j)]__TotalDemand" name="TotalDemand" value="@milkList.Sum(s=>s.TotalDemand)" readonly="readonly" /></td>
+
+
+
+                                        @for (int k = 0; k < milkList.Count(); k++)
+                                        {
+
+
+                                            if (milkList[k].TripCode == "1")
+                                            {
+                                                a = 2;
+                                                <td>
+                                                    <input type="text" class="TRIP1 dmd" id="List[@j]__Trip1" name="Trip1" value="@milkList[k].MorningDemand" />
+
+                                                </td>
+                                                @*<td><input type="text" id="@item1.MorningDemand" name="@item1.MorningDemand " value="@item1.MorningDemand" /></td>*@
+                                                counter++;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 1; i++)
+                                                    {
+
+                                                        <td><input type="text" id="List[@j]__Trip@(i+2)" name="Trip@(i+2)" /></td>
+                                                    }
+
+                                                }
+
+                                                continue;
+                                            }
+
+                                            else if (milkList[k].TripCode == "2")
+                                            {
+                                                for (int i = a; i < 2; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+
+                                                }
+                                                a = 3;
+                                                <td><input type="text" class="TRIP2 dmd" id="List[@j]__Trip2" name="Trip2" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 2; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+3)" name="Trip@(i+3)" /></td>
+                                                    }
+
+                                                }
+
+                                                continue;
+
+                                            }
+
+                                            else if (milkList[k].TripCode == "3")
+                                            {
+                                                for (int i = a; i < 3; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP3 dmd" id="List[@j]__Trip3" name="Trip3" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 4;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 3; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+4)" name="Trip@(i+4)" /></td>
+                                                    }
+
+                                                }
+
+                                                continue;
+                                            }
+
+                                            else if (milkList[k].TripCode == "4")
+                                            {
+                                                for (int i = a; i < 4; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP4 dmd" id="List[@j]__Trip4" name="Trip4" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 5;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 4; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+5)" name="Trip@(i+5)" /></td>
+                                                    }
+
+                                                }
+
+                                                continue;
+                                            }
+
+                                            else if (milkList[k].TripCode == "5")
+                                            {
+                                                for (int i = a; i < 5; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP5 dmd" id="List[@j]__Trip5" name="Trip5" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 6;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 5; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+6)" name="Trip@(i+6)" /></td>
+                                                    }
+
+                                                }
+                                                continue;
+                                            }
+
+
+
+                                            else if (milkList[k].TripCode == "6")
+                                            {
+                                                for (int i = a; i < 6; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP6 dmd" id="List[@j]__Trip6" name="Trip6" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 7;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 6; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+7)" name="Trip@(i+7)" /></td>
+                                                    }
+
+                                                }
+                                                continue;
+                                            }
+
+
+                                            else if (milkList[k].TripCode == "7")
+                                            {
+                                                for (int i = a; i < 7; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP7 dmd" id="List[@j]__Trip7" name="Trip7" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 8;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 7; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+8)" name="Trip@(i+8)" /></td>
+                                                    }
+
+                                                }
+                                                continue;
+                                            }
+
+
+
+                                            else if (milkList[k].TripCode == "8")
+                                            {
+                                                for (int i = a; i < 8; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP8 dmd" id="List[@j]__Trip8" name="Trip8" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 9;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 8; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+9)" name="Trip@(i+9)" /></td>
+                                                    }
+
+                                                }
+                                                continue;
+                                            }
+
+
+
+                                            else if (milkList[k].TripCode == "9")
+                                            {
+                                                for (int i = a; i < 9; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP9 dmd" id="List[@j]__Trip9" name="Trip9" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 10;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 9; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+10)" name="Trip@(i+10)" /></td>
+                                                    }
+
+                                                }
+                                                continue;
+                                            }
+                                            
+                                            
+                                             else if (milkList[k].TripCode == "10")
+                                            {
+                                                for (int i = a; i < 10; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP10 dmd" id="List[@j]__Trip10" name="Trip10" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 11;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 10; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+11)" name="Trip@(i+11)" /></td>
+                                                    }
+
+                                                }
+                                                continue;
+                                            }
+
+
+
+                                            @*else if (milkList[k].TripCode == "10")
+                                            {
+                                                for (int i = a; i < 10; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP10 dmd" id="List[@j]__Trip10" name="Trip10" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 11;
+                                                continue;
+                                            }*@
+
+                                            //==========================================NEW DEVELOPMENT TRIP TO 15=========================================
+
+                                            else if (milkList[k].TripCode == "11")
+                                            {
+                                                for (int i = a; i < 11; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP11 dmd" id="List[@j]__Trip11" name="Trip11" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 12;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 11; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+12)" name="Trip@(i+12)" /></td>
+                                                    }
+
+                                                }
+                                                continue;
+                                            }
+
+                                            else if (milkList[k].TripCode == "12")
+                                            {
+                                                for (int i = a; i < 12; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP12 dmd" id="List[@j]__Trip12" name="Trip12" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 13;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 12; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+13)" name="Trip@(i+13)" /></td>
+                                                    }
+
+                                                }
+                                                continue;
+                                            }
+                                            
+                                            
+                                            else if (milkList[k].TripCode == "13")
+                                            {
+                                                for (int i = a; i < 13; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP13 dmd" id="List[@j]__Trip13" name="Trip13" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 14;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 13; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+14)" name="Trip@(i+14)" /></td>
+                                                    }
+
+                                                }
+                                                continue;
+                                            }
+                                            
+                                            
+                                                                                        
+                                            else if (milkList[k].TripCode == "14")
+                                            {
+                                                for (int i = a; i < 14; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP14 dmd" id="List[@j]__Trip14" name="Trip14" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 15;
+                                                if (milkCount == counter)
+                                                {
+                                                    for (int i = 0; i < 15 - 14; i++)
+                                                    {
+                                                        <td><input type="text" id="List[@j]__Trip@(i+15)" name="Trip@(i+15)" /></td>
+                                                    }
+
+                                                }
+                                                continue;
+                                            }
+                                            
+                                             else if (milkList[k].TripCode == "15")
+                                            {
+                                                for (int i = a; i < 15; i++)
+                                                {
+                                                    <td><input type="text" id="List[@j]__Trip@(i)" name="Trip@(i)" /></td>
+                                                }
+                                                <td><input type="text" class="TRIP15 dmd" id="List[@j]__Trip15" name="Trip15" value="@milkList[k].MorningDemand" /></td>
+                                                counter++;
+                                                a = 16;
+                                                continue;
+                                            }
+
+                                        }
+
+
+                                    </tr>
+                                }
+
+                                <tr>
+                                    <td colspan="4"><b>TOTAL</b></td>
+                                    <td><input type="text" class="total" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip1" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip2" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip3" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip4" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip5" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip6" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip7" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip8" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip9" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip10" readonly="readonly" /></td>
+
+                                    <td><input type="text" class="trip11" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip12" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip13" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip14" readonly="readonly" /></td>
+                                    <td><input type="text" class="trip15" readonly="readonly" /></td>
+                                </tr>
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /block -->
+    </div>
+}

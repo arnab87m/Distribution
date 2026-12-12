@@ -1,0 +1,106 @@
+﻿@model DistributionManagement.Models.ProductSalesReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Product Purchase Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    int chk = 0;
+}
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Area</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Ice Cream Purchase Report</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Party : @ViewBag.Party</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date From :@ViewBag.FromDate &nbsp;&nbsp; Date To : @ViewBag.ToDate</div>
+
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Sl No</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Date</th>
+                            @*<th> Milk Sales </th>*@
+                            @foreach (var item in Model.salesVat)
+                            {
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Amount (@item.vatPer) </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> GST (@item.vatPer) </th>
+                            }
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.dateWiseSalesList.GroupBy(g => g.DateTime))
+                        {
+
+                            slNo = slNo + 1;
+                            <tr>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@slNo</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.FirstOrDefault().Date</td>
+                                @*<td>@Model.milkList.Where(r => r.DateTime == item.Key).Select(s => s.MilkSaleValue).FirstOrDefault()</td>*@
+                                @{
+
+                            var list = Model.dateWiseSalesList.Where(r => r.DateTime == item.Key).ToList();
+                                }
+
+                                @foreach (var item2 in Model.salesVat)
+                                {
+                                    chk = 0;
+                                    foreach (var item1 in list)
+                                    {
+                                        if (item1.VatPercentage == item2.vatPer)
+                                        {
+                                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.Amount</td>
+                                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.Amount4Vat</td>
+                                            chk++;
+                                        }
+
+                                    }
+
+                                    if (chk == 0)
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                    }
+                                }
+
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(item.Sum(s => s.Amount) + item.Sum(s => s.Amount4Vat))</td>
+
+                            </tr>
+                        }
+
+                        <tr>
+
+                            <td colspan="2" style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"><b>Total</b></td>
+                            @foreach (var item2 in Model.salesVat)
+                            {
+                                var x = Model.dateWiseSalesList.Where(r => r.VatPercentage == item2.vatPer).ToList();
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@x.Sum(s => s.Amount)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@x.Sum(s => s.Amount4Vat)</td>
+                            }
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Model.dateWiseSalesList.Sum(s => s.Amount) + Model.dateWiseSalesList.Sum(s => s.Amount4Vat))</td>
+                        </tr>
+
+
+
+                    </tbody>
+
+
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

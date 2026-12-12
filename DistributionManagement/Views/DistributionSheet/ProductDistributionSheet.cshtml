@@ -1,0 +1,317 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+
+    int slNo = 0;
+}
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <script src="~/vendors/bootstrap-datepicker.js"></script>
+    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
+
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+
+        .ui-autocomplete-loading {
+            background: white url('../../Images/ajax-loader(1).gif') right center no-repeat;
+        }
+    </style>
+    <script>
+        $(document).ready(function () {
+            $(".datepicker").datepicker();
+        });
+
+    </script>
+    <script type="text/javascript">
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        $j('#btnshow').click(function () {
+         
+            var fromdate = $j("#Date").val();
+            var zone = $j("#Zone").val();
+            var route = $j("#Route").val();
+            var trip = $j("#Trip").val();
+
+            if (fromdate == "") {
+                messageBox1("From Date Can Not Be Left Blank")
+                return false;
+            }
+            if (zone == '')
+            {
+                zone = 0;
+            }
+            if (route == '') {
+                route = 0;
+            }
+            //if (zone == "") {
+            //    messageBox1("Please Enter Zone")
+            //    return false;
+            //}
+
+            //if (route == "") {
+            //    messageBox1("Please Enter Route")
+            //    return false;
+            //}
+            if (trip == "") {
+                messageBox1("Please Enter Trip")
+                return false;
+            }
+
+
+            //if ((Date.parse(fromdate)) > (Date.parse(todate))) {
+            //    messageBox1("From Date cannot be greater than To Date")
+            //    return false;
+            //}
+            $j("#please-wait").show();
+            $j.post("/DistributionSheet/ProductDistributionList", { date: fromdate, zoneId: zone, routeId: route, tripId: trip }, function (data) {
+                $j("#CustomerDetails").css("display", "block");
+                $j("#CustomerDetails").html(data);
+                $j("#btnshow").show();
+                $j("#please-wait").hide();
+            });
+
+           // window.location.href = "/DemandReport/DailyMilkDemandDetails?date=" + fromdate + "&&shift=" + Shift;
+
+            $j("#pdf").show();
+            $j("#excel").show();
+        });
+
+        $j('#btnPDF').click(function () {
+            var fromdate = $j("#Date").val();
+            var zone = $j("#Zone").val();
+            var route = $j("#Route").val();
+            var trip = $j("#Trip").val();
+            if (fromdate == "") {
+                messageBox1("From Date Can Not Be Left Blank")
+                return false;
+            }
+
+            if (zone == "") {
+                messageBox1("Please Enter Zone")
+                return false;
+            }
+
+            if (route == "") {
+                messageBox1("Please Enter Route")
+                return false;
+            }
+            if (trip == "") {
+                messageBox1("Please Enter Trip")
+                return false;
+            }
+            window.location.href = "/DistributionSheet/ProductDistribution_PDFLink?date=" + fromdate + "&&zoneId=" + zone + "&&routeId=" + route + "&&tripId=" + trip;
+        });
+        $j('#btnSLIP').click(function () {
+            var fromdate = $j("#Date").val();
+            var zone = $j("#Zone").val();
+            var route = $j("#Route").val();
+            var trip = $j("#Trip").val();
+            if (fromdate == "") {
+                messageBox1("From Date Can Not Be Left Blank")
+                return false;
+            }
+
+            if (zone == "") {
+                messageBox1("Please Enter Zone")
+                return false;
+            }
+
+            if (route == "") {
+                messageBox1("Please Enter Route")
+                return false;
+            }
+            if (trip == "") {
+                messageBox1("Please Enter Trip")
+                return false;
+            }
+            window.location.href = "/DistributionSheet/ProductDistribution_SlipLink?date=" + fromdate + "&&zoneId=" + zone + "&&routeId=" + route + "&&tripId=" + trip;
+        });
+     
+
+        function messageBox1(str) {
+            $j("<div>" + str + "</div>").dialog({
+                resizable: false,
+                autoOpen: true,
+                hide: "puff",
+                show: "slide",
+                height: 150,
+                position: {
+                    my: "center",
+                    at: "center"
+                },
+                title: "Message...",
+                buttons: {
+                    OK: function () { $j(this).dialog("close"); }
+                }
+
+            });
+        }
+
+
+    });
+    </script>
+
+
+
+
+
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+
+
+            <!--/span-->
+            <div class="span12" id="content">
+                @using (Html.BeginForm())
+                {
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Product Distribution Sheet
+                                    </h3>
+                                </div>
+
+                             
+                            </div>
+
+                            <div class="block-content collapse in">
+
+
+
+                                <div class="span4 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Date
+                                        </label>
+                                        <div class="our_cont controls">
+                                            <input type="text" class="input-xlarge datepicker" id="Date" readonly="readonly" />
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="span4 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Zone
+                                        </label>
+
+                                        <div class="our_cont controls">
+                                            @Html.DropDownList("Zone", new SelectList(ViewBag.Zone, "Value", "Text"), "----Select---", new { @class = "input-xlarge" })
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="span4 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Route
+                                        </label>
+
+                                        <div class="our_cont controls">
+                                            @Html.DropDownList("Route", new SelectList(ViewBag.Route, "Value", "Text"), "----Select----", new { @class = "input-xlarge" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+
+                            </div>
+
+                            <div class="block-content collapse in">
+
+                                <div class="span4 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Trip
+                                        </label>
+
+                                        <div class="our_cont controls">
+                                            @Html.DropDownList("Trip", new SelectList(ViewBag.Trip, "Value", "Text"), "----Select----", new { @class = "input-xlarge" })
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="span4 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <div class="our_cont controls">
+                                            <button type="button" class="btn btn-success" id="btnshow">Show</button>
+
+                                            <button type="button" class="btn btn-success" id="btnPDF">PDF</button>
+
+                                            <button type="button" class="btn btn-success" id="btnSLIP">SLIP</button>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+
+                            </div>
+                        </div>
+
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+        <div id="CustomerDetails">
+        </div>
+        <div id="please-wait" class="please-wait" style="display: none;">
+            <div class="modal"></div>
+            <div class="spinner">
+                <img src="~/Images/220.GIF" />
+                <br />Loading...
+            </div>
+        </div>
+    </div>
+
+</body>

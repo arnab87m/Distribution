@@ -1,0 +1,125 @@
+insert into  BasicProduct_MSTR( [Code]
+      ,[ProductName]
+      ,[IsActive]
+      ,[CreatedBy]
+      ,[CreatedOn]
+      ,[ModifiedBy]
+      ,[ModifiedOn]
+      ,[AreaId])
+	   select  [Code]
+      ,[ProductName]
+      ,[IsActive]
+      ,[CreatedBy]
+      ,[CreatedOn]
+      ,[ModifiedBy]
+      ,[ModifiedOn]
+      ,5 [AreaId] from BasicProduct_MSTR where areaid=3
+
+
+
+
+insert into Product_MSTR([ProductId]
+      ,[PackSize]
+      ,[UnitId]
+      ,[PackSizeUnitId]
+      ,[DecimalPlace]
+      ,[DsrPosition]
+      ,[PurchasePriceB]
+      ,[PurchasePriceN]
+      ,[RetailerPriceB]
+      ,[RetailerPriceN]
+      ,[Vat]
+      ,[OpeningStock]
+      ,[IsActive]
+      ,[CreatedBy]
+      ,[CreatedOn]
+      ,[ModifiedBy]
+      ,[ModifiedOn]
+      ,[AreaId]) 
+
+select 
+       (select p1.id from BasicProduct_MSTR p inner join BasicProduct_MSTR p1 on p.productname=p1.productname
+ where p.areaid=3 and p1.areaid=5 and p.id=pro.productid) as [ProductId]
+      ,[PackSize]
+      ,[UnitId]
+      ,[PackSizeUnitId]
+      ,[DecimalPlace]
+      ,[DsrPosition]
+      ,[PurchasePriceB]
+      ,[PurchasePriceN]
+      ,[RetailerPriceB]
+      ,[RetailerPriceN]
+      ,[Vat]
+      ,[OpeningStock]
+      ,[IsActive]
+      ,[CreatedBy]
+      ,[CreatedOn]
+      ,[ModifiedBy]
+      ,[ModifiedOn]
+      ,5 [AreaId] from Product_MSTR pro where areaid=3
+
+
+insert into unit_mstr(
+       [Code]
+      ,[Description]
+      ,[AreaId]
+      ,[CreatedBy]
+      ,[CreatedOn]
+      ,[ModifiedBy]
+      ,[ModifiedOn]
+      ,[IsActive])
+SELECT [Code]
+      ,[Description]
+      ,4 [AreaId]
+      ,[CreatedBy]
+      ,[CreatedOn]
+      ,[ModifiedBy]
+      ,[ModifiedOn]
+      ,[IsActive]
+  FROM [sinhamarketingfinal].[dbo].[Unit_MSTR] where areaid=1
+
+
+  insert into [PackUnit_MSTR](
+       [Code]
+      ,[Description]
+      ,[AreaId]
+      ,[CreatedBy]
+      ,[CreatedOn]
+      ,[ModifiedBy]
+      ,[ModifiedOn]
+      ,[IsActive])
+SELECT [Code]
+      ,[Description]
+      ,4 [AreaId]
+      ,[CreatedBy]
+      ,[CreatedOn]
+      ,[ModifiedBy]
+      ,[ModifiedOn]
+      ,[IsActive]
+  FROM [sinhamarketingfinal].[dbo].[PackUnit_MSTR] where areaid=1
+
+
+     (select p1.id from [Unit_MSTR] p inner join [Unit_MSTR] p1 on p.code=p1.code
+ where p.areaid=3 and p1.areaid=5 and p.id=5) as [ProductId]
+
+ select p1.id from [Unit_MSTR] p inner join [Unit_MSTR] p1 on p.code=p1.code
+ where p.areaid=3 and p1.areaid=5 and 5=p.id
+
+
+  update Product_MSTR  set unitid= (select p1.id from [Unit_MSTR] p inner join [Unit_MSTR] p1 on p.code=p1.code
+ where p.areaid=1 and p1.areaid=4 and Product_MSTR.unitid=p.id) where areaid=4
+
+   update Product_MSTR  set [PackSizeUnitId]= (select p1.id from [PackUnit_MSTR] p inner join [PackUnit_MSTR] p1 on p.code=p1.code
+ where p.areaid=1 and p1.areaid=4 and Product_MSTR.[PackSizeUnitId]=p.id) where areaid=4
+
+
+  select * from [dbo].[FinancualYear_MSTR]
+  insert into [FinancualYear_MSTR] values('2017-2018',cast('2017-04-01' as date),cast('2018-03-31' as date),'Active',5,1,getdate())
+
+insert into [ProductOpeningStock]([ProductId]
+      ,[OpeningStock]
+      ,[CreatedOn]
+      ,[CreatedBy]
+      ,[FYearId]
+      ,[AreaId])
+  select id as [ProductId],null as [OpeningStock],getdate() as [CreatedOn],1 as [CreatedBy],7 as [FYearId],5 as [AreaId] from Product_MSTR where areaid=5

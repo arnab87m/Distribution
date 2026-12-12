@@ -1,0 +1,315 @@
+﻿@model IEnumerable< DistributionManagement.Models.E_Invoicing>
+@using System.Globalization;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var culture = "es-AR";
+    string dateFormat = "dd/MM/yyyy";
+    var roleId = Convert.ToInt32(Session["roleID"]);
+
+    int slNo = 0;
+}
+
+
+<head>
+
+    @*<link href="~/Content/vendors/datatables.net-bs/css/dataTables.bootstrap.min.css" rel="stylesheet" />*@
+    <link href="../../assets/DT_bootstrap.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    @*<link href="~/Content/vendors/datatables.net-buttons-bs/css/buttons.bootstrap.min.css" rel="stylesheet" />*@
+    <link href="~/Content/vendors/datatables.net-fixedheader-bs/css/fixedHeader.bootstrap.min.css" rel="stylesheet" />
+    @*<link href="~/Content/vendors/datatables.net-responsive-bs/css/responsive.bootstrap.min.css" rel="stylesheet" />*@
+    @*<link href="~/Content/vendors/datatables.net-scroller-bs/css/scroller.bootstrap.min.css" rel="stylesheet" />*@
+
+
+
+    <script src="~/Content/vendors/datatables.net/js/jquery.dataTables.min.js"></script>
+
+    <script src="~/Content/vendors/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-buttons-bs/js/buttons.bootstrap.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-fixedheader/js/dataTables.fixedHeader.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-responsive-bs/js/responsive.bootstrap.js"></script>
+    <script src="~/Content/vendors/datatables.net-scroller/js/dataTables.scroller.min.js"></script>
+    <script src="~/Content/vendors/jszip/dist/jszip.min.js"></script>
+    <script src="~/Content/vendors/pdfmake/build/pdfmake.min.js"></script>
+    <script src="~/Content/vendors/pdfmake/build/vfs_fonts.js"></script>
+
+
+    <title>B2B Report</title>
+
+    <style>
+        .table-responsive.pgntn .dataTables_paginate.paging_bootstrap.pagination {
+            float: left;
+            margin: 10px 0;
+        }
+    </style>
+
+    <script>
+
+        $(document).ready(function () {
+
+            var handleDataTableButtons = function () {
+                if ($("#example2").length) {
+
+                    $("#example2").DataTable({
+                        //"fnRowCallback": function (nRow, aData, iDisplayIndex, iDisplayIndexFull) {
+                        //    if (aData[4] != "") {
+                        //        $('td', nRow).css('background-color', 'IndianRed');
+                        //    }
+                        //},
+                        dom: "Bfrtip",
+                        buttons: [
+
+                            {
+                                extend: "copy",
+                                className: "btn-sm"
+                            },
+                            {
+                                extend: "csv",
+                                className: "btn-sm"
+                            },
+                            {
+                                extend: "excelHtml5",
+                                className: "btn-sm",
+                                //     title: "Right Holder List",
+                                //exportOptions: {
+                                //    columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                                //},
+                                customize: function (xlsx) {
+                                    var sheet = xlsx.xl.worksheets['sheet1.xml'];
+                                    $('row c[r^="C"]', sheet).attr('s', '2');
+                                }
+                            },
+                            {
+                                extend: "pdfHtml5",
+                                className: "btn-sm",
+                                //  title: "Right Holder List",
+                                //exportOptions: {
+                                //    columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                                //}
+                                //message: "Date From : " + fd + " " + "Date To: " + td + " " + "Right Holder: " + rh + " " + "Rifgt Violation: " + rv + " " + "Activity: " + act + " " + "Status: " + sts + " " + "Block: " + blk
+
+                            },
+                            {
+                                extend: "print",
+                                className: "btn-sm",
+                                //  title: "Report For RH",
+                                //exportOptions: {
+                                //    columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                                //}
+                                //message: "Date From : " + fd + " " + "Date To: " + td + " " + "Right Holder: " + rh + " " + "Rifgt Violation: " + rv + " " + "Activity: " + act + " " + "Status: " + sts + " " + "Block: " + blk
+                            },
+
+                        ],
+                        responsive: true,
+                        paging: false,
+                    });
+                }
+            };
+
+            TableManageButtons = function () {
+                "use strict";
+                return {
+                    init: function () {
+                        handleDataTableButtons();
+                    }
+                };
+            }();
+
+            $('#datatable').dataTable();
+
+
+
+            $('#datatable-keytable').DataTable({
+                keys: true
+            });
+
+            $('#datatable-responsive').DataTable();
+
+            $('#datatable-scroller').DataTable({
+                ajax: "js/datatables/json/scroller-demo.json",
+                deferRender: true,
+                scrollY: 380,
+                scrollCollapse: true,
+                scroller: true
+            });
+
+            $('#datatable-fixed-header').DataTable({
+                fixedHeader: true
+            });
+
+            var $datatable = $('#datatable-checkbox');
+
+            $datatable.dataTable({
+                'order': [[1, 'asc']],
+                'columnDefs': [
+                    { orderable: false, targets: [0] }
+                ]
+            });
+            $datatable.on('draw.dt', function () {
+                $('input').iCheck({
+                    checkboxClass: 'icheckbox_flat-green'
+                });
+            });
+
+            TableManageButtons.init();
+
+
+        });
+    </script>
+
+
+
+</head>
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+
+            <div class="table-responsive pgntn">
+                <table id="example2" cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Supply Type Code</th>
+                            <th>Igst On Intra</th>
+
+                            <th>Document Type</th>
+                            <th>Document Number</th>
+                            <th>Document Date</th>
+
+                            <th>Buyer GSTIN </th>
+                            <th>Buyer Legal Name</th>
+                            <th>Buyer Trade Name </th>
+                            <th>Buyer POS</th>
+                            <th>Buyer Addr1 </th>
+                            <th>Buyer Addr2</th>
+                            <th>Buyer Location</th>
+                            <th>Buyer Pin Code</th>
+                            <th>Buyer State</th>
+                            <th>Buyer Phone Number</th>
+                            <th>Buyer Email Id</th>
+
+
+                            <th>Sl.No.</th>
+                            <th>Product Description</th>
+                            <th>HSN code</th>
+                            <th>Quantity</th>
+                            <th>Unit</th>
+                            <th>Unit Price </th>
+                            <th>Gross Amount</th>
+                            <th>Discount</th>
+                            <th>Pre Tax Value</th>
+                            <th>Taxable value</th>
+                            <th>GST Rate (%) </th>
+                            <th>Sgst Amt(Rs)</th>
+                            <th>Cgst Amt (Rs)</th>
+                            <th>Igst Amt (Rs)</th>
+                            <th>Cess Rate (%)</th>
+                            <th>Cess Amt Adval (Rs)</th>
+                            <th>Cess Non Adval Amt (Rs)</th>
+                            <th>State Cess Rate (%)</th>
+                            <th>State Cess Adval Amt (Rs)</th>
+                            <th>State Cess Non-Adval Amt (Rs)</th>
+                            <th>Other Charges  </th>
+                            <th>Item Total </th>
+
+
+                            <th>Total Taxable value</th>
+                            <th>Sgst Amt</th>
+                            <th>Cgst Amt</th>
+                            <th>Igst Amt</th>
+                            <th>Cess Amt</th>
+                            <th>State Cess Amt</th>
+                            <th>Discount</th>
+                            <th>Other charges</th>
+                            <th>Round off</th>
+                            <th>Total Invoice value </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                      
+                        @foreach (var item in Model)
+                        {
+                            slNo = slNo + 1;
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(m => item.SupplyTypeCode)
+                            </td>
+                            <td>@item.IgstOnIntra</td>
+
+
+
+                            <td>@item.DocumentType</td>
+                            <td>@Html.DisplayFor(m => item.DocumentNumber)</td>
+                            <td>@Html.DisplayFor(m => item.DocumentDate)</td>
+
+
+                            <td>@Html.DisplayFor(m => item.BuyerGstin)</td>
+                            <td>@Html.DisplayFor(m => item.BuyerLegalName)</td>
+                            <td></td>
+                            <td>@Html.DisplayFor(m => item.BuyerPosName)</td>
+                            <td>@Html.DisplayFor(m => item.BuyerAdd)</td>
+                            <td></td>
+                            <td>@Html.DisplayFor(m => item.BuyerLocation)</td>
+                            <td></td>
+                            <td>@Html.DisplayFor(m => item.BuyerState)</td>
+                            <td>@Html.DisplayFor(m => item.BuyerPhNo)</td>
+                            <td>@item.BuyerEmailId</td>
+
+                            <td>@item.SerialNo</td>
+                            <td>@item.ProductDescription</td>
+                            <td>@item.HsnCode</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Unit</td>
+                            <td>@item.UnitPrice</td>
+                            <td>@item.GrossAmount</td>
+                            <td></td>
+                            <td></td>
+                            <td>@item.TaxableValue</td>
+                            <td>@item.GST_Rate</td>
+                            <td>@item.Sgst_Amt</td>
+                            <td>@item.Cgst_Amt</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>@item.ItemTotal</td>
+
+                            <td>@item.Total_Taxable_Value</td>
+                            <td>@item.Sgst_Amt_val</td>
+                            <td>@item.Cgst_Amt_val</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>@item.Total_Invoice_val</td>
+                        </tr>
+
+                        }
+
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

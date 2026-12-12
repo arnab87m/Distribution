@@ -1,0 +1,390 @@
+﻿@model DistributionManagement.Models.ProductDistributionModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Product Distribution Sheet";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+}
+
+
+<script language="javascript" type="text/javascript">
+
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        $j("#print1").hide();
+        $j('#btnPDF1').click(function () {
+
+            //Get the HTML of div
+            var divElements = document.getElementById("print1").innerHTML;
+
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+              "<html><head><title></title></head><body>" +
+              divElements + "</body>";
+
+            //Print Page
+            window.print();
+            return false;
+           // window.location.href = "/DistributionSheet/ProductDistributionSheet";
+            //Restore orignal HTML
+            //document.body.innerHTML = oldPage;
+
+            // $("#print1").show();
+
+        });
+    });
+</script>
+
+
+<script type="text/javascript">
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        $j("#example1").on('click', '.del', function () {
+            var comptd = $j(this).closest('td');
+            var comptr = comptd.closest('tr');
+            var id = comptr.find('.demId1').val();
+            window.location.href = "/DistributionSheet/DeleteProductDemand?demId=" + id; //+ "&&Id=" + id;
+        });
+    });
+</script>
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">
+               Retailer Wise Product Sales
+                <div class="topdiv">
+                    <br />
+                    <div class="wrapper">
+                        @*
+                            @if(Eikon.Models.General.SessionBag.Current.company==null)
+                             {
+                                      <div class=" topdivtext"><span>You are currently using the Demo of Eikon. Choose your price when you're ready to pay.</span>
+                                     <div class="pay-button"><a href="@Url.Action("CreateCompany","Account")"><img src="../../Images/add_organisation_btn.png"  width="96" height="22" alt="Add Organization" /></a></div><span>Have any questions?</span></div>
+                            }
+
+                            else{
+                              <div class=" topdivtext"><span>You are currently using the free trial. Choose your price when you're ready to pay.</span>
+                                     <div class="pay-button"><a href="#"><img src="~/Images/pay-button.png" width="96" height="22" alt="pay" /></a></div><span>Have any questions?</span></div>
+                            }
+                        *@
+                        <link href="../../Content/translateelement.css" rel="stylesheet" type="text/css" />
+                        <meta name="google-translate-customization" content="cf256858a07cdd1a-47c849e41d91ff95-g0b331fbce6d2e379-1b">
+                        </meta>
+                        <div id="google_translate_element" style="background: #fbdbbd;">
+                        </div>
+                        <script type="text/javascript">
+                            function googleTranslateElementInit() {
+                                new google.translate.TranslateElement({ pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+                            }
+                        </script>
+                        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-success" id="btnPDF1">Print</button>
+            </div>
+
+            <div class="header" style="text-align:center"><h4>List of Blaklisted Retailer</h4></div>
+            <table id="example1" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Retailer Code</th>
+                        <th>Retailer Name</th>
+                        <th>Retailer Address</th>
+                        <th>Total Demand</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.productDistributionList.Where(r => r.IsBlack == true).GroupBy(g => g.RetailerId))
+                    {
+
+
+                        <tr>
+                            <td>@item.FirstOrDefault().RetailerCode  @Html.HiddenFor(modelItem => item.FirstOrDefault().DemandId, new { @class = "demId1" })</td>
+
+                            <td align="center">
+                                @item.FirstOrDefault().RetailerName
+                            </td>
+                            <td> @Html.DisplayFor(modelItem => item.FirstOrDefault().RetailerAddress)</td>
+                            <td> @item.Sum(s => s.Quantity)</td>
+                            <td>  <button type="button" class="btn btn-success del">Delete Demand</button></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+
+                            <th>Retailer Details</th>
+                            <th> Particular </th>
+                            <th> Quantity </th>
+                            <th> Avg Quantity </th>
+                            <th> Total </th>
+                            <th> Avg Total </th>
+                            <th> Grand Total </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (MilkDistributionList zone in ViewBag.ZRT)
+                        {
+
+                        <tr>
+
+                            @{var zonewise = Model.productDistributionList.Where(d => d.RetailerId == zone.RetailerId).ToList();
+                                var List = Model.productDistributionList.GroupBy(g => g.ProductId);
+                                int chk = 0;
+                            }
+
+
+                            <td>
+                                Retailer Code : @zonewise.FirstOrDefault().RetailerCodeInt <br />
+                                Address : @zonewise.FirstOrDefault().RetailerAddress<br />
+                                Zone:@zonewise.FirstOrDefault().Zone<br />
+                                Route:@zonewise.FirstOrDefault().Route
+                            </td>
+                            <td>
+                                @foreach (var grp in zonewise)
+                                {
+
+                                    @grp.ProductName @(" ") @grp.PackSize @(" ") @grp.PackUnit <br />
+
+                                }
+                            </td>
+                            <td>
+                                @foreach (var grp in zonewise)
+                                {
+
+                                    @grp.Quantity <br />
+
+                                }
+                            </td>
+
+                            <td>
+                                @foreach (var grp in zonewise)
+                                {
+
+                                    @grp.AvgQuantity <br />
+
+                                }
+                            </td>
+
+                            <td>
+                                @foreach (var grp in zonewise)
+                                {
+
+                                    @grp.Amount <br />
+
+                                }
+                            </td>
+                            <td>
+                                @foreach (var grp in zonewise)
+                                {
+
+                                    @grp.AvgAmount <br />
+
+                                }
+                            </td>
+                            <td>
+                                @zonewise.Sum(s => s.Amount)
+                            </td>
+
+                        </tr>
+                        }
+
+
+
+
+                        <tr>
+
+                            <td>Total Product Summary</td>
+                            <td>
+                                @foreach (var item in Model.productWiseList)
+                                {
+
+                                    @item.ProductName @(" ") @item.PackSize @(" ") @item.PackUnit <br />
+
+                                }
+                            </td>
+                            <td>
+                                @foreach (var item in Model.productWiseList)
+                                {
+
+                                    @item.Quantity<br />
+
+                                }
+                            </td>
+
+                            <td>
+                                @foreach (var item in Model.productWiseList)
+                                {
+
+                                    @item.Amount<br />
+
+                                }
+
+                            </td>
+                            @*<td>
+                                    @zonewise.Sum(s => s.Amount)
+                                </td>*@
+
+
+                            <td>@Model.productWiseList.Sum(s => s.Amount)</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+<div class="row-fluid" id="print1">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+
+
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Retailer Wise Product Sales In A Month</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Area : @ViewBag.Area &nbsp; Zone: @ViewBag.zone &nbsp; Route: @ViewBag.route</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">From :@ViewBag.date &nbsp;&nbsp; To : @ViewBag.todate</div>
+
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;  border:1px solid #000;">Code</th>
+
+
+                            <th style="width:30%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;  border:1px solid #000;"> Particular </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;  border:1px solid #000;"> Quantity </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;  border:1px solid #000;"> Total </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;  border:1px solid #000;"> Grand Total </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (MilkDistributionList zone in ViewBag.ZRT)
+                        {
+                            slNo = slNo + 1;
+                            <tr style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+
+                                @{var zonewise = Model.productDistributionList.Where(d => d.RetailerId == zone.RetailerId).ToList();
+                                    var List = Model.productDistributionList.GroupBy(g => g.ProductId);
+                                    int chk = 0;
+                                }
+
+
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000; width:10px">
+                                    Retailer Code : @zonewise.FirstOrDefault().RetailerCodeInt <br />
+                                    Address : @zonewise.FirstOrDefault().RetailerAddress<br />
+                                    @*Zone:@zonewise.FirstOrDefault().Zone<br />*@
+                                    @*Route:@zonewise.FirstOrDefault().Route*@
+                                </td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;width:30px">
+                                    @foreach (var grp in zonewise)
+                                    {
+
+                                        @grp.ProductName @(" ") @grp.PackSize @(" ") @grp.PackUnit <br />
+
+                                    }
+                                </td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000; width:10px">
+                                    @foreach (var grp in zonewise)
+                                    {
+
+                                        @grp.Quantity <br />
+
+                                    }
+                                </td>
+
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000; width:10px">
+                                    @foreach (var grp in zonewise)
+                                    {
+
+                                        @grp.Amount <br />
+
+                                    }
+                                </td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000; width:10px">
+                                    @zonewise.Sum(s => s.Amount)
+                                </td>
+
+
+                            </tr>
+                        }
+
+                        <tr>
+
+                            <td style="width:20px;text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">Total Product Summary</td>
+                            <td style="width:20px;text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                @foreach (var item in Model.productWiseList)
+                                {
+
+                                    @item.ProductName @(" ") @item.PackSize @(" ") @item.PackUnit <br />
+
+                                }
+                            </td>
+                            <td style="width:20px;text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                @foreach (var item in Model.productWiseList)
+                                {
+
+                                    @item.Quantity<br />
+
+                                }
+                            </td>
+
+                            <td style="width:20px;text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">
+                                @foreach (var item in Model.productWiseList)
+                                {
+
+                                    @item.Amount<br />
+
+                                }
+
+                            </td>
+
+
+
+                            <td style="width:20px;text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.productWiseList.Sum(s => s.Amount)</td>
+                        </tr>
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

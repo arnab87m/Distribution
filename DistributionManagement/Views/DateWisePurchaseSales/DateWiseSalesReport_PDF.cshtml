@@ -1,0 +1,183 @@
+﻿@model DistributionManagement.Models.ProductSalesReportModelView
+
+@{
+    ViewBag.Title = "Zone Wise Product Sales Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+    int chk = 0;
+}
+
+
+
+
+
+@*<div class="row-fluid">
+  
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Area</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Date Wise Sales</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Zone : @ViewBag.Party</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date From :@ViewBag.FromDate &nbsp;&nbsp; Date To : @ViewBag.ToDate</div>
+
+            <div>
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Sl No</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Date</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Milk Sales </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Exempted </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Amount (5%) </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Vat (5%) </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Amount (13.5%) </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Vat (13.5%) </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Amount (14.5%) </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Vat (14.5%) </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Total Amount </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.dateWiseSalesList)
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@slNo</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Date</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(item.MilkSaleValue), 2)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(item.ExemptedAmount), 2)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(item.FiveAmount), 2)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(item.FiveVat), 2)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(item.ThirteenAmount), 2)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(item.ThirteenVat), 2)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(item.FourteenAmount), 2)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(item.FourteenVat), 2)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal((item.MilkSaleValue + item.ExemptedAmount + item.FiveAmount + item.FiveVat + item.ThirteenAmount + item.ThirteenVat + item.FourteenAmount + item.FourteenVat)), 2)</td>
+                            </tr>
+
+                        }
+                        <tr>
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;" colspan="2"><b>Total</b></td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.MilkSaleValue)), 2)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.ExemptedAmount)), 2)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.FiveAmount)), 2)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.FiveVat)), 2)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.ThirteenAmount)), 2)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.ThirteenVat)), 2)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.FourteenAmount)), 2)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal(Model.dateWiseSalesList.Sum(s => s.FourteenVat)), 2)</td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Math.Round(Convert.ToDecimal((Model.dateWiseSalesList.Sum(s => s.MilkSaleValue) + Model.dateWiseSalesList.Sum(s => s.ExemptedAmount) + Model.dateWiseSalesList.Sum(s => s.FiveAmount) + Model.dateWiseSalesList.Sum(s => s.FiveVat) + Model.dateWiseSalesList.Sum(s => s.ThirteenAmount) + Model.dateWiseSalesList.Sum(s => s.ThirteenVat) + Model.dateWiseSalesList.Sum(s => s.FourteenAmount) + Model.dateWiseSalesList.Sum(s => s.FourteenVat))), 2)</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+  
+</div>*@
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Area</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Date Wise Sales</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Zone : @ViewBag.Party</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date From :@ViewBag.FromDate &nbsp;&nbsp; Date To : @ViewBag.ToDate</div>
+
+            <div class="mkl_hdng"> Sales Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Sl No</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Date</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Milk Sales </th>
+                            @foreach (var item in Model.salesVat)
+                            {
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> Amount (@item.vatPer) </th>
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;"> GST (@item.vatPer) </th>
+                            }
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.dateWiseSalesList.GroupBy(g => g.DateTime))
+                        {
+
+                            slNo = slNo + 1;
+                            <tr>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@slNo</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.FirstOrDefault().Date</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.milkList.Where(r => r.DateTime == item.Key).Select(s => s.MilkSaleValue).FirstOrDefault()</td>
+                                @{
+
+                            var list = Model.dateWiseSalesList.Where(r => r.DateTime == item.Key).ToList();
+                                }
+
+                                @foreach (var item2 in Model.salesVat)
+                                {
+                                    chk = 0;
+                                    foreach (var item1 in list)
+                                    {
+                                        if (item1.VatPercentage == item2.vatPer)
+                                        {
+                                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.Amount</td>
+                                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item1.Amount4Vat</td>
+                                            chk++;
+                                        }
+
+                                    }
+
+                                    if (chk == 0)
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                    }
+                                }
+
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Model.milkList.Where(r => r.DateTime == item.Key).Select(s => s.MilkSaleValue).FirstOrDefault() + item.Sum(s => s.Amount) + item.Sum(s => s.VatAmount))</td>
+
+                            </tr>
+                        }
+
+
+                        <tr>
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;" colspan="2"><b>Total</b></td>
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@Model.milkList.Sum(s => s.MilkSaleValue)</td>
+                            @foreach (var item2 in Model.salesVat)
+                            {
+                                var x = Model.dateWiseSalesList.Where(r => r.VatPercentage == item2.vatPer).ToList();
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@x.Sum(s => s.Amount)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@x.Sum(s => s.Amount4Vat)</td>
+                            }
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@(Model.dateWiseSalesList.Sum(s => s.Amount) + Model.dateWiseSalesList.Sum(s => s.Amount4Vat))</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

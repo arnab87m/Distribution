@@ -1,0 +1,266 @@
+﻿@model DistributionManagement.Models.DailyMilkDemandReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "DailyMilkDemandDetails";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+     decimal? crate = 0;
+}
+
+
+<script language="javascript" type="text/javascript">
+    $(document).ready(function () {
+        $("#printorder1").hide();
+        $('#btnprint').click(function () {
+
+            //Get the HTML of div
+            var divElements = document.getElementById("printorder1").innerHTML;
+
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+              "<html><head><title></title></head><body>" +
+              divElements + "</body>";
+
+            //Print Page
+            window.print();
+
+            //Restore orignal HTML
+            document.body.innerHTML = oldPage;
+        });
+    });
+</script>
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Daily Milk Demand Details
+                <button type="button" class="btn btn-success pull-right" id="btnprint">Print</button>
+            </div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Particular</th>
+                            @{
+                                var List = Model.milkDemandList.OrderBy(o=>o.MilkCode).GroupBy(g => g.MilkType);
+
+                            }
+                            @foreach (var item in List)
+                            {
+                                <th>
+                                    @item.Key
+                                </th>
+                            }
+                            <th>Crate</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (MilkDemandList zone in ViewBag.ZRT)
+                        {
+                           
+                           
+                            slNo = slNo + 1;
+                           
+                            <tr>
+
+                                @{var zonewise = Model.milkDemandList.Where(d => d.ZoneId == zone.ZoneId && d.RouteId == zone.RouteId && d.TripId == zone.TripId).ToList();
+                                int chk = 0;
+                               
+                                }
+                               
+                                <td>@slNo</td>
+                                <td>Zone : @zonewise.FirstOrDefault().zoneName &nbsp; Area : @zonewise.FirstOrDefault().zoneArea <br />Trip : @zonewise.FirstOrDefault().TripName <br />Route : @zonewise.FirstOrDefault().RouteName</td>
+                                @foreach (var grp in List)
+                                {
+                                    chk = 0;
+
+                                    foreach (var item in zonewise)
+                                    {
+                                        
+                                        if (item.MilkType == grp.Key)
+                                        {
+                                            <td>@item.Quantity</td>
+                                            chk++;
+
+                                        }
+                                    }
+                                    if (chk == 0)
+                                    {
+                                        <td>0</td>
+                                    }
+                                    
+                                  
+                                }
+                                <td>@zonewise.Sum(s=>s.Crate)</td>
+                            </tr>
+                        }
+
+                        <tr>
+                            <td colspan="2"><b>Total</b></td>
+                            @foreach (var grp in List)
+                            {
+                                var zonewise = Model.milkDemandList.GroupBy(g => g.MilkType).ToList();
+                                int chk = 0;
+                               
+                                chk = 0;
+
+                                foreach (var item in zonewise)
+                                {
+
+                                    crate = crate + item.Sum(s => s.Crate);
+                                    if (item.FirstOrDefault().MilkType == grp.Key)
+                                    {
+                                        <td>@item.Sum(s => s.Quantity)</td>
+                                        chk++;
+
+                                    }
+                                }
+                                if (chk == 0)
+                                {
+                                    <td>0</td>
+                                }
+                                
+                            }
+
+                            @*<td>@(crate/List.Count())</td>*@
+                            <td>@(Model.milkDemandList.Sum(s=>s.Crate))</td>
+                        </tr>
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+<div class="row-fluid" id="printorder1">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.Area</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Daily Milk Demand Details</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Shift : @ViewBag.Shift</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Date :@ViewBag.FromDate </div>
+
+            <div>
+                <table>
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Sl No</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Particular</th>
+                       
+                            @foreach (var item in List)
+                            {
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">
+                                    @item.Key
+                                </th>
+                            }
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Crate</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (MilkDemandList zone in ViewBag.ZRT)
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+
+                                @{var zonewise = Model.milkDemandList.Where(d => d.ZoneId == zone.ZoneId && d.RouteId == zone.RouteId && d.TripId == zone.TripId).ToList();
+                                int chk = 0;
+                                }
+
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@slNo</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">Zone : @zonewise.FirstOrDefault().zoneName &nbsp; Area : @zonewise.FirstOrDefault().zoneArea <br />Trip : @zonewise.FirstOrDefault().TripName <br />Route : @zonewise.FirstOrDefault().RouteName</td>
+                                @foreach (var grp in List)
+                                {
+                                    chk = 0;
+
+                                    foreach (var item in zonewise)
+                                    {
+                                        if (item.MilkType == grp.Key)
+                                        {
+                                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Quantity</td>
+                                            chk++;
+
+                                        }
+                                    }
+                                    if (chk == 0)
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                    }
+                                }
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@zonewise.Sum(s => s.Crate)</td>
+                            </tr>
+                        }
+
+
+
+                        <tr>
+                            <td colspan="2" style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"><b>Total</b></td>
+                            @foreach (var grp in List)
+                            {
+                                var zonewise = Model.milkDemandList.GroupBy(g => g.MilkType).ToList();
+                                int chk = 0;
+
+                                chk = 0;
+
+                                foreach (var item in zonewise)
+                                {
+                                    crate = crate + item.Sum(s => s.Crate);
+                                    if (item.FirstOrDefault().MilkType == grp.Key)
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Sum(s => s.Quantity)</td>
+                                        chk++;
+
+                                    }
+                                }
+                                if (chk == 0)
+                                {
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                }
+                            }
+                            <td>@(Model.milkDemandList.Sum(s=>s.Crate))</td>
+                        </tr>
+
+
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+
+

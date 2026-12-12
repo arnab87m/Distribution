@@ -1,0 +1,115 @@
+﻿@model DistributionManagement.Models.ProductPurchaseReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Product Purchase Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    int chk = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng"> Purchase Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Date</th>
+                            <th> Milk Purchase </th>
+                            @foreach (var item in Model.vatDet)
+                            {
+                                <th>CGST Amount (@Math.Round(Convert.ToDouble(item.vatPer / 2))) </th>
+                                <th> CGST (@Math.Round(Convert.ToDouble(item.vatPer / 2))) </th>
+                                <th>SGST Amount (@Math.Round(Convert.ToDouble(item.vatPer / 2))) </th>
+                                <th> SGST (@Math.Round(Convert.ToDouble(item.vatPer / 2))) </th>
+                            }
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.milkPurchaseList.GroupBy(g => g.DateTime))
+                        {
+
+                            slNo = slNo + 1;
+                            <tr>
+                                <td>@slNo</td>
+                                <td>@item.FirstOrDefault().Date</td>
+                                <td>@Model.milkPurchaseList.Where(r => r.DateTime == item.Key).Select(s => s.GrossMilkQuantity).FirstOrDefault()</td>
+                                @{
+
+                            var list = Model.productPurchaseList.Where(r => r.DateTime == item.Key).ToList();
+                                }
+
+                                @foreach (var item2 in Model.vatDet)
+                                {
+                                    chk = 0;
+                                    foreach (var item1 in list)
+                                    {
+                                        if (item1.vatPer == item2.vatPer)
+                                        {
+                                            <td>@(Math.Round(Convert.ToDouble(item1.Amount / 2)))</td>
+                                            <td>@(Math.Round(Convert.ToDouble(item1.VatAmount / 2)))</td>
+                                            <td>@(Math.Round(Convert.ToDouble(item1.Amount / 2)))</td>
+                                            <td>@(Math.Round(Convert.ToDouble(item1.VatAmount / 2)))</td>
+                                            chk++;
+                                        }
+
+                                    }
+
+                                    if (chk == 0)
+                                    {
+                                        <td>0</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                    }
+                                }
+
+                                <td>
+                                    @(item.Sum(s => s.GrossMilkQuantity)
+                                    + (Model.productPurchaseList.Where(r => r.DateTime == item.Key).Sum(s => s.Amount) ?? 0)
+                    + (Model.productPurchaseList.Where(r => r.DateTime == item.Key).Sum(s => s.VatAmount) ?? 0))
+                                </td>
+
+                            </tr>
+                        }
+
+
+                        <tr>
+
+                            <td colspan="2"><b>Total</b></td>
+                            <td>@Model.milkPurchaseList.Sum(s => s.GrossMilkQuantity)</td>
+                            @foreach (var item2 in Model.vatDet)
+                            {
+                                var x = Model.productPurchaseList.Where(r => r.vatPer == item2.vatPer).ToList();
+                                <td>@(Math.Round(Convert.ToDouble(x.Sum(s => s.Amount) / 2)))</td>
+                                <td>@(Math.Round(Convert.ToDouble(x.Sum(s => s.VatAmount) / 2)))</td>
+                                <td>@(Math.Round(Convert.ToDouble(x.Sum(s => s.Amount) / 2)))</td>
+                                <td>@(Math.Round(Convert.ToDouble(x.Sum(s => s.VatAmount) / 2)))</td>
+                            }
+
+                            <td>@(Model.milkPurchaseList.Sum(s => s.GrossMilkQuantity) + Model.productPurchaseList.Sum(s => s.Amount) + Model.productPurchaseList.Sum(s => s.VatAmount))</td>
+                        </tr>
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

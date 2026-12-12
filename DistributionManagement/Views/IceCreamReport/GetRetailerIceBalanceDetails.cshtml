@@ -1,0 +1,73 @@
+﻿@model DistributionManagement.Models.RetailerLedgerModelView
+
+@{
+    ViewBag.Title = "Retailer Balance Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Retailer Ice Cream Balance Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Retailer Code</th>
+                            <th>Retailer Name</th>
+                            <th> Retailer Address </th>
+                            <th> Opening Balance </th>
+                            <th> Ice Cream Amount </th>
+                            <th> Deposite Amount </th>
+                            <th> Closing Balance</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.retailerLedgerList)
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+
+                                <td>@slNo</td>
+                                <td>@item.RetailerCode</td>
+                                <td>@item.RetailerName</td>
+                                <td>@item.RetailerAddress</td>
+                                <td>@item.OpeningBalance</td>
+                                <td>@item.ProductAmount</td>
+                                <td>@item.DepositeAmount</td>
+                                <td>@((item.DepositeAmount + item.OpeningBalance) -  item.ProductAmount)</td>
+                            </tr>
+                        }
+
+                        <tr>
+                            <td colspan="4">Total</td>
+                            <td>@Model.retailerLedgerList.Sum(s => s.OpeningBalance)</td>
+                            <td>@Model.retailerLedgerList.Sum(s => s.ProductAmount)</td>
+                            <td>@Model.retailerLedgerList.Sum(s => s.DepositeAmount)</td>
+                            <td>@Model.ClosingBalanceFinal</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

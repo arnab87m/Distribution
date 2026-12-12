@@ -1,0 +1,143 @@
+﻿@model DistributionManagement.Models.MilkDistributionSheetModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Milk Distribution Sheet";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+}
+<style>
+    tr {
+        page-break-inside: avoid;
+    }
+</style>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'hi-IN', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+        }
+    });
+</script>
+
+
+<div class="row-fluid" id="print1">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+
+
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Sinha Marketing</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Milk Distribution Sheet</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Zone : @ViewBag.Zone &nbsp; Route: @ViewBag.route &nbsp; Shift: @ViewBag.shift</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Trip :@ViewBag.trip &nbsp;&nbsp; Date : @ViewBag.date</div>
+
+            <div>
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Retailer Code </th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Address</th>
+                            @{var List = Model.milkDistributionList.GroupBy(g => g.MilkType);
+
+                            }
+                            @foreach (var item in List)
+                            {
+                                <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">
+                                    @item.Key
+                                </th>
+                            }
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">No Of Crate</th>
+                            <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;">Signature</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (MilkDistributionList zone in ViewBag.ZRT)
+                        {
+
+                            <tr>
+
+                                @{var zonewise = Model.milkDistributionList.Where(d => d.RetailerId == zone.RetailerId).ToList();
+                                int chk = 0;
+                                }
+
+
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@zonewise.FirstOrDefault().RetailerCode </td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">  @zonewise.FirstOrDefault().RetailerAddress</td>
+
+                                @foreach (var grp in List)
+                                {
+                                    chk = 0;
+
+                                    foreach (var item in zonewise)
+                                    {
+                                        if (item.MilkType == grp.Key)
+                                        {
+                                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Quantity</td>
+                                            chk++;
+
+                                        }
+                                    }
+                                    if (chk == 0)
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                    }
+
+                                }
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@zonewise.Sum(s => s.NoOfCrate)</td>
+                                <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"></td>
+                            </tr>
+                        }
+
+                        <tr>
+                            <td colspan="2" style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"><b>Total</b></td>
+                            @{var milkwise = Model.milkDistributionList.GroupBy(g => g.MilkType).ToList();
+                            int chk1 = 0;
+                            decimal? crate1 = 0;
+                            }
+                            @foreach (var grp in List)
+                            {
+                                chk1 = 0;
+
+                                foreach (var item in milkwise)
+                                {
+                                    crate1 = item.Sum(s => s.NoOfCrate);
+                                    if (item.FirstOrDefault().MilkType == grp.Key)
+                                    {
+                                        <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Sum(s => s.Quantity)</td>
+                                        chk1++;
+
+                                    }
+                                }
+                                if (chk1 == 0)
+                                {
+                                    <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                }
+                            }
+
+                            <td style="text-align:left; font-family:inherit; font-size:13px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@milkwise.Sum(s => s.Sum(q => q.NoOfCrate))</td>
+
+                        </tr>
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+
+

@@ -1,0 +1,61 @@
+﻿@model DistributionManagement.Models.ProductPurchaseReportModelView
+
+@{
+    ViewBag.Title = "Product Purchase Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Physical Product Purchase Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Date</th>
+                            <th> Product Quantity (In KG) </th>
+                         
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.productPurchaseList)
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+
+                                <td>@slNo</td>
+                                <td>@item.Date</td>
+                                <td>@item.GrossQuantity</td>
+                              
+                            </tr>
+                        }
+
+                        <tr>
+
+                            <td colspan="2"><b>Total</b></td>
+                            <td>@Model.productPurchaseList.Sum(s => s.GrossQuantity)</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

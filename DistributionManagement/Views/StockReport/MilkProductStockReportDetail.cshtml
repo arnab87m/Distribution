@@ -1,0 +1,120 @@
+﻿@model DistributionManagement.Models.StockReportModelView
+
+@{
+    ViewBag.Title = "Stock Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Milk & Product Stock Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+
+                            <th>Milk & Product</th>
+                            <th> Opening Stock </th>
+                            <th> Purchase Stock </th>
+                            <th> Sales Stock </th>
+                            <th> Closing Stock</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><b>Product Stock</b></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+
+                        @foreach (var item in Model.listStockReportProduct)
+                        {
+                            if (!(item.Purchase ==0 && item.OpeningStock==0 && item.ClosingStock==0 && item.Sales==0))
+                            {
+
+                                <tr>
+
+                                    <td>@(item.ProductName + " " + item.PackSize + " " + item.UnitDesciption)</td>
+                                    <td>@item.OpeningStock</td>
+                                    <td>@item.Purchase</td>
+                                    <td>@item.Sales</td>
+                                    <td>@item.ClosingStock</td>
+                                </tr>
+                            }
+                        }
+
+                        @*<tr>
+                            <td><b>Ice Cream Stock</b></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+
+                        @foreach (var item in Model.listStockReportIceCream)
+                        {
+                            if (!(item.Purchase == 0 && item.OpeningStock == 0 && item.ClosingStock == 0 && item.Sales == 0))
+                            {
+
+                                <tr>
+
+                                    <td>@(item.ProductName + " " + item.PackSize + " " + item.UnitDesciption)</td>
+                                    <td>@item.OpeningStock</td>
+                                    <td>@item.Purchase</td>
+                                    <td>@item.Sales</td>
+                                    <td>@item.ClosingStock</td>
+                                </tr>
+                            }
+                        }*@
+
+                        <tr>
+                            <td><b>Milk Stock</b></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+                        @foreach (var item in Model.listStockMilk)
+                        {
+                            if (!(item.Purchase == 0 && item.OpeningStock == 0 && item.ClosingStock == 0 && item.Sales == 0))
+                            {
+
+                            <tr>
+
+                                <td>@(item.MilkName)</td>
+                                <td>@item.OpeningStock</td>
+                                <td>@item.Purchase</td>
+                                <td>@item.Sales</td>
+                                <td>@item.ClosingStock</td>
+                            </tr>
+                            }
+                        }
+
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

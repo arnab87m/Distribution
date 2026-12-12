@@ -1,0 +1,138 @@
+﻿@model DistributionManagement.Models.DailyMilkDemandReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Retailer Milk Sales";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+}
+
+
+<style>
+    .table th, .table td {
+        text-align: center;
+    }
+</style>
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Zone Wise Milk Sales</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th class="center">Sl No</th>
+                            <th align="center">Retailer Code</th>
+                            <th>Shift</th>
+                            @{var List = Model.milkDemandList.GroupBy(g => g.MilkType).OrderBy(g => g.Key);
+
+                            }
+                            @foreach (var item in List)
+                            {
+                                <th>
+                                    @item.Key
+                                </th>
+                            }
+
+                            @*<th align="center">Total Amount</th>*@
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item1 in Model.milkDemandList.GroupBy(g => new { g.RetailerCode, g.ShiftType }).ToList())
+                        {
+                           // decimal? morDem = 0;
+                            slNo = slNo + 1;
+                            <tr>
+                                <td>@slNo</td>
+                                <td>
+                                    @item1.Key.RetailerCode
+                                </td>
+                                <td>
+                                    @item1.Key.ShiftType
+                                </td>
+
+                                @{var zonewise = Model.milkDemandList.Where(r => r.RetailerCode == item1.Key.RetailerCode && r.ShiftType == item1.Key.ShiftType).OrderBy(d => d.RetailerCode).ThenBy(g => g.ShiftType).ThenBy(o => o.MilkType);
+                                int chk = 0;
+                                }
+
+
+                                @foreach (var grp1 in List)
+                                {
+                                    chk = 0;
+
+                                    foreach (var item in zonewise)
+                                    {
+                                        if (item.MilkType == grp1.Key)
+                                        {
+                                            <td>@item.MorningDemand</td>
+                                            chk++;
+                                            //morDem = morDem + item.DemandAmount;
+                                        }
+                                    }
+
+                                   
+                                    if (chk == 0)
+                                    {
+                                        <td>0</td>
+                                    }
+                                }
+
+                                @*<td>
+                                    @morDem
+                                </td>*@
+
+                            </tr>
+                            
+       
+                        }
+
+                        <tr>
+                            <td colspan="3"><b>Total</b></td>
+                            @{var milkwise = Model.milkDemandList.GroupBy(g => g.MilkType).ToList();
+                            int chk1 = 0;
+                            }
+
+                            @foreach (var grp1 in List)
+                            {
+                                chk1 = 0;
+
+                                foreach (var item in milkwise)
+                                {
+                                    if (item.FirstOrDefault().MilkType == grp1.Key)
+                                    {
+                                        <td>@item.Sum(q=>q.MorningDemand)</td>
+                                        chk1++;
+
+                                    }
+                                }
+                                if (chk1 == 0)
+                                {
+                                    <td>0</td>
+                                }
+                            }
+
+                         
+                        </tr>
+
+
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>

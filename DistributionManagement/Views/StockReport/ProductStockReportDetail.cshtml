@@ -1,0 +1,248 @@
+﻿@model DistributionManagement.Models.StockReportModelView
+
+@{
+    ViewBag.Title = "Stock Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int slNo = 0;
+
+
+}
+<head>
+
+    <link href="~/Content/vendors/datatables.net-bs/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/vendors/datatables.net-buttons-bs/css/buttons.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/vendors/datatables.net-fixedheader-bs/css/fixedHeader.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/vendors/datatables.net-responsive-bs/css/responsive.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/vendors/datatables.net-scroller-bs/css/scroller.bootstrap.min.css" rel="stylesheet" />
+
+
+    <script src="~/Content/vendors/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-buttons-bs/js/buttons.bootstrap.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-fixedheader/js/dataTables.fixedHeader.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/Content/vendors/datatables.net-responsive-bs/js/responsive.bootstrap.js"></script>
+    <script src="~/Content/vendors/datatables.net-scroller/js/dataTables.scroller.min.js"></script>
+    <script src="~/Content/vendors/jszip/dist/jszip.min.js"></script>
+    <script src="~/Content/vendors/pdfmake/build/pdfmake.min.js"></script>
+    <script src="~/Content/vendors/pdfmake/build/vfs_fonts.js"></script>
+
+
+
+    <title>B2B Report</title>
+
+
+
+    <script>
+
+        $(document).ready(function () {
+
+            var handleDataTableButtons = function () {
+                if ($("#exampletable").length) {
+
+                    $("#exampletable").DataTable({
+
+                        dom: "Bfrtip",
+                        buttons: [
+
+                            {
+                                extend: "copy",
+                                className: "btn-sm"
+                            },
+                            //{
+                            //    extend: "csv",
+                            //    className: "btn-sm"
+                            //},
+                            //{
+                            //    extend: "pdfHtml5",
+                            //    className: "btn-sm",
+                            //    //  title: "Right Holder List",
+                            //    //exportOptions: {
+                            //    //    columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                            //    //}
+                            //    //message: "Date From : " + fd + " " + "Date To: " + td + " " + "Right Holder: " + rh + " " + "Rifgt Violation: " + rv + " " + "Activity: " + act + " " + "Status: " + sts + " " + "Block: " + blk
+
+                            //},
+                            //{
+                            //    extend: "print",
+                            //    className: "btn-sm",
+                            //    //  title: "Report For RH",
+                            //    //exportOptions: {
+                            //    //    columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                            //    //}
+                            //    //message: "Date From : " + fd + " " + "Date To: " + td + " " + "Right Holder: " + rh + " " + "Rifgt Violation: " + rv + " " + "Activity: " + act + " " + "Status: " + sts + " " + "Block: " + blk
+                            //},
+
+                        ],
+                        responsive: true,
+                        ordering: false,
+                        paging: false
+                    });
+                }
+            };
+
+            TableManageButtons = function () {
+                "use strict";
+                return {
+                    init: function () {
+                        handleDataTableButtons();
+                    }
+                };
+            }();
+
+            $('#datatable').dataTable();
+
+            $('#datatable-keytable').DataTable({
+                keys: true
+            });
+
+            $('#datatable-responsive').DataTable();
+
+            $('#datatable-scroller').DataTable({
+                ajax: "js/datatables/json/scroller-demo.json",
+                deferRender: true,
+                scrollY: 380,
+                scrollCollapse: true,
+                scroller: true
+            });
+
+            $('#datatable-fixed-header').DataTable({
+                fixedHeader: true
+            });
+
+            var $datatable = $('#datatable-checkbox');
+
+            $datatable.dataTable({
+                'order': [[1, 'asc']],
+                'columnDefs': [
+                    { orderable: false, targets: [0] }
+                ]
+            });
+            $datatable.on('draw.dt', function () {
+                $('input').iCheck({
+                    checkboxClass: 'icheckbox_flat-green'
+                });
+            });
+
+            TableManageButtons.init();
+
+
+
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $("#exampletable").on("keyup", '.pur', function (event) {
+               
+                var comptd = $(this).closest('td');
+                var comptr = comptd.closest('tr');
+                var openingStock = comptr.find('.open').val() || 0;
+               
+                var purchaseStock = $(this).val() || 0;
+               
+                var salesStock = comptr.find('.sal').val() || 0;
+
+               
+                var closingStock = ((parseFloat(openingStock) + parseFloat(purchaseStock)) - parseFloat(salesStock)) || 0;
+               
+                closingStock = parseFloat(closingStock).toFixed(2);
+                comptr.find(".clo").val(closingStock);
+            });
+
+            $("#exampletable").on("keyup", '.sal', function (event) {
+                var comptd = $(this).closest('td');
+                var comptr = comptd.closest('tr');
+                var openingStock = comptr.find('.open').val() || 0;
+
+                var purchaseStock = comptr.find('.pur').val() || 0;
+
+                var salesStock = $(this).val() || 0;
+
+
+                var closingStock = ((parseFloat(openingStock) + parseFloat(purchaseStock)) - parseFloat(salesStock)) || 0;
+
+                closingStock = parseFloat(closingStock).toFixed(2);
+                comptr.find(".clo").val(closingStock);
+            });
+        });
+    </script>
+
+
+</head>
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+        @using (Html.BeginForm("SubmitProductStock", "StockReport", FormMethod.Post, new { @class = "form-horizontal" }))
+        {
+            @Html.HiddenFor(model => Model.DateFrom)
+            @Html.HiddenFor(model => Model.DateTo)
+            <div class="wht_pdng block-content collapse in">
+                <div class="mkl_hdng">Product Stock Report</div>
+                <div class="">
+                    <table cellpadding="0" cellspacing="0" border="1" id="exampletable" class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+
+                                <th>Product</th>
+                                <th> Opening Stock </th>
+                                <th> Purchase Stock </th>
+                                <th> Sales Stock </th>
+                                <th> Closing Stock</th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+
+                            @for (int i = 0; i < Model.listStockReportProduct.Count(); i++)
+                            {
+                                //if (!(Model.listStockReportProduct[i].Purchase == 0 && Model.listStockReportProduct[i].OpeningStock == 0 && Model.listStockReportProduct[i].ClosingStock == 0 && Model.listStockReportProduct[i].Sales == 0))
+                                //{
+
+                                <tr>
+                                    <td>@(Model.listStockReportProduct[i].ProductName + " " + Model.listStockReportProduct[i].PackSize + " " + Model.listStockReportProduct[i].UnitDesciption) @Html.HiddenFor(model => Model.listStockReportProduct[i].ProductId, new { @class = "proId" })</td>
+                                    <td>@Model.listStockReportProduct[i].OpeningStock @Html.HiddenFor(model => Model.listStockReportProduct[i].OpeningStock, new { @class = "open" })</td>
+                                    <td>@Html.TextBoxFor(model => Model.listStockReportProduct[i].Purchase, new { @class = "input-xlarge pur" })</td>
+                                    <td>@Html.TextBoxFor(model => Model.listStockReportProduct[i].Sales, new { @class = "input-xlarge sal" })</td>
+                                    <td>@Html.TextBoxFor(model => Model.listStockReportProduct[i].ClosingStock, new { @class = "input-xlarge clo " })</td>
+                                </tr>
+                                @*}*@
+                            }
+
+
+
+
+
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="frmblo form-actions">
+                    <button type="submit" class="btn btn-success" id="btnsubmit">
+                        Save Stock
+                    </button>
+                    <button type="submit" class="btn btn-primary"
+                            formaction="@Url.Action("ExportProductStock", "StockReport")"
+                            formmethod="post">
+                        Export to Excel
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+    <!-- /block -->
+</div>

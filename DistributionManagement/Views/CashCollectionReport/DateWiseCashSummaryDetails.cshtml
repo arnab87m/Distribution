@@ -1,0 +1,164 @@
+﻿@model DistributionManagement.Models.DailyMilkDemandReportModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "DailyMilkDemandDetails";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+}
+
+
+<script type="text/javascript">
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+
+        $j('.zone').click(function (e) {
+            // e.preventDefault();
+            var fromdate = $(this).closest('td').find(".dtFrm").val();
+            var todate = $(this).closest('td').find(".dtTo").val();
+            var ZoneId = $(this).closest('td').find(".zonId").val();
+
+            $j.post("/CashCollectionReport/RetailerWiseCashCollection", { fromDate: fromdate, toDate: todate, zoneId: ZoneId }, function (data) {
+                $j("#DepoDetails").css("display", "block");
+                $j("#DepoDetails").html(data);
+
+            });
+
+
+        });
+
+    });
+</script>
+
+<script language="javascript" type="text/javascript">
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        $j("#print2").hide();
+        $j('#btnPDF').click(function () {
+            alert("na");
+            //Get the HTML of div
+            var divElements = document.getElementById("print").innerHTML;
+
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+              "<html><head><title></title></head><body>" +
+              divElements + "</body>";
+            window.location.href = "/CashCollectionReport/DateWiseCashSummary";
+            //Print Page
+            window.print();
+
+            //Restore orignal HTML
+            //document.body.innerHTML = oldPage;
+
+            // $("#print1").show();
+
+        });
+    });
+</script>
+
+
+<div class="row-fluid" id="print">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Date Wise Bank Collection Summary</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+
+
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Date</th>
+                            @{var List = Model.milkDemandList.GroupBy(g => g.BankName);
+
+                            }
+                            @foreach (var item in List)
+                            {
+                                <th>
+                                    @item.Key
+                                </th>
+                            }
+
+                            <th>Grand Total</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model.milkDemandList.GroupBy(g => g.Date).ToList())
+                        {
+                            slNo = slNo + 1;
+                            <tr>
+
+                                @{
+                            //var totalList = Model.milkDemandList.Where(d => d.zoneCode == zone.zoneCode).ToList();
+                            int chk = 0;
+                                }
+
+                                <td>@slNo</td>
+                                <td>@item.FirstOrDefault().Date</td>
+                                @foreach (var grp in List)
+                                {
+                                    chk = 0;
+
+                                    foreach (var item1 in item)
+                                    {
+                                        if (item1.BankName == grp.Key)
+                                        {
+                                            <td>@item1.DepositeAmountCash</td>
+                                            chk++;
+
+                                        }
+                                    }
+                                    if (chk == 0)
+                                    {
+                                        <td>0</td>
+                                    }
+                                }
+
+                                <td>@item.Sum(s => s.DepositeAmountCash)</td>
+                            </tr>
+                        }
+
+                        <tr>
+                            @{var bankwise = Model.milkDemandList.GroupBy(g => g.BankName).ToList();
+
+                            }
+                            <td colspan="2">Total</td>
+                            @foreach (var grp in List)
+                            {
+                                int chk = 0;
+
+                                foreach (var item in bankwise)
+                                {
+                                    if (item.FirstOrDefault().BankName == grp.Key)
+                                    {
+                                        <td>@item.Sum(s => s.DepositeAmountCash)</td>
+                                        chk++;
+
+                                    }
+                                }
+                                if (chk == 0)
+                                {
+                                    <td>0</td>
+                                }
+                            }
+
+                            <td>@Model.milkDemandList.Sum(s => s.DepositeAmountCash)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+

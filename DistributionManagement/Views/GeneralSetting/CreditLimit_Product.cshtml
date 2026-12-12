@@ -1,0 +1,147 @@
+﻿@model DistributionManagement.Models.MenuAccessModelView
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+
+    int slNo = 0;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+    @*<script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>*@
+    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <script src="~/vendors/bootstrap-datepicker.js"></script>
+    <script src="~/scripts/jquery-1.7.1.min.js"></script>
+    <script src="~/vendors/jquery-ui-1.10.3.js"></script>
+
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+
+        .ui-autocomplete-loading {
+            background: white url('../../Images/ajax-loader(1).gif') right center no-repeat;
+        }
+    </style>
+
+
+    <script>
+        $(document).ready(function () {
+            $(".mordemand,.evedemand,#Deposite").keydown(function (e) {
+                // Allow: backspace, delete, tab, escape, enter and .
+                if ($.inArray(e.keyCode, [46, 8, 9, 27, 13, 110, 190]) !== -1 ||
+                    // Allow: Ctrl+A, Command+A
+                    (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+                    // Allow: home, end, left, right, down, up
+                    (e.keyCode >= 35 && e.keyCode <= 40)) {
+                    // let it happen, don't do anything
+                    return;
+                }
+                // Ensure that it is a number and stop the keypress
+                if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+    </script>
+
+
+
+
+
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+
+
+            <!--/span-->
+            <div class="span12" id="content">
+                @using (Html.BeginForm("CreditLimit_Product", "GeneralSetting", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+
+                            <div class="row-fluid">
+                                <!-- block -->
+                                <div class="block">
+
+                                    <div class="block-content collapse in">
+                                        <div class="span12 table-responsive">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Role</th>
+                                                        <th>Credit Limit Enable for product </th>
+                                                        <th>Credit Amount for product</th>
+
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+
+                                                    @for (int i = 0; i < Model.permissionCredit.Count(); i++)
+                                                    {
+
+                                                        <tr>
+
+                                                            <td>@Html.TextBoxFor(model => Model.permissionCredit[i].Role, new { @readonly = "readonly" }) @Html.HiddenFor(m => Model.permissionCredit[i].RoleId)</td>
+                                                            <td>@Html.CheckBoxFor(model => Model.permissionCredit[i].Allow)</td>
+                                                            <td>@Html.TextBoxFor(model => Model.permissionCredit[i].Amount)</td>
+                                                        </tr>
+                                                    }
+
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="frmblo form-actions">
+                                        <button type="submit" class="fmbtt btn btn-success" id="btnsubmit">Save changes</button>
+
+                                    </div>
+                                </div>
+                                <!-- /block -->
+                            </div>
+                        </div>
+
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div id="please-wait" class="please-wait" style="display: none;">
+        <div class="modal"></div>
+        <div class="spinner">
+            <img src="~/Images/220.GIF" />
+            <br />Loading...
+        </div>
+    </div>
+</body>
+</html>

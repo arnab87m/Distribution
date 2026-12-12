@@ -1,0 +1,310 @@
+﻿@charset "utf-8";
+/* CSS Document */
+
+
+/*----------------------------- 04-02-2016 -----------------------------*/
+@media only screen and (width : 1024px) {
+.dp { width:17%;}
+.rtgsect { width:80%; }
+.ofice_ins_blk { width:45%; }
+.ofice_ins_blk1 { float:none; margin:0 auto; width:85%; }
+	
+}
+/*----------------------------- 04-02-2016 -----------------------------*/
+
+@media only screen and (min-width : 768px) and (max-width : 1023px) {
+.wrapper{width:93%; margin:0 auto; padding:0;}
+.header{width:93%; margin:0 auto; padding:0;}	
+.nav-mobile {display:block;top:-67px;width:28px;height:28px;}
+.nav {width:100%;padding:0;}
+.nav-list {display:none;}
+.nav-item {width:100%;float:none;}
+.nav-item > a {padding:10px;}
+.nav-click {display:block;}
+.nav-mobile-open {-webkit-border-radius:5px 5px 0 0;-moz-border-radius:5px 5px 0 0; border-radius:5px 5px 0 0;}
+.nav-item:hover .nav-submenu {display:none;}
+.nav-submenu {position:static;width:100%;}	
+.header-top .float-left{position:relative;}	
+.header-top .float-right{position:relative;}		
+.header-top .float-right .login{position:absolute; right: 33px; top: 45px;}
+.header-top .float-right .date-time{color:#fff; padding:0;}
+.logo{position:absolute; top:35px;}
+.main{margin:78px 0 0; float:none;}
+.header-top .float-right a{padding: 7px 5px 6px; font-size:11px;}
+.nav-item a{background:#16D4FF; border-bottom:1px solid #58a5b8; }
+.nav-submenu-item a{padding:10px;}
+.nav-submenu-item a {background:#C3CD00; border-bottom:1px solid #9A337E; color:#FFF;}
+.icon img {width: 40%;}
+.div1000{width:100%}
+.div1000 ul li img{width:21%;}
+.copy-right {font-size: 12px;padding: 22px 0 0;}
+.footer ul { padding: 7px 0 0;text-align: center;}
+.copy-right {font-size: 12px;padding: 44px 0 0;}
+.half-part .box{width:100%; padding:15px 0;}
+.footer ul { padding: 17px 0 0;text-align: center;}
+.update { float: right; width: 607px;}
+h1.logo img{width:85%;}
+.div1000 h1{font-size:26px;}
+
+
+
+/* 04-08-15 */
+
+.block .slider ul { text-align:center; }
+.block .slider ul li { float:none; margin:20px 10px; display:inline-block; }
+.div1000 ul li img { width:85%; }
+
+/*07-09-15*/
+
+.nbs-flexisel-item img { width:200px; height:200px; }
+
+
+/*Institute_Page_09-12-2015*/
+
+.dpname { float:left; margin-bottom:10px; margin-left:6px; width:63%; }
+.ofice_ins_blk { width:97%; }
+.ofice_ins_blk1 { width:97%; }
+
+
+
+/*----------------------------------- Institute_Page_04-02-2016 ------------------------------------*/
+
+.ofice_ins_blk { float:none; margin:0; padding:0; width:98%; }
+.ofice_ins_blk1 { width:95%; }
+.dp { float:left; margin:4px; padding:0; width:14%; }
+.rtgsect { margin:4px 5px; width:80%; }
+.dpname { width:94%; }
+
+
+
+
+}
+
+@media only screen and (min-width : 480px) and (max-width : 767px) {
+.wrapper{width:93%; margin:0 auto; padding:0;}
+.header{width:93%; margin:0 auto; padding:0;}	
+.nav-mobile {display:block;top:-68px;width:28px;height:28px;}
+.nav {width:100%;padding:0;}
+.nav-list {display:none;}
+.nav-item {width:100%;float:none;}
+.nav-item > a {padding:10px;}
+.nav-click {display:block;}
+.nav-mobile-open {border-radius:5px 5px 0 0;-webkit-border-radius:5px 5px 0 0;-moz-border-radius:5px 5px 0 0;}
+.nav-item:hover .nav-submenu {display:none;}
+.nav-submenu {position:static;width:100%;}	
+.header-top .float-left{position:relative;}	
+.header-top .float-right{position:relative;}		
+.header-top .float-right .login{position:absolute; right: 33px; top: 45px;}
+.header-top .float-right .date-time{color:#000; padding:5px 0 0;}
+.logo{position:absolute; top:47px; padding:0;}
+.main{margin:78px 0 0; float:none;}
+.header-top .float-right a{padding: 7px 5px 6px; font-size:11px;}
+.nav-item a{background:#16D4FF; border-bottom:1px solid #58a5b8; }
+.nav-submenu-item a{padding:10px;}
+.nav-submenu-item a {background:#C3CD00; border-bottom:1px solid #9A337E; color:#FFF;}
+.icon img{width:80%;}
+.icon img {width: 40%;}
+.three-section ul li{width: 307px; margin:0 auto; display:block; padding:15px 0;}
+.div1000{width:100%}
+.div1000 ul li img{width:30%;}
+.copy-right {font-size: 12px;padding: 22px 0 0;}
+.half-part .box{width:100%; padding:15px 0;}
+.footer ul { padding: 7px 0 0;text-align: center;}
+.update { float: right;width: 452px;}
+.bodypart h1 span{padding-bottom:0;}
+#vertical-ticker{height:155px;}
+#vertical-ticker2{height:155px;}
+.contact-left{width:100%}
+.contact-right{width:100%}
+h1.logo img{width:70%;}
+.div1000 h1{font-size:26px;}
+
+
+/* 04-08-15 */
+
+.block .slider ul { text-align:center; }
+.block .slider ul li { float:none; margin:20px auto; }
+.panel-block { width:93%; }
+.bsspln_hdng_1 { font-size:13px; }
+.bsspln_hdng_2 { font-size:13px; }
+.bsspln_hdng_3 { font-size:13px; }
+.bsspln_sbhdng_1 { font-size:12px; }
+.bsspln_sbhdng_2 { font-size:12px; }
+.bsspln_sbhdng_3 { font-size:12px; }
+.bsspln_sbhdng_3 img { height:auto; width:85%; }
+
+
+/*23-09-15*/
+.modal-header h4 {font-size:21px; }
+.modal-body { background-size:103px auto; }
+/*Institute_Page_09-12-2015*/
+
+.dp { float:none; width:100%; margin-bottom:10px; }
+.dp img { margin:0 auto; padding:3px; width:97%; }
+.ofice_ins_blk { margin-top:10px; }
+.ofice_ins_blk1 h3 { font-size:19px; }
+.dpname { width:97%; padding-right:5px; }
+
+
+/*----------------------------------- Institute_Page_04-02-2016 ------------------------------------*/
+
+.ofice_ins_blk { float:none; margin:0; padding:0; width:98%; }
+.ofice_ins_blk1 { width:95%; }
+.dp { float:left; margin:4px; padding:0; width:14%; }
+.rtgsect { margin:4px 5px; width:80%; }
+.dpname { width:94%; }
+
+
+
+}
+@media only screen and (min-width : 320px) and (max-width : 479px) {
+.wrapper{width:93%; margin:0 auto; padding:0;}
+.header{width:93%; margin:0 auto; padding:0;}	
+.nav-mobile {display:block;top:-40px;width:28px;height:28px;}
+.nav {width:100%;padding:0;}
+.nav-list {display:none;}
+.nav-item {width:100%;float:none;}
+.nav-item > a {padding:10px;}
+.nav-click {display:block;}
+.nav-mobile-open {border-radius:5px 5px 0 0;-webkit-border-radius:5px 5px 0 0;-moz-border-radius:5px 5px 0 0;}
+.nav-item:hover .nav-submenu {display:none;}
+.nav-submenu {position:static;width:100%;}	
+.header-top .float-left{position:relative;}	
+.header-top .float-right{position:relative;}		
+.header-top .float-right .login{position:absolute; right: 33px; top: 45px;}
+.header-top .float-right .date-time{color:#000; padding:14px 0 0; font-size:11px;}
+.logo{position:absolute; top:57px; padding:0;}
+.main{margin:41px 0 0; float:none;}
+.header-top .float-right a{padding: 7px 5px 6px; font-size:11px;}
+.nav-item a{background:#16D4FF; border-bottom:1px solid #58a5b8; }
+.nav-submenu-item a{padding:10px;}
+.nav-submenu-item a {background:#C3CD00; border-bottom:1px solid #9A337E; color:#FFF;}
+.three-section ul li{width:99%; padding-right:0;}
+.icon img{width:80%;}
+.icon img {width: 40%;}
+.div1000{width:100%}
+.div1000 ul li img{width:55%;}
+.update {float: right; width: 232px;}
+.half-part .box{width:100%; padding:15px 0;}
+.bodypart h1{font-size:26px; padding:10px;}
+.copy-right {font-size: 12px;padding: 22px 0 0;}
+.footer ul { padding: 7px 0 0;text-align: center;}
+#vertical-ticker{height:189px;}
+#vertical-ticker2{height:189px;}
+.contact-left{width:100%}
+.contact-right{width:100%}
+h1.logo img{width:63%;}
+.div1000 h1{font-size:26px;}
+#vertical-ticker2 li{padding:31px 0 0}
+#vertical-ticker li{padding:40px 0 0}
+
+/* 04-08-15 */
+
+.block .slider ul { text-align:center; }
+.block .slider ul li { float:none; margin:20px auto; }
+.bsspln_hdng_1 { font-size:13px; }
+.bsspln_hdng_2 { font-size:13px; }
+.bsspln_hdng_3 { font-size:13px; }
+.bsspln_sbhdng_1 { font-size:11px; }
+.bsspln_sbhdng_2 { font-size:11px; }
+.bsspln_sbhdng_3 { font-size:11px; }
+.bsspln_sbhdng_3 img { height:auto; width:85%; }
+.panel-block { width:88%; }
+
+/*23-09-15*/
+.modal-header h4 {font-size:21px; }
+.modal-body { background-size:103px auto; }
+
+/*Institute_Page_09-12-2015*/
+
+.dp { float:none; width:100%; margin-bottom:10px; }
+.dp img { margin:0 auto; padding:3px; width:97%; }
+.ofice_ins_blk { margin-top:10px; }
+.ofice_ins_blk1 h3 { font-size:19px; }
+.dpname { width:97%; padding-right:5px; }
+
+
+/*----------------------------- 06-02-2016 -----------------------------*/
+
+ul.nav-list li ul {position:relative; }
+ul.nav-list li ul li { padding:0; width:100%; }
+.nav-item > a.active { color:#fff; }
+.nav-item > a.focus { color:#fff; }
+.nav-item > a:hover { padding:14px 11px; }
+/*.nav-item > a:hover:active { color:#fff; } */
+.nav-item > a:hover:focus { color:#fff; }
+
+
+
+
+/*----------------------------------- Institute_Page_04-02-2016 ------------------------------------*/
+
+.ofice_ins_blk { float:none; margin:0; padding:0; width:98%; }
+.dp { float:left; margin:4px; padding:0; width:16%; }
+.rtgsect { margin:4px 5px; width:73%; }
+.dpname { width:94%; }
+.ofice_ins_blk1 { width:93%; margin-top:15px; }
+.ofice_ins_blk1 h5 { float:left; padding:0 0 10px 0; }
+
+
+}
+
+@media only screen and (min-width : 240px) and (max-width : 319px){
+.wrapper{width:93%; margin:0 auto; padding:0;}
+.header{width:93%; margin:0 auto; padding:0;}	
+.nav-mobile {display:block;top:-57px;width:28px;height:28px;}
+.nav {width:100%;padding:0;}
+.nav-list {display:none;}
+.nav-item {width:100%;float:none;}
+.nav-item > a {padding:10px;}
+.nav-click {display:block;}
+.nav-mobile-open {-webkit-border-radius:5px 5px 0 0;-moz-border-radius:5px 5px 0 0; border-radius:5px 5px 0 0;}
+.nav-item:hover .nav-submenu {display:none;}
+.nav-submenu {position:static;width:100%;}	
+.header-top .float-left{position:relative;}	
+.header-top .float-right{position:relative;}		
+.header-top .float-right .login{position:absolute; right: 33px; top: 45px;}
+.header-top .float-right .date-time{color:#000; padding:14px 0 0;}
+.logo{position:absolute; top:51px; padding:0;}
+.main{margin:41px 0 0; float:none;}
+.header-top .float-right a{padding: 7px 5px 6px; font-size:11px;}
+.nav-item a{background:#16D4FF; border-bottom:1px solid #58a5b8; }
+.nav-submenu-item a{padding:10px;}
+.nav-submenu-item a {background:#C3CD00; border-bottom:1px solid #9A337E; color:#FFF;}
+.icon img{width:80%;}
+.icon img {width: 40%;}
+.div1000{width:100%}
+.div1000 ul li img{width:37%;}
+.copy-right {font-size: 12px;padding: 22px 0 0;}
+.footer ul { padding: 7px 0 0;text-align: center;}
+
+/*23-09-15*/
+.modal-header h4 {font-size:21px; }
+.modal-body { background-size:103px auto; }
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

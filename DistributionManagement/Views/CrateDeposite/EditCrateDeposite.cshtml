@@ -1,0 +1,201 @@
+﻿@model DistributionManagement.Models.CrateDeposite
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+
+    int slNo = 0;
+}
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <script src="~/vendors/bootstrap-datepicker.js"></script>
+    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+
+        .ui-autocomplete-loading {
+            background: white url('../../Images/ajax-loader(1).gif') right center no-repeat;
+        }
+    </style>
+
+
+
+    <script type="text/javascript">
+        var $j = jQuery.noConflict();
+        $j(document).ready(function () {
+
+            $('#btnsubmit').on("keydown", function (event) {
+                if (event.which == 9) {
+                    // alert('Click Next button to go to the next Page');
+                    this.focus();
+                    return false;
+                }
+            });
+        });
+
+    </script>
+    <script>
+        $(document).ready(function () {
+            $(".datepicker").datepicker();
+        });
+
+    </script>
+
+
+
+
+
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+
+
+            <!--/span-->
+            <div class="span12" id="content">
+                @using (Html.BeginForm("EditCrateDeposite", "CrateDeposite", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                       Edit Crate Deposite
+                                    </h3>
+                                </div>
+
+                                <div class="pull-right">
+                                    <button type="submit" class="btn btn-success" id="btnsubmit">
+                                        Update
+                                    </button>
+                                </div>
+
+                            </div>
+
+
+                            <div class="block-content collapse in">
+
+                            @Html.HiddenFor(model=>model.Id)
+                             @Html.HiddenFor(model=>model.AreaId)
+                             @Html.HiddenFor(model=>model.DateTime)
+                              @Html.HiddenFor(model=>model.CreatedBy)
+                               @Html.HiddenFor(model=>model.CreatedOn)
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Party
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.DropDownListFor(model => model.PartyId, new SelectList(ViewBag.party, "Id", "Name"), "----Select----", new { @class = "new_putting input-xlarge", @autofocus = "autofocus" })
+                                            @Html.ValidationMessageFor(model => model.PartyId)
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Depo
+                                        </label>
+
+                                        <div class="our_cont controls">
+                                            @Html.DropDownListFor(model => model.DepoId, new SelectList(ViewBag.depo, "Id", "Name"), "----Select----", new { @class = "new_putting input-xlarge", @onchange = "DepoList()", @tabindex = "0" })
+                                            @Html.ValidationMessageFor(model => model.DepoId)
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Date
+                                        </label>
+
+                                        <div class="our_cont controls">
+
+                                            @Html.TextBoxFor(m => m.Date, new { @class = "new_dtptng input-xlarge datepicker", @tabindex = "0" })
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                            <div class="block-content collapse in">
+
+
+                                <div class="span4">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Receipt No
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.TextBoxFor(m => m.ReceiptNo, new { @class = "new_putt input-xlarge", @tabindex = "0" })
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="span4">
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            No Of Crate
+                                        </label>
+                                        <div class="our_cont controls">
+                                            @Html.TextBoxFor(m => m.NoOfCrate, new { @class = "new_putt input-xlarge", @tabindex = "0" })
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</body>

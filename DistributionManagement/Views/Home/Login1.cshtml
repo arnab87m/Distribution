@@ -1,0 +1,128 @@
+﻿@model DistributionManagement.Models.Users_MSTR
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome To Sinha Marketing</title>
+    <link href="~/Images/Sinha-Marketing-Logo.png" rel="shortcut icon" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <!-- Bootstrap -->
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link href="bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet" media="screen">
+    <link href="assets/styles.css" rel="stylesheet" media="screen">
+    <script src="vendors/jquery-1.9.1.min.js"></script>
+    <script src="bootstrap/js/bootstrap.min.js"></script>
+    <script src="js/vendor/modernizr-2.6.2-respond-1.1.0.min.js"></script>
+
+    <style>
+        body {
+            background: url('/Images/cow-milk.jpg') fixed;
+            /*background: url('/Images/chhath-puja759.jpg') fixed;*/
+            background-size: cover;
+            padding: 0;
+            margin: 0;
+        }
+
+        #login .form-signin {
+            background-color: rgba(250, 243, 243, 0.00);
+            border: rgba(250, 243, 243, 0.00);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin: 10px 0;
+            font-family: inherit;
+            font-weight: bold;
+            line-height: 20px;
+            color: #151817;
+            text-rendering: optimizelegibility;
+        }
+    </style>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.forgot').click(function () {
+                $("#myModal").modal('show');
+                $.post("/Home/ForgotPassword", function (data) {
+                    $("#modalresult").html(data);
+                });
+
+
+            });
+
+
+        });
+
+    </script>
+</head>
+
+
+
+
+<body id="login">
+    <div class="container">
+
+        @using (Html.BeginForm("Login", "Home", FormMethod.Post, new { @class = "form-signin" }))
+        {
+            if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+            @Html.ValidationSummary(true)
+            <p class="form-title">
+                <img src="~/Images/sinha.jpg" />
+            </p>
+            @*<h2 class="form-signin-heading">Sinha Marketing</h2>*@
+            @Html.TextBoxFor(m => m.UserName, new { @class = "input-block-level", @placeholder = "User Name" })
+            @Html.PasswordFor(m => m.Password, new { @class = "input-block-level", @placeholder = "Password" })
+
+            <button class="btn btn-inverse" type="submit">Sign in</button>
+
+            <button type="button" class="btn btn-danger forgot">Forgot Password</button>
+
+        }
+
+    </div> <!-- /container -->
+    @*---------------------------------------------------For POP UP----------------------------------------------*@
+    <div class="modal fade ignore" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title" id="myModalLabel" style="font-size:18px">Forgot your password?<small>Enter your mobile number, we will send you a code for password reset.</small></h4>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <div class="alert alert-danger alert-dismissable" id="errordiv1" style="display:none">
+                        <i class="fa fa-ban"></i>
+                        <button class="close" aria-hidden="true" data-dismiss="alert" type="button">×</button>
+                        <b>Error!</b><br />
+                    </div>
+                    <div id="modalresult"></div>
+
+
+
+                </div>
+                @*  <div class="modal-footer">
+
+                      <button class="btn btn-primary btn-lg" data-toggle="modal" data-target="#myModal1">
+                    </div>*@
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+    @*-----------------------------------------------------------------For POP UP----------------------------------------------*@
+
+</body>
+</html>

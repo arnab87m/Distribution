@@ -1,0 +1,280 @@
+﻿@model IEnumerable<DistributionManagement.Models.MilkDemandModelView>
+@using DistributionManagement.Models;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{int slNo = 0;}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Milk Demand List</title>
+
+
+
+ 
+
+    <script src="~/vendors/datatables/js/jquery.dataTables.min.js"></script>
+
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+            <!--/span-->
+            <div class="span12" id="content">
+                <div class="row-fluid">
+                    <!-- block -->
+                    <div class="block">
+                        <div class="navbar navbar-inner block-header">
+                            <div class="muted pull-left">
+                                <h3>Milk Demand <small>List</small></h3>
+                            </div>
+                        </div>
+                        @{
+                            sinhamarketingEntities db = new sinhamarketingEntities();
+                            int areaId = Convert.ToInt32(Session["areaid"]);
+                            int roleId = Convert.ToInt32(Session["RoleId"]);
+                            var access = db.MenuAccessUsers.Where(r => r.AreaId == areaId && r.RoleId == roleId && r.AccessMenuId == "MilkDemand").ToList();
+                            var create = access.Select(s => s.CreatePermission).FirstOrDefault();
+                            var delete = access.Select(s => s.CreatePermission).FirstOrDefault();
+                            var edit = access.Select(s => s.EditPermission).FirstOrDefault();
+
+                            if (Session["Role"] == "Super Admin")
+                            {
+                                <div class="block-content collapse in">
+                                    <div class="span12">
+                                        <div class="table-toolbar">
+                                            <div class="btn-group">
+                                                <a href="@Url.Action("CreateMilkDemand", "MilkDemand")" class="btn btn-success"> <i class="icon-plus icon-white"></i> New Demand</a>
+                                            </div>
+
+                                        </div>
+                                        <div class="table-responsive pgntn">
+                                            <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered"
+                                                   id="example2">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sl No</th>
+                                                        <th>
+                                                            Retailer Code
+                                                        </th>
+                                                        <th>
+                                                            Date
+                                                        </th>
+                                                        <th>
+                                                            Retailer Name
+                                                        </th>
+                                                        <th>
+                                                            Zone
+                                                        </th>
+                                                        @*<th>
+                                                                Opening Balance
+                                                            </th>*@
+                                                        <th>
+                                                            Closing Balance
+                                                        </th>
+                                                        <th>
+                                                            Deposite
+                                                        </th>
+                                                        <th>
+                                                            Trip
+                                                        </th>
+                                                        <th>
+                                                            MR No.
+                                                        </th>
+                                                        <th>
+                                                            Total Order(Rs.)
+                                                        </th>
+
+                                                        <th>
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model)
+                                                    {
+                                                        slNo = slNo + 1;
+                                                        <tr class="odd gradeX">
+                                                            <td>
+                                                                @slNo
+                                                            </td>
+                                                            <td>
+                                                                @item.RetailerCode
+                                                            </td>
+                                                            <td>
+                                                                @item.Date
+                                                            </td>
+                                                            <td>
+                                                                @item.RetailerName
+                                                            </td>
+                                                            <td>
+                                                                @item.Zone
+                                                                @Html.HiddenFor(m => item.Id, new { @class = "Id" })
+                                                            </td>
+                                                            @*<td>
+                                                                    @item.OpeningBalance
+                                                                </td>*@
+                                                            <td>
+                                                                @item.ClosingBalance
+                                                            </td>
+                                                            <td>
+                                                                @item.Deposite
+                                                            </td>
+                                                            <td>
+                                                                @item.TripName
+                                                            </td>
+                                                            <td>
+                                                                @item.MrNo
+                                                            </td>
+                                                            <td>
+                                                                @item.TotalDemand
+                                                            </td>
+
+
+
+                                                            <td>
+                                                                <a href="@Url.Action("EditMilkDemand", "MilkDemand", new { id=item.Id})" class="btn btn-primary"> <i class="icon-pencil icon-white"></i> Edit </a>
+                                                                <a href="@Url.Action("EditMilkDemandNew", "MilkDemand", new { id = item.Id })" class="btn btn-info"> <i class="icon-pencil icon-"></i> Edit New </a>
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                            else
+                            {
+                                <div class="block-content collapse in">
+                                    <div class="span12">
+                                        @if (create == true)
+                                        {
+                                            <div class="table-toolbar">
+                                                <div class="btn-group">
+                                                    <a href="@Url.Action("CreateMilkDemand", "MilkDemand")" class="btn btn-success"> <i class="icon-plus icon-white"></i> New Demand</a>
+                                                </div>
+
+                                            </div>
+                                        }
+                                        <div class="table-responsive pgntn">
+                                            <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered"
+                                                   id="example2">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sl No</th>
+                                                        <th>
+                                                            Retailer Code
+                                                        </th>
+                                                        <th>
+                                                            Date
+                                                        </th>
+                                                        <th>
+                                                            Retailer Name
+                                                        </th>
+                                                        <th>
+                                                            Zone
+                                                        </th>
+                                                        @*<th>
+                                                                Opening Balance
+                                                            </th>*@
+                                                        <th>
+                                                            Closing Balance
+                                                        </th>
+                                                        <th>
+                                                            Deposite
+                                                        </th>
+                                                        <th>
+                                                            Trip
+                                                        </th>
+                                                        <th>
+                                                            MR No.
+                                                        </th>
+                                                        <th>
+                                                            Total Order(Rs.)
+                                                        </th>
+
+                                                        <th>
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model)
+                                                    {
+                                                        slNo = slNo + 1;
+                                                        <tr class="odd gradeX">
+                                                            <td>
+                                                                @slNo
+                                                            </td>
+                                                            <td>
+                                                                @item.RetailerCode
+                                                            </td>
+                                                            <td>
+                                                                @item.Date
+                                                            </td>
+                                                            <td>
+                                                                @item.RetailerName
+                                                            </td>
+                                                            <td>
+                                                                @item.Zone
+                                                                @Html.HiddenFor(m => item.Id, new { @class = "Id" })
+                                                            </td>
+                                                            @*<td>
+                                                                    @item.OpeningBalance
+                                                                </td>*@
+                                                            <td>
+                                                                @item.ClosingBalance
+                                                            </td>
+                                                            <td>
+                                                                @item.Deposite
+                                                            </td>
+                                                            <td>
+                                                                @item.TripName
+                                                            </td>
+                                                            <td>
+                                                                @item.MrNo
+                                                            </td>
+                                                            <td>
+                                                                @item.TotalDemand
+                                                            </td>
+                                                            @if (edit == true)
+                                                            {
+                                                                <td>
+                                                                    <a href="@Url.Action("EditMilkDemand", "MilkDemand", new { id=item.Id})" class="btn btn-primary"> <i class="icon-pencil icon-white"></i> Edit </a>
+                                                                    <a href="@Url.Action("EditMilkDemandNew", "MilkDemand", new { id = item.Id })" class="btn btn-info"> <i class="icon-pencil icon-"></i> Edit New </a>
+
+                                                                </td>
+                                                            }
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            }
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

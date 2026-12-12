@@ -1,0 +1,203 @@
+﻿@model DistributionManagement.Models.RetailerLedgerModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Retailer Ledger";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+<script language="javascript" type="text/javascript">
+    $(document).ready(function () {
+        $("#printorder").hide();
+        $('#btnprint').click(function () {
+
+            //Get the HTML of div
+            var divElements = document.getElementById("printorder").innerHTML;
+
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+              "<html><head><title></title></head><body>" +
+              divElements + "</body>";
+
+            //Print Page
+            window.print();
+
+            //Restore orignal HTML
+            document.body.innerHTML = oldPage;
+        });
+    });
+</script>
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">
+                Retailer Ice Cream Ledger Sheet
+
+                <button type="button" class="btn btn-success pull-right" id="btnprint">Print</button>
+
+            </div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Date</th>
+                            <th> Opening Balance </th>
+                            <th> Ice Cream Amount </th>
+                            <th> Deposit Amount </th>
+                            <th> Closing Amount </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @Html.HiddenFor(m => Model.retailerLedgerList.FirstOrDefault().FromDate, new { @class = "dtFrm" })
+                        @Html.HiddenFor(m => Model.retailerLedgerList.FirstOrDefault().ToDate, new { @class = "dtTo" })
+                        @Html.HiddenFor(m => Model.retailerLedgerList.FirstOrDefault().RetailerId, new { @class = "zonId" })
+
+                        @foreach (var item in Model.retailerLedgerList)
+                        {
+
+                            slNo = slNo + 1;
+                            decimal? open = Model.OpeningBalanceFinal;
+                            <tr>
+                                <td>@slNo</td>
+                                <td>
+                                    @item.Date
+
+                                </td>
+
+                                @if (slNo == 1)
+                                {
+                                    <td>@(Math.Round(Convert.ToDecimal(open), 2))</td>
+                                }
+                                else
+                                {
+                                    <td>@(Math.Round(Convert.ToDecimal(oppo), 2))</td>
+                                }
+                                <td>@(Math.Round(Convert.ToDecimal(item.IceCreamAmount), 2))</td>
+                      
+                                <td>@(Math.Round(Convert.ToDecimal(item.DepositeAmount), 2))</td>
+                                @if (slNo == 1)
+                                {
+                                    <td>@(Math.Round(Convert.ToDecimal((open - item.CalculateBalance)), 2))</td>
+                                    oppo = (open - item.CalculateBalance);
+                                }
+                                else
+                                {
+                                    <td>@(Math.Round(Convert.ToDecimal((oppo - item.CalculateBalance)), 2))</td>
+                                    oppo = (oppo - item.CalculateBalance);
+                                }
+
+                            </tr>
+                        }
+
+                        <tr>
+                            <td colspan="3"><b>Total</b></td>
+                            <td>@Model.retailerLedgerList.Sum(s => s.IceCreamAmount)</td>
+             
+                            <td>@Model.retailerLedgerList.Sum(s => s.DepositeAmount)</td>
+                            <td></td>
+                        </tr>
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+     
+    </div>
+    <!-- /block -->
+</div>
+
+
+<div class="row-fluid" id="printorder">
+    <!-- block -->
+    @*  <div class="block">*@
+
+    <div class="wht_pdng block-content collapse in">
+        <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:16px; font-weight: bold;">@ViewBag.Area</div>
+        <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:16px; font-weight: bold;">Retailer Ledger Sheet</div>
+        <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:16px; font-weight: bold;">Retailer Code : @ViewBag.RetailerCode &nbsp; Retailer Name: @ViewBag.RetailerName</div>
+        <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:16px; font-weight: bold; margin-bottom:10px;">Date From :@ViewBag.dateFrom &nbsp;&nbsp; Date To : @ViewBag.dateTo</div>
+
+        <div class="table-responsive">
+            <table class="alag table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th style="width:15%; text-align:left; background:#29a364; font-family:inherit; font-size:12px; font-weight: bold; color:#fff; padding:1px 10px;">Date</th>
+                        <th style="width:15%; text-align:left; background:#29a364; font-family:inherit; font-size:12px; font-weight: bold; color:#fff; padding:1px 10px;"> Opening Balance </th>
+                        <th style="width:15%; text-align:left; background:#29a364; font-family:inherit; font-size:12px; font-weight: bold; color:#fff; padding:1px 10px;"> Ice Cream Amount </th>
+                        <th style="width:15%; text-align:left; background:#29a364; font-family:inherit; font-size:12px; font-weight: bold; color:#fff; padding:1px 10px;"> Deposit Amount </th>
+                        <th style="width:10%; text-align:left; background:#29a364; font-family:inherit; font-size:12px; font-weight: bold; color:#fff; padding:1px 10px;"> Closing Amount </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+
+                    @{
+                        var slNo1 = 0;
+                    }
+                    @foreach (var item in Model.retailerLedgerList)
+                    {
+
+                        slNo1 = slNo1 + 1;
+                        decimal? open = Model.OpeningBalanceFinal;
+                        <tr>
+
+                            <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;">@item.Date</td>
+                            @if (slNo1 == 1)
+                            {
+                                <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;">@open</td>
+                            }
+                            else
+                            {
+                                <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;">@oppo</td>
+                            }
+                            <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;">@(Math.Round(Convert.ToDecimal(item.IceCreamAmount)))</td>
+                            <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;">@(Math.Round(Convert.ToDecimal(item.DepositeAmount)))</td>
+                            @if (slNo1 == 1)
+                            {
+                                <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;">@(open - item.CalculateBalance)</td>
+                                oppo = (open - item.CalculateBalance);
+                            }
+                            else
+                            {
+                                <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;">@(oppo - item.CalculateBalance) </td>
+                                oppo = (oppo - item.CalculateBalance);
+                            }
+
+                        </tr>
+                    }
+
+                    <tr>
+                        <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;" colspan="2"><b>Total</b></td>
+                        <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;">@Model.retailerLedgerList.Sum(s => s.IceCreamAmount)</td>
+                        <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;">@Model.retailerLedgerList.Sum(s => s.DepositeAmount)</td>
+                        <td style="text-align:left; font-family:inherit; font-size:11px; font-weight: bold; color:#000; padding:1px 10px; border:1px solid #000;"></td>
+                    </tr>
+
+
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @* </div>*@
+    <!-- /block -->
+</div>

@@ -1,0 +1,257 @@
+﻿@model DistributionManagement.Models.DailyMilkDemandReportModelView
+
+@{
+    Layout = null;
+}
+
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Sales Invoice";
+    var todaydate = DateTime.Today.ToString("dd/MM/yyyy");
+    var areaId = Convert.ToInt32(Session["areaid"]);
+
+    // Company company = ViewBag.company;
+
+}
+@*<link href="../../css/Invoice.css" rel="stylesheet" type="text/css" />*@  @* invoice new css*@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Untitled Document</title>
+
+</head>
+
+<body>
+    <div class="row-fluid" id="print1">
+        <table width="100%" border="1" cellspacing="0" cellpadding="0" class="invoice">
+            <tr>
+                @*<td colspan="6">
+                        <img src="~/images/sinha-marketing-logo.png" />
+                        <h4><b>sinha marketing</b></h4>
+                        <b>@ViewBag.areaname</b>
+                        <br /><b>@ViewBag.zonename </b>
+
+                    </td>*@
+                <td colspan="6">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td width="100px">
+                                <img src="~/images/sinha-marketing-logo.png" />
+                            </td>
+                            <td>
+                                <h4 style="margin:5px 0 0 0;"><b>@ViewBag.zonename </b></h4>
+                                <b> @ViewBag.ZoneAddress</b>
+                                <br /><b><strong>GSTIN NO :</strong> @ViewBag.ZoneTin </b>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="6" align="center"><h2>Invoice</h2></td>
+            </tr>
+            <tr>
+                <td colspan="2" width="30%">
+                    <p>
+                        <strong>Customer Code :@ViewBag.custCode</strong>
+                        <br /> <strong>Customer Name :@ViewBag.customerName</strong>
+                        <br /><strong>Address :@ViewBag.address</strong>
+                        <br /><strong>Contact No. :@ViewBag.mobileNo</strong>
+
+                    </p>
+                </td>
+                <td colspan="4" width="70%" class="date">
+                    <p>
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td width="45%" style="padding:0px 15px;"><strong>GSTIN No. </strong> :&nbsp;@ViewBag.TinNo</td>
+                            </tr>
+                            @if (areaId == 1)
+                            {
+                                <tr>
+                                    <td width="45%" style="padding:0px 15px;"><strong>Invoice No. </strong> :&nbsp;MAD-@Model.InvoiceNo</td>
+                                </tr>
+                            }
+                            else if (areaId == 3)
+                            {
+                                <tr>
+                                    <td width="45%" style="padding:0px 15px;"><strong>Invoice No. </strong> :&nbsp;MU-@Model.InvoiceNo</td>
+                                </tr>
+                            }
+
+                            else if (areaId == 2)
+                            {
+                                <tr>
+                                    <td width="45%" style="padding:0px 15px;"><strong>Invoice No. </strong> :&nbsp;JAD-@Model.InvoiceNo</td>
+                                </tr>
+                            }
+
+                            else if (areaId == 7)
+                            {
+                                <tr>
+                                    <td width="45%" style="padding:0px 15px;"><strong>Invoice No. </strong> :&nbsp;SAR-@Model.InvoiceNo</td>
+                                </tr>
+                            }
+
+
+                            else if (areaId == 5)
+                            {
+                                <tr>
+                                    <td width="45%" style="padding:0px 15px;"><strong>Invoice No. </strong> :&nbsp;DUM-@Model.InvoiceNo</td>
+                                </tr>
+                            }
+
+
+                            <tr>
+                                <td width="45%" style="padding:0px 15px;"><strong>Challan No.</strong> :&nbsp;@Model.MrNo</td>
+                            </tr>
+                            <tr>
+
+                                <td width="45%" style="padding:0px 15px;"><strong>Invoice Date</strong> :&nbsp; @Model.MilkDemandDate</td>
+                            </tr>
+                            @*<tr>
+            <td width="45%" style="padding:0px 15px;"><strong>Through</strong> :&nbsp;@Model.DespatchThrough</td>
+            <td width="45%" style="padding:0px 15px;"><strong>Destination</strong> :&nbsp;@Model.DespatchDestination</td>
+        </tr>
+        <tr>
+            <td width="45%" style="padding:0px 15px;"><strong>Despatch No.</strong> :&nbsp;@Model.DespatchNo</td>
+            <td width="45%" style="padding:0px 15px;"><strong>Dated</strong> :&nbsp; @String.Format("{0:dd/MM/yyyy}", @Model.DespatchDate)</td>
+        </tr>
+        <tr>
+            <td width="45%" colspan="2" style="padding:0px 15px;"><strong>Payment Terms</strong> :&nbsp;@ViewBag.PaymentTerm</td>
+
+        </tr>*@
+                        </table>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                @*<th align="center" width="15%" >Item Name</th>*@
+                <th align="center" width="35%">Particulars</th>
+                <th align="center" width="10%">HSN Code</th>
+                <th align="center" width="10%">Quantity</th>
+                <th align="center" width="5%">Unit</th>
+                <th align="center" width="10%">Unit Price</th>
+                <th align="center" width="25%">Amount</th>
+            </tr>
+            @foreach (var item in Model.milkDemandList)
+            {
+                <tr>
+                    <td>
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td align="left" style="padding:10px;">@item.MilkType</td>
+                                <td align="right" style="padding:10px;">&nbsp;</td>
+                            </tr>
+                        </table>
+                    </td>
+
+                    <td>
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td align="left" style="padding:10px;">@item.Hsn_Code</td>
+                                <td align="right" style="padding:10px;">&nbsp;</td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td>
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td align="right" style="padding:10px;">@item.MorningDemand</td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td>
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td align="right" style="padding:10px;">Ltr.</td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td>
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td align="right" style="padding:10px;">@item.UnitPrice</td>
+                            </tr>
+
+                        </table>
+                    </td>
+
+
+
+
+                    <td>
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td align="right" style="padding:10px;">  @Math.Ceiling(Convert.ToDouble(item.DemandAmount))</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            }
+
+            <tr class="total">
+                <td colspan="5" style="padding:10px;"><strong>Grand Total</strong></td>
+                <td align="right" style="padding:10px;"><strong>@Math.Ceiling(Convert.ToDouble(Model.TotalMildAmount)) </strong> </td>
+            </tr>
+
+
+
+            <tr class="total">
+                <td colspan="6" style="padding:10px;"><strong><span>Rupees</span>: @ViewBag.BCTotalAmount Only</strong></td>
+            </tr>
+            <tr>
+                <td width="50%" colspan="10">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td align="left" style="padding:5px 10px;"><strong>Terms & Conditions:</strong></td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="padding:5px 10px;">1. Our responsibility ceases as soon as the goods are delivered from our premises</td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="padding:5px 10px;">2. Goods once sold will not be taken back.</td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="padding:5px 10px;">3. All dispute subject to Sitamarhi (Bihar) Juridiction</td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="padding:5px 10px;">4. We declare that this invoice shows the actual price of the goods describe and that all particular are true & correct.</td>
+                        </tr>
+
+                    </table>
+                </td>
+            </tr>
+
+            <tr>
+                <td width="50%" colspan="10">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr style="height:100px">
+                            <td rowspan="2" colspan="2" align="left" style="padding:5px 10px;"><strong>Received By</strong></td>
+                            <td rowspan="2" colspan="2" align="right" style="padding:5px 10px;"><strong>Delivered By</strong></td>
+                            <td rowspan="2" colspan="6" align="right" style="padding:5px 10px;"><strong>Authorised Signatory</strong></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        @*<div class="clr"></div>
+            <div class="ads">
+                <ul>
+                @foreach (string item in ViewBag.Logo)
+                {
+                    var logoimage = "/productimg/" + @item;
+                    <li><img src='@logoimage' alt="ads"/></li>
+
+                }
+
+                </ul>
+            </div>*@
+    </div>
+
+</body>
+</html>

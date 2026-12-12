@@ -1,0 +1,273 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+
+    int slNo = 0;
+}
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <script src="~/vendors/bootstrap-datepicker.js"></script>
+    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
+
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+
+        .ui-autocomplete-loading {
+            background: white url('../../Images/ajax-loader(1).gif') right center no-repeat;
+        }
+    </style>
+    <script>
+        $(document).ready(function () {
+            $(".datepicker").datepicker();
+        });
+
+    </script>
+    <script type="text/javascript">
+        var $j = jQuery.noConflict();
+
+        $j(document).ready(function () {
+
+            $j("#TripName").autocomplete({
+                source: function (request, response) {
+                    $j.ajax({
+                        url: '/MilkDemand/getTrip',
+                        data: { query: request.term },
+                        dataType: 'json',
+                        type: 'POST',
+                        success: function (data) {
+                            response($.map(data, function (item) {
+
+                                return {
+                                    // value: item.Id,
+                                    label: item.Trip
+                                }
+                            }));
+                        }
+                    })
+                },
+                select: function (event, ui) {
+
+                    if (ui.item == null || ui.item == undefined) {
+                        $j('#TripName').val('');
+                    }
+                    else {
+
+                        $j.get('/MilkDemand/chkTripDetails', { 'query': ui.item.label }, function (data, status) {
+                            if (data == '') {
+                                $('#TripName').val('');
+
+                            }
+                            else {
+                                $j('#Trip').val(data.Id);
+                                $j('#TripName').val(data.TripCode);
+
+                            }
+                        });
+                    }
+                },
+
+                minLength: 1
+            });
+        $j('#btnshow').click(function () {
+            $j("#please-wait").show();
+            var fromdate = $j("#Date").val();
+            var Trip = $j("#Trip").val();
+
+            if (Trip == "")
+            {
+                Trip = 100;
+            }
+
+            if (fromdate == "") {
+                messageBox1("Please Provide A valid Date")
+                return false;
+            }
+
+            //if (todate == "") {
+            //    messageBox1("To Month Can Not Be Left Blank")
+            //    return false;
+            //}
+
+            //if (year == "") {
+            //    messageBox1("Year Can Not Be Left Blank")
+            //    return false;
+            //}
+
+
+            //if ((Date.parse(fromdate)) > (Date.parse(todate))) {
+            //    messageBox1("From Date cannot be greater than To Date")
+            //    return false;
+            //}
+
+            $j.post("/DemandReport/DailyProdctDemandDetails", { date: fromdate, tripId: Trip }, function (data) {
+                $j("#CustomerDetails").css("display", "block");
+                $j("#CustomerDetails").html(data);
+                $j("#btnshow").show();
+                $j("#please-wait").hide();
+            });
+
+           // window.location.href = "/DemandReport/DailyMilkDemandDetails?date=" + fromdate + "&&shift=" + Shift;
+
+            $j("#pdf").show();
+            $j("#excel").show();
+        });
+
+        $j('#btnPDF').click(function () {
+            var fromdate = $j("#Date").val();
+            var Trip = $j("#Trip").val();
+            if (fromdate == "") {
+                messageBox1("Please Provide A valid Date")
+                return false;
+            }
+            if (Trip == "")
+            {
+                Trip = 100;
+            }
+            window.location.href = "/DemandReport/ProductDemand_PDFLink?date=" + fromdate + "&&tripId=" + Trip;
+        });
+
+     
+        function messageBox1(str) {
+            $j("<div>" + str + "</div>").dialog({
+                resizable: false,
+                autoOpen: true,
+                hide: "puff",
+                show: "slide",
+                height: 150,
+                position: {
+                    my: "center",
+                    at: "center"
+                },
+                title: "Message...",
+                buttons: {
+                    OK: function () { $j(this).dialog("close"); }
+                }
+
+            });
+        }
+
+
+    });
+    </script>
+
+  
+
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Success!</strong> @ViewBag.Message
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-error">
+                    <button class="close" data-dismiss="alert">&times;</button>
+                    <strong>Error!</strong> @ViewBag.Error
+                </div>
+            }
+
+
+            <!--/span-->
+            <div class="span12" id="content">
+                @using (Html.BeginForm())
+                {
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                        Daily Product Demand Report
+                                    </h3>
+                                </div>
+                            </div>
+
+
+                            <div class="block-content collapse in">
+
+
+
+                                <div class="span4 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                            Date
+                                        </label>
+                                        <div class="our_cont controls">
+                                            <input type="text" class="input-xlarge datepicker" id="Date" readonly="readonly" />
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="span4 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label" for="focusedInput">
+                                           Trip
+                                        </label>
+
+                                        <div class="our_cont controls">
+                                            <input type="text" class="input-xlarge" id="TripName" />
+                                            <input type="hidden" class="input-xlarge" id="Trip" />
+                                         
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="span4 form-horizontal">
+
+                                    <div class="ohcontrl control-group">
+                                        <div class="our_cont controls">
+                                            <button type="button" class="btn btn-success" id="btnshow">Show</button>
+
+                                            <button type="button" class="btn btn-success" id="btnPDF">PDF</button>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+
+                            </div>
+                        </div>
+
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+        <div id="CustomerDetails">
+        </div>
+        <div id="please-wait" class="please-wait" style="display: none;">
+            <div class="modal"></div>
+            <div class="spinner">
+                <img src="~/Images/220.GIF" />
+                <br />Loading...
+            </div>
+        </div>
+    </div>
+
+</body>

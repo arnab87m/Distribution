@@ -1,0 +1,292 @@
+﻿@model DistributionManagement.Models.ProductDistributionModelView
+
+@{
+    Layout = null;
+}
+
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Sales Invoice";
+    var todaydate = DateTime.Today.ToString("dd/MM/yyyy");
+}
+<style>
+    .breakhere {
+        page-break-after: always;
+    }
+
+    tr {
+        page-break-inside: avoid;
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        $j('#btnGst_not').click(function () {
+
+            //Get the HTML of div
+            var divElements = document.getElementById("Print2").innerHTML;
+
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+              "<html><head><title></title></head><body>" +
+              divElements + "</body>";
+            window.location.href = "/Invoice/InvoiceSearch";
+            //Print Page
+            window.print();
+
+            //Restore orignal HTML
+            //document.body.innerHTML = oldPage;
+
+            // $("#print1").show();
+        });
+
+        $j('#btnPDFGst').click(function () {
+
+            //Get the HTML of div
+            var divElements = document.getElementById("Print1").innerHTML;
+
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+              "<html><head><title></title></head><body>" +
+              divElements + "</body>";
+            window.location.href = "/Invoice/InvoiceSearch";
+            //Print Page
+            window.print();
+
+            //Restore orignal HTML
+            // document.body.innerHTML = oldPage;
+
+            // $("#print1").show();
+        });
+
+    });
+</script>
+
+<link href="../../css/Invoice.css" rel="stylesheet" type="text/css" />
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Untitled Document</title>
+
+</head>
+
+<body>
+    <div class="container">
+        <div class="pull-right">
+            <button type="button" class="btn btn-success" id="btnPDFGst">Print Invoice with GST</button>
+        </div>
+
+        <div class="row-fluid" style="float:none" id="Print1">
+
+            <table width="100%" border="1" cellspacing="0" cellpadding="0" class="invoice">
+                <tr>
+                    <td colspan="10">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td width="100px">
+                                    <img src="~/images/sinha-marketing-logo.png" />
+                                </td>
+                                <td>
+                                    <h4 style="margin:5px 0 0 0;"><b>@ViewBag.zonename </b></h4>
+                                    <b> @ViewBag.ZoneAddress</b>
+                                    <br /><b><strong>GSTIN NO :</strong> @ViewBag.ZoneTin </b>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="10" align="center"><h2>Invoice</h2></td>
+                </tr>
+
+                <tr>
+                    <td style="padding:5Px" colspan="5" width="30%">
+                        <p>
+                            <strong>Customer Code :@ViewBag.custCode</strong>
+                            <br /> <strong>Customer Name :@ViewBag.customerName</strong>
+                            <br /><strong>Address :@ViewBag.address</strong>
+                            <br /><strong>Contact No. :@ViewBag.mobileNo</strong>
+                        </p>
+                    </td>
+                    <td style="padding:5Px" colspan="5" width="70%" class="date">
+                        <p>
+                            <strong>GSTIN No. </strong> :&nbsp;@ViewBag.TinNo
+                            <br /><strong>Invoice No. </strong> :&nbsp;PG/@ViewBag.invoice
+                            <br /><strong>Challan No.</strong> :&nbsp;@Model.MrNo
+                            <br /><strong>Invoice Date</strong> :&nbsp; @Model.DemandDate
+
+                        </p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th rowspan="2" align="center" width="35%">Description Of Goods</th>
+                    <th rowspan="2" align="center" width="5%">HSN Code</th>
+                    <th rowspan="2" align="center" width="5%">Quantity</th>
+                    <th rowspan="2" align="center" width="5%">Unit</th>
+                    <th rowspan="2" align="center" width="5%">Unit Price</th>
+                    <th rowspan="2" align="center" width="15%">Taxable Value</th>
+                    <th colspan="2" align="center" width="20%">CGST</th>
+                    <th colspan="2" align="center" width="20%">SGST</th>
+                </tr>
+
+                <tr>
+                    <td align="center" width="10%">Rate</td>
+                    <td align="center" width="10%">Amount</td>
+                    <td align="center" width="10%">Rate</td>
+                    <td align="center" width="10%">Amount</td>
+                </tr>
+
+                @foreach (var item in Model.productDistributionList_GST)
+                {
+                    <tr>
+                        <td>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="left" style="padding:10px;">@(item.ProductName + " " + item.PackSize + " " + item.PackUnit) </td>
+                                    <td align="right" style="padding:10px;">&nbsp;</td>
+                                </tr>
+                            </table>
+                        </td>
+
+                        <td>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="right" style="padding:10px;">@item.Hsn_Code</td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="right" style="padding:10px;">@item.Quantity</td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="right" style="padding:10px;">KG</td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="right" style="padding:10px;">@item.UnitPrice</td>
+                                </tr>
+
+                            </table>
+                        </td>
+
+                        <td>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="right" style="padding:10px;">@item.Amount</td>
+                                </tr>
+                            </table>
+                        </td>
+
+                        <td>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="right" style="padding:10px;">@(item.VatPercentage / 2)</td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="right" style="padding:10px;">@(item.VatAmount / 2)</td>
+                                </tr>
+                            </table>
+                        </td>
+
+                        <td>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="right" style="padding:10px;">@(item.VatPercentage / 2)</td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="right" style="padding:10px;">@(item.VatAmount / 2)</td>
+                                </tr>
+                            </table>
+                        </td>
+
+                    </tr>
+                }
+
+
+
+                <tr class="total">
+                    <td colspan="5" style="padding:10px;"><strong> Total</strong></td>
+                    <td align="right" style="padding:10px;"><strong>@Model.productDistributionList_GST.Sum(s => s.Amount) </strong> </td>
+                    <td align="right" style="padding:10px;"><strong> </strong> </td>
+                    <td align="right" style="padding:10px;"><strong>@(Model.productDistributionList_GST.Sum(s => s.VatAmount) / 2) </strong> </td>
+                    <td align="right" style="padding:10px;"><strong> </strong> </td>
+                    <td align="right" style="padding:10px;"><strong>@(Model.productDistributionList_GST.Sum(s => s.VatAmount) / 2) </strong> </td>
+                </tr>
+
+                <tr>
+                    <td colspan="5" style="padding:10px;"><strong><span>Rupees</span>:<span class="pull-right"> @ViewBag.BCTotalAmount_GST Only</span></strong></td>
+                    <td colspan="5" style="padding:10px;"><strong><span>Invoice Total</span> :<span class="pull-right"> @Model.productDistributionList_GST.Sum(s => s.TotalAmountRow)</span></strong></td>
+                </tr>
+
+                <tr>
+                    <td width="50%" colspan="10">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td align="left" style="padding:5px 10px;"><strong>Terms & Conditions:</strong></td>
+                            </tr>
+                            <tr>
+                                <td align="left" style="padding:5px 10px;">1. Our responsibility ceases as soon as the goods are delivered from our premises</td>
+                            </tr>
+                            <tr>
+                                <td align="left" style="padding:5px 10px;">2. Goods once sold will not be taken back.</td>
+                            </tr>
+                            <tr>
+                                <td align="left" style="padding:5px 10px;">3. All dispute subject to Sitamarhi (Bihar) Juridiction</td>
+                            </tr>
+                            <tr>
+                                <td align="left" style="padding:5px 10px;">4. We declare that this invoice shows the actual price of the goods describe and that all particular are true & correct.</td>
+                            </tr>
+
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td width="50%" colspan="10">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr style="height:100px">
+                                <td rowspan="2" colspan="2" align="left" style="padding:5px 10px;"><strong>Received By</strong></td>
+                                <td rowspan="2" colspan="2" align="right" style="padding:5px 10px;"><strong>Delivered By</strong></td>
+                                <td rowspan="2" colspan="6" align="right" style="padding:5px 10px;"><strong>Authorised Signatory</strong></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+      
+
+    </div>
+
+</body>
+</html>

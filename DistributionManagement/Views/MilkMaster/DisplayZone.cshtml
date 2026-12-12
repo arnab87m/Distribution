@@ -1,0 +1,124 @@
+﻿@model DistributionManagement.Models.Zone_MSTR
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forms</title>
+    <!-- Bootstrap -->
+
+    <style>
+        .field-validation-error {
+            color: red;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row-fluid">
+            <!--/span-->
+            <div class="span12" id="content">
+                @using (Html.BeginForm("DisplayZone", "MilkMaster", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                <!-- morris stacked chart -->
+                    <div class="row-fluid">
+                        <!-- block -->
+                        <div class="block">
+                            <div class="navbar navbar-inner block-header">
+                                <div class="muted pull-left">
+                                    <h3>
+                                         Zone
+                                    </h3>
+                                </div>
+
+                            </div>
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Zone Code
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.ZoneCode, new { @class = "input-xlarge",@readonly="readonly" })
+                                      
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Zone
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.Zone, new { @class = "input-xlarge", @readonly = "readonly" })
+                                        
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Tin No
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.TinNo, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Area Of Operation
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.Area, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="block-content collapse in">
+                                <div class="span6">
+
+                                    <div class="control-group">
+                                        <label class="control-label" for="focusedInput">
+                                            Crate Capacity Of Milk
+                                        </label>
+                                        <div class="controls">
+                                            @Html.TextBoxFor(m => m.CrateCapacity, new { @class = "input-xlarge", @readonly = "readonly" })
+
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+                             
+
+                            </div>
+                        </div>
+                        <!-- /block -->
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</body>
+</html>

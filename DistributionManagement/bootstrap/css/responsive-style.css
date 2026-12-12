@@ -1,0 +1,303 @@
+﻿@charset "utf-8";
+/* CSS Document */
+
+
+
+.frmblo.form-actions {
+    background: #fff;
+    border: none;
+    padding: 0 0 0 45%;
+    margin: 0;
+}
+
+.frmo1.controls input {
+    width: 88%;
+}
+
+.frmo1.controls textarea {
+    width: 88%;
+}
+
+.frmo1.controls select {
+    width: 88%;
+}
+
+
+@media only screen and (width : 1024px) {
+    .middle_nav ul li a {
+        font-size: 15px;
+    }
+
+    .middle_nav ul li {
+        margin: 0 0.4%;
+    }
+
+    a.left_logo {
+        font-size: 18px;
+        padding: 8px 0;
+    }
+}
+
+@media only screen and (min-width : 768px) and (max-width : 1023px) {
+
+    .frmo {
+        width: 75px !important;
+    }
+
+    .frmo1.controls {
+        margin-left: 99px !important;
+    }
+
+    .frmblo.form-actions {
+        padding: 0 0 0 28% !important;
+        margin: 0;
+    }
+
+    .frmo1.controls input {
+        width: 93%;
+    }
+
+    .frmo1.controls textarea {
+        width: 93%;
+    }
+
+    .frmo1.controls select {
+        width: 97%;
+    }
+
+    /* 09-09-15 */
+    .mdl_tbl {
+        width: 90%;
+    }
+
+    .form-horizontal.control-label {
+        width: 126px;
+    }
+
+    .form-horizontal .controls {
+        margin-left: 170px;
+    }
+
+    .input-xlarge {
+        width: 150px;
+    }
+
+    .new_blbl.control-label {
+        width: 110px;
+        font-size: 13px;
+    }
+
+    .new_putt.input-xlarge {
+        width: 87%;
+    }
+
+    .new_putting.input-xlarge {
+        width: 99%;
+    }
+
+    .new_dtptng.input-xlarge {
+        width: 86%;
+    }
+
+    .our_cont.controls {
+        margin-left: 116px;
+    }
+
+    .ohcontrl.control-group {
+        margin-bottom: 5px;
+    }
+
+    .js #menu {
+        display: none;
+    }
+
+    .js .slicknav_menu {
+        display: block;
+    }
+
+    a.left_logo {
+        text-align: center;
+        width: 100%;
+        float: none;
+        display: block;
+    }
+
+    .js .slicknav_menu ul li a i.caret {
+        display: none;
+    }
+
+    .right_d_down {
+        float: none;
+        width: 100%;
+    }
+
+    .d_down_inner {
+        float: left;
+    }
+
+    ul.dropdownmenu {
+        left: 0;
+    }
+
+    .hdng_txt {
+        font-size: 42px;
+    }
+}
+
+@media only screen and (min-width : 481px) and (max-width : 767px) {
+
+    /* 09-09-15 */
+    .mdl_tbl {
+        margin: 0 auto;
+        width: 93%;
+    }
+
+    .new_putt.input-xlarge {
+        width: 80%;
+    }
+
+    .new_putting.input-xlarge {
+        width: 80%;
+    }
+
+    .new_dtptng.input-xlarge {
+        width: 80%;
+    }
+
+    .ohcontrl.control-group {
+        margin-bottom: 5px;
+    }
+
+    .js #menu {
+        display: none;
+    }
+
+    .js .slicknav_menu {
+        display: block;
+    }
+
+        .js .slicknav_menu ul li a i.caret {
+            display: none;
+        }
+
+    a.left_logo {
+        text-align: center;
+        width: 100%;
+        float: none;
+        display: block;
+    }
+
+    .js .slicknav_menu ul li a i.caret {
+        display: none;
+    }
+
+    .right_d_down {
+        float: none;
+        width: 100%;
+    }
+
+    .d_down_inner {
+        float: left;
+    }
+
+    ul.dropdownmenu {
+        left: 0;
+    }
+}
+
+@media only screen and (min-width : 50px) and (max-width : 480px) {
+
+    .frmo1.controls input {
+        width: 93%;
+    }
+
+    .frmo1.controls textarea {
+        width: 93%;
+    }
+
+    .frmo1.controls select {
+        width: 97%;
+    }
+
+    .frmblo.form-actions {
+        padding-left: 0%;
+    }
+
+    .fmbtt.btn.btn-success {
+        margin-right: 15px;
+    }
+
+    /* 09-09-15 */
+    .mdl_tbl {
+        margin: 0 auto;
+        width: 93%;
+    }
+
+    .table-responsive.pgntn .dataTables_paginate.paging_bootstrap.pagination {
+        float: left;
+        margin: 10px 0;
+    }
+
+    .new_putt.input-xlarge {
+        width: 100%;
+    }
+
+    .new_putting.input-xlarge {
+        width: 100%;
+    }
+
+    .new_dtptng.input-xlarge {
+        width: 100%;
+    }
+
+    .ohcontrl.control-group {
+        margin-bottom: 5px;
+    }
+
+    .hdng_txt {
+        font-size: 33px;
+        line-height: 50px;
+    }
+
+    .js #menu {
+        display: none;
+    }
+
+    .js .slicknav_menu {
+        display: block;
+    }
+
+        .js .slicknav_menu ul li a i.caret {
+            display: none;
+        }
+
+    a.left_logo {
+        text-align: center;
+        width: 100%;
+        float: none;
+        display: block;
+    }
+
+    .js .slicknav_menu ul li a i.caret {
+        display: none;
+    }
+
+    .right_d_down {
+        float: none;
+        width: 100%;
+    }
+
+    .d_down_inner {
+        float: left;
+    }
+
+    ul.dropdownmenu {
+        left: 0;
+    }
+
+    /*01-01-2015*/
+
+
+  
+
+}

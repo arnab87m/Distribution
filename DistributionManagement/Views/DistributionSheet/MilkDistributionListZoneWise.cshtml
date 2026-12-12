@@ -1,0 +1,486 @@
+﻿@model DistributionManagement.Models.MilkDistributionSheetModelView
+@using DistributionManagement.Models
+@{
+    ViewBag.Title = "Milk Distribution Sheet";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    int count = 0;
+}
+
+<link href="~/bootstrap/css/responsive-style.css" rel="stylesheet" />
+<link href="~/bootstrap/css/mob_logn.css" rel="stylesheet" />
+
+
+
+<style type="text/css">
+    body {
+        font-family: Arial;
+        font-size: 10pt;
+    }
+
+    table {
+        border: 1px solid #ccc;
+        border-collapse: collapse;
+    }
+
+        table th {
+            background-color: #468847;
+            color: #fff;
+            font-weight: normal;
+            padding: 10px 0;
+        }
+
+        table th, table td {
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+
+            .tblr table th, table td input, textarea, .uneditable-input {
+                width: 62px;
+            }
+
+    .tblr {
+        overflow-y: auto;
+        overflow-x: inherit;
+    }
+</style>
+
+@*<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>*@
+<script src="~/bootstrap/js/ScrollableTablePlugin_1.0_min.js"></script>
+
+<script language="javascript" type="text/javascript">
+
+    var $j = jQuery.noConflict();
+    $j(document).ready(function () {
+        $j("#print1").hide();
+        $j('#btnPDF1').click(function () {
+          
+            //Get the HTML of div
+            var divElements = document.getElementById("print1").innerHTML;
+
+            //Get the HTML of whole page
+            var oldPage = document.body.innerHTML;
+
+            //Reset the page's HTML with div's HTML only
+            document.body.innerHTML =
+                "<html><head><title></title></head><body>" +
+                divElements + "</body>";
+       
+            //Print Page
+            window.print();
+            window.location.href = "/DistributionSheet/MilkDistributionSheet";
+            //Restore orignal HTML
+            //document.body.innerHTML = oldPage;
+
+            // $("#print1").show();
+
+        });
+
+      
+    });
+</script>
+
+
+@*<script type="text/javascript">
+        var $j = jQuery.noConflict();
+        $j(document).ready(function () {
+
+            $j('#Table1').Scrollable({
+                ScrollHeight: 500
+
+            });
+        });
+    </script>*@
+
+<script type="text/javascript">
+        var $j = jQuery.noConflict();
+        $j(document).ready(function () {
+            $j("#example1").on('click', '.del', function () {
+                var comptd = $j(this).closest('td');
+                var comptr = comptd.closest('tr');
+                var id = comptr.find('.demId1').val();
+                window.location.href = "/DistributionSheet/DeleteMilkDemand?demId=" + id; //+ "&&Id=" + id;
+            });
+        });
+    </script>
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">
+                Milk Distribution Sheet
+                <br /><br />
+
+                <div class="topdiv">
+                    <br />
+                    <div class="wrapper">
+                        @*
+                            @if(Eikon.Models.General.SessionBag.Current.company==null)
+                             {
+                                      <div class=" topdivtext"><span>You are currently using the Demo of Eikon. Choose your price when you're ready to pay.</span>
+                                     <div class="pay-button"><a href="@Url.Action("CreateCompany","Account")"><img src="../../Images/add_organisation_btn.png"  width="96" height="22" alt="Add Organization" /></a></div><span>Have any questions?</span></div>
+                            }
+
+                            else{
+                              <div class=" topdivtext"><span>You are currently using the free trial. Choose your price when you're ready to pay.</span>
+                                     <div class="pay-button"><a href="#"><img src="~/Images/pay-button.png" width="96" height="22" alt="pay" /></a></div><span>Have any questions?</span></div>
+                            }
+                        *@
+                        <link href="../../Content/translateelement.css" rel="stylesheet" type="text/css" />
+                        <meta name="google-translate-customization" content="cf256858a07cdd1a-47c849e41d91ff95-g0b331fbce6d2e379-1b">
+                        </meta>
+                        <div id="google_translate_element" style="background: #fbdbbd;">
+                        </div>
+                        <script type="text/javascript">
+                            function googleTranslateElementInit() {
+                                new google.translate.TranslateElement({ pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+                            }
+                        </script>
+                        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-success" id="btnPDF1">Print</button>
+
+            </div>
+
+            <div class="header" style="text-align:center"><h4>List of Blaklisted Retailer</h4></div>
+            <table id="example1" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Retailer Code</th>
+                        <th>Retailer Name</th>
+                        <th>Retailer Address</th>
+                        <th>Total Demand</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.milkDistributionList.Where(r => r.IsBlack == true).GroupBy(g => g.RetailerId))
+                    {
+
+
+                        <tr>
+                            <td>
+                                @item.FirstOrDefault().RetailerCode
+                        </td>
+
+                        <td align="center">
+                            @item.FirstOrDefault().RetailerName
+                        </td>
+                        <td> @Html.DisplayFor(modelItem => item.FirstOrDefault().RetailerAddress)</td>
+                        <td>
+                            @item.Sum(s => s.Quantity)
+                            @*@Html.HiddenFor(modelItem => item.FirstOrDefault().DemandId, new { @class = "demId" })*@
+                            @{ var idvalue = item.FirstOrDefault().DemandId;}
+                            <input type="hidden" class="demId1" value="@idvalue" />
+                        </td>
+                        <td>  <button type="button" class="btn btn-success del">Delete Demand</button></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+
+            <div class="table-responsive" id="print">
+                <table class="alag table table-bordered">
+
+                    @*class="alag table table-bordered"*@
+
+
+                    <thead>
+                        <tr>
+
+                            <th width="5%">Code</th>
+                            <th width="15%">Address</th>
+                            @{var List = Model.milkDistributionList.OrderBy(o => o.MilkTypeId).GroupBy(g => g.MilkType);
+
+                            }
+                            @foreach (var item in List)
+                            {
+                                count++;
+                                <th width="10%">
+                                    @item.Key
+                                </th>
+                            }
+
+                            <th width="5%">Crate</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (MilkDistributionList zon in ViewBag.Zone)
+                        {
+                            <tr>
+                                <td colspan='@count+3'> Zone: @zon.Zone</td>
+                            </tr>
+                            foreach (MilkDistributionList zone in ViewBag.ZRT)
+                            {
+                                slNo = slNo + 1;
+
+                                <tr>
+
+                                    @{var zonewise = Model.milkDistributionList.Where(d => d.RetailerId == zone.RetailerId && d.ZoneName == zon.ZoneName).OrderBy(o => o.MilkTypeId).ToList();
+                                        int chk = 0;
+                                        decimal? crate = 0;
+
+                                        if (zonewise == null || zonewise.Count() == 0)
+                                        {
+                                            continue;
+                                        }
+                                    }
+
+
+                                    <td> @zonewise.FirstOrDefault().RetailerCode </td>
+                                    <td>  @zonewise.FirstOrDefault().RetailerAddress</td>
+                                    @foreach (var grp in List)
+                                    {
+                                        chk = 0;
+
+                                        foreach (var item in zonewise)
+                                        {
+                                            crate = item.NoOfCrate + crate;
+                                            if (item.MilkType == grp.Key)
+                                            {
+                                                decimal? qty = (decimal?)item.Quantity ?? 0;
+                                                Int64? qtyint = Convert.ToInt64(qty);
+                                                if ((qty - qtyint) == 0)
+                                                {
+                                                    <td>@qtyint</td>
+                                                }
+                                                else
+                                                {
+                                                    <td>@qty</td>
+                                                }
+                                                @*<td>@item.Quantity</td>*@
+                                                chk++;
+
+                                            }
+                                        }
+                                        if (chk == 0)
+                                        {
+                                            <td>0</td>
+                                        }
+                                    }
+                                    @{
+                                        decimal? qty1 = (decimal?)zonewise.Sum(s => s.NoOfCrate) ?? 0;
+                                        Int64? qtyint1 = Convert.ToInt64(qty1);
+                                    }
+                                    <td>@qtyint1</td>
+                                    @*<td>@zonewise.Sum(s => s.NoOfCrate)</td>*@
+
+                                </tr>
+                            }
+                        }
+
+                        <tr>
+                            <td colspan="2"><b>Total</b></td>
+                            @{var milkwise = Model.milkDistributionList.GroupBy(g => g.MilkType).ToList();
+                                int chk1 = 0;
+                                decimal? crate1 = 0;
+                            }
+                            @foreach (var grp in List)
+                            {
+                                chk1 = 0;
+
+                                foreach (var item in milkwise)
+                                {
+                                    crate1 = item.Sum(s => s.NoOfCrate);
+                                    if (item.FirstOrDefault().MilkType == grp.Key)
+                                    {
+                                        decimal? qty2 = (decimal?)item.Sum(s => s.Quantity) ?? 0;
+                                        Int64? qtyint2 = Convert.ToInt64(qty2);
+                                        <td>@qtyint2</td>
+                                        chk1++;
+                                        chk1++;
+
+                                    }
+                                }
+                                if (chk1 == 0)
+                                {
+                                    <td>0</td>
+                                }
+                            }
+
+                            @{
+                                decimal? qty3 = (decimal?)milkwise.Sum(s => s.Sum(q => q.NoOfCrate)) ?? 0;
+                                Int64? qtyint3 = Convert.ToInt64(qty3);
+                            }
+                            <td>@qtyint3</td>
+                        </tr>
+
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+<div class="row-fluid" id="print1">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+
+
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">@ViewBag.ZoneName</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Milk Distribution Sheet</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold;">Area : @ViewBag.Area &nbsp; Route: @ViewBag.route &nbsp; Shift: @ViewBag.shift</div>
+            <div style="width:100%; text-align:center; color:#29a364; font-family:inherit; font-size:20px; font-weight: bold; margin-bottom:20px;">Trip :@ViewBag.trip &nbsp;&nbsp; Date : @ViewBag.date</div>
+
+            <div>
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+
+                            <th style="width:3%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" width="5%">Code</th>
+                            <th style="width:3%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" width="15%">Address</th>
+
+
+
+                            @foreach (var item in List)
+                            {
+                                count++;
+                                <th style="width:3%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" width="10%">
+                                    @item.Key
+                                </th>
+                            }
+
+                            <th style="width:3%; text-align:left; background:#29a364; font-family:inherit; font-size:18px; font-weight: bold; color:#fff; padding:5px 10px;" width="5%">Crate</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (MilkDistributionList zon in ViewBag.Zone)
+                        {
+                            <tr>
+                                <td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;" colspan='@count+3'> Zone: @zon.Zone</td>
+                            </tr>
+                            foreach (MilkDistributionList zone in ViewBag.ZRT)
+                            {
+                                slNo = slNo + 1;
+
+                                <tr>
+
+                                    @{var zonewise = Model.milkDistributionList.Where(d => d.RetailerId == zone.RetailerId && d.ZoneName == zon.ZoneName).OrderBy(o => o.MilkTypeId).ToList();
+                                        int chk = 0;
+                                        decimal? crate = 0;
+
+                                        if (zonewise == null || zonewise.Count() == 0)
+                                        {
+                                            continue;
+                                        }
+                                    }
+
+
+                                    <td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;"> @zonewise.FirstOrDefault().RetailerCode </td>
+                                    <td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">  @zonewise.FirstOrDefault().RetailerAddress</td>
+                                    @foreach (var grp in List)
+                                    {
+                                        chk = 0;
+
+                                        foreach (var item in zonewise)
+                                        {
+                                            crate = item.NoOfCrate + crate;
+                                            if (item.MilkType == grp.Key)
+                                            {
+                                                decimal? qty = (decimal?)item.Quantity ?? 0;
+                                                Int64? qtyint = Convert.ToInt64(qty);
+                                                if ((qty - qtyint) == 0)
+                                                {
+                                                    <td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@qtyint</td>
+                                                }
+                                                else
+                                                {
+                                                    <td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@qty</td>
+                                                }
+                                                @*<td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Quantity</td>*@
+                                                chk++;
+
+                                            }
+                                        }
+                                        if (chk == 0)
+                                        {
+                                            <td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                        }
+                                    }
+
+                                    @{
+                                        decimal? qty1 = (decimal?)zonewise.Sum(s => s.NoOfCrate) ?? 0;
+                                        Int64? qtyint1 = Convert.ToInt64(qty1);
+                                    }
+                                    <td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@qtyint1</td>
+                                    @*<td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@zonewise.Sum(s => s.NoOfCrate)</td>*@
+
+                                </tr>
+                            }
+                        }
+
+                        <tr>
+                            <td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;" colspan="2"><b>Total</b></td>
+
+
+                            @foreach (var grp in List)
+                            {
+                                chk1 = 0;
+
+                                foreach (var item in milkwise)
+                                {
+                                    crate1 = item.Sum(s => s.NoOfCrate);
+                                    if (item.FirstOrDefault().MilkType == grp.Key)
+                                    {
+                                        decimal? qty2 = (decimal?)item.Sum(s => s.Quantity) ?? 0;
+                                        Int64? qtyint2 = Convert.ToInt64(qty2);
+                                        <td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@qtyint2</td>
+                                        @*<td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@item.Sum(s => s.Quantity)</td>*@
+                                        chk1++;
+
+                                    }
+                                }
+                                if (chk1 == 0)
+                                {
+                                    <td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">0</td>
+                                }
+                            }
+
+                            <td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@qtyint3</td>
+                            @*<td style="text-align:left; font-family:inherit; font-size:15px; font-weight: bold; color:#000; padding:5px 10px; border:1px solid #000;">@milkwise.Sum(s => s.Sum(q => q.NoOfCrate))</td>*@
+                        </tr>
+
+
+
+
+                    </tbody>
+
+
+
+
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
+
+
+
+
+
+
+
+

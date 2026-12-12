@@ -1,0 +1,83 @@
+﻿@charset "utf-8";
+/* CSS Document */
+
+
+.babare_bg.form-signin {
+
+background:#d8d3bd url(../img/milk_images.jpg) no-repeat center center fixed;
+	-webkit-background-size: cover;
+	-moz-background-size: cover;
+	-o-background-size: cover;
+	background-size: cover;
+}
+
+.lognn {
+	
+	width:100%;
+	margin:0;
+	padding:30px 0 70px 0;
+	text-align:center;
+}
+.lognn h2 {
+	width:100%;
+	text-align:center;
+	color:#0a4b0a;
+	font-size:23px;
+	line-height:35px;
+	font-family:Arial, Helvetica, sans-serif;
+	padding-bottom:20px;
+}
+.cllr {
+	clear:both;
+}
+.logr-txtr {
+	display: inline-block;
+	height: 32px;
+	margin: 10px auto;
+	width: 89%;
+	border:1px solid #ccc;
+	padding:5px;
+	font-size:16px;
+	color:#000;
+	outline:none!important;
+}
+.logr-txtr:focus {
+	background:#4ca84c;
+	border:1px solid #0a4b0a;
+	transition: all 300ms ease-in 0s;
+	color:#fff;
+}
+.logr-btnnr {
+	background:#4ca84c;
+	border:1px solid #0a4b0a;
+	padding:10px 25px;
+	width:auto;
+	display:inline-block;
+	color:#fff;
+	font-size:16px;
+	font-weight:500;
+	font-family:Arial, Helvetica, sans-serif;
+	cursor:pointer;
+	margin:30px 0;
+	outline:none!important;
+}
+.logr-btnnr:hover {
+	background:#0a4b0a;
+	border:1px solid #4ca84c;
+	transition: all 300ms ease-in 0s;
+}
+
+
+
+
+/* -------------------------------------------------------- Responsive*/
+ @media only screen and (width : 1024px) {
+}
+ @media only screen and (min-width : 768px) and (max-width : 1023px) {
+}
+ @media only screen and (min-width : 480px) and (max-width : 767px) {
+}
+ @media only screen and (min-width : 320px) and (max-width : 479px) {
+}
+ @media only screen and (min-width : 240px) and (max-width : 319px) {
+}

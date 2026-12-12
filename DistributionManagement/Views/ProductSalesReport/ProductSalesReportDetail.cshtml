@@ -1,0 +1,70 @@
+﻿@model DistributionManagement.Models.ProductSalesModelView
+
+@{
+    ViewBag.Title = "Product Purchase Report";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    int slNo = 0;
+    decimal? clo = 0;
+    decimal? oppo = 0;
+}
+
+
+
+
+
+<div class="row-fluid">
+    <!-- block -->
+    <div class="block">
+
+        <div class="wht_pdng block-content collapse in">
+            <div class="mkl_hdng">Product Sales Report</div>
+            <div class="table-responsive">
+                <table class="alag table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Date</th>
+                            <th> Retailer Name </th>
+                            <th> Quantity </th>
+                            <th> Amount </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        @foreach (var item in Model.productSalesList)
+                        {
+                            if (item.Quantity != 0)
+                            {
+                                slNo = slNo + 1;
+                                <tr>
+
+                                    <td>@slNo</td>
+                                    <td>@item.Date</td>
+                                    <td>@item.RetailerName</td>
+                                    <td>@item.Quantity</td>
+                                    <td>@item.Amount</td>
+
+                                </tr>
+                            }
+                        }
+                        <tr>
+
+                            <td colspan="3"><b>Total</b></td>
+                            <td>@Model.Quantity</td>
+                            <td>@Model.TotalAmount</td>
+
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- /block -->
+</div>
