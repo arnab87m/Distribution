@@ -27,8 +27,16 @@
     <script type="text/javascript">
     var $j = jQuery.noConflict();
     $j(document).ready(function () {
+        var $fromDate = $j("#DateFrom");
+        var $toDate = $j("#DateTo");
+        var $dateMode = $j("input[name='DateMode']");
+
         function parseReportMonth(value) {
             return $j.datepicker.parseDate("MM yy dd", value + " 01");
+        }
+
+        function parseCustomDate(value) {
+            return $j.datepicker.parseDate("dd/mm/yy", value);
         }
 
         function formatReportDate(value, useMonthEnd) {
@@ -39,55 +47,118 @@
             return $j.datepicker.formatDate("dd/mm/yy", date);
         }
 
-        var $fromDate = $j("#DateFrom");
-        var $toDate = $j("#DateTo");
-        $fromDate.datepicker({
-            dateFormat: "MM yy",
-            changeMonth: true,
-            changeYear: true,
-            onSelect: function (value) {
-                var fromMonth = parseReportMonth(value);
-                var monthStart = new Date(fromMonth.getFullYear(), fromMonth.getMonth(), 1);
-                var monthEnd = new Date(fromMonth.getFullYear(), fromMonth.getMonth() + 1, 0);
+        function initializeDatePickers(mode) {
+            $fromDate.datepicker("destroy").val("");
+            $toDate.datepicker("destroy").val("");
 
-                $toDate.datepicker("option", "minDate", monthStart);
-                $toDate.datepicker("option", "maxDate", monthEnd);
-                $toDate.datepicker("setDate", monthStart);
-                $toDate.datepicker("enable");
+            if (mode == "custom") {
+                $fromDate.datepicker({
+                    dateFormat: "dd/mm/yy",
+                    changeMonth: true,
+                    changeYear: true,
+                    onSelect: function (value) {
+                        var startDate = parseCustomDate(value);
+                        var endValue = $toDate.val();
+
+                        $toDate.datepicker("option", "minDate", startDate);
+                        if (endValue == "" || parseCustomDate(endValue) < startDate) {
+                            $toDate.datepicker("setDate", startDate);
+                        }
+                        $toDate.datepicker("enable");
+                    }
+                });
+                $toDate.datepicker({
+                    dateFormat: "dd/mm/yy",
+                    changeMonth: true,
+                    changeYear: true,
+                    disabled: true
+                });
+                $j("#fromDateLabel").text("From Date");
+                $j("#toDateLabel").text("To Date");
+                return;
             }
-        });
-        $toDate.datepicker({
-            dateFormat: "MM yy",
-            changeMonth: true,
-            changeYear: true,
-            disabled: true
+
+            $fromDate.datepicker({
+                dateFormat: "MM yy",
+                changeMonth: true,
+                changeYear: true,
+                onSelect: function (value) {
+                    var fromMonth = parseReportMonth(value);
+                    var monthStart = new Date(fromMonth.getFullYear(), fromMonth.getMonth(), 1);
+                    var monthEnd = new Date(fromMonth.getFullYear(), fromMonth.getMonth() + 1, 0);
+
+                    $toDate.datepicker("option", "minDate", monthStart);
+                    $toDate.datepicker("option", "maxDate", monthEnd);
+                    $toDate.datepicker("setDate", monthStart);
+                    $toDate.datepicker("enable");
+                }
+            });
+            $toDate.datepicker({
+                dateFormat: "MM yy",
+                changeMonth: true,
+                changeYear: true,
+                disabled: true
+            });
+            $j("#fromDateLabel").text("From Month");
+            $j("#toDateLabel").text("To Month");
+        }
+
+        function getReportDates() {
+            var fromValue = $fromDate.val();
+            var toValue = $toDate.val();
+            var mode = $dateMode.filter(":checked").val();
+
+            if (fromValue == "") {
+                messageBox1(mode == "custom" ? "From Date Can Not Be Left Blank" : "From Month Can Not Be Left Blank");
+                return null;
+            }
+
+            if (toValue == "") {
+                messageBox1(mode == "custom" ? "To Date Can Not Be Left Blank" : "To Month Can Not Be Left Blank");
+                return null;
+            }
+
+            if (mode == "custom") {
+                var startDate = parseCustomDate(fromValue);
+                var endDate = parseCustomDate(toValue);
+                if (startDate > endDate) {
+                    messageBox1("From Date cannot be greater than To Date.");
+                    return null;
+                }
+                return {
+                    dateFrom: fromValue,
+                    dateTo: toValue
+                };
+            }
+
+            var fromMonth = parseReportMonth(fromValue);
+            var toMonth = parseReportMonth(toValue);
+            if (fromMonth.getFullYear() != toMonth.getFullYear() || fromMonth.getMonth() != toMonth.getMonth()) {
+                messageBox1("From Month and To Month must be the same month.");
+                return null;
+            }
+
+            return {
+                dateFrom: formatReportDate(fromValue, false),
+                dateTo: formatReportDate(toValue, true)
+            };
+        }
+
+        initializeDatePickers("month");
+        $dateMode.change(function () {
+            initializeDatePickers($j(this).val());
         });
 
         $j('#btnshow').click(function () {
-            var fromdate = $j("#DateFrom").val();
-            var todate = $j("#DateTo").val();
-
-            if (fromdate == "") {
-                messageBox1("From Month Can Not Be Left Blank")
-                return false;
-            }
-
-            if (todate == "") {
-                messageBox1("To Month Can Not Be Left Blank")
-                return false;
-            }
-
-            var fromMonth = parseReportMonth(fromdate);
-            var toMonth = parseReportMonth(todate);
-            if (fromMonth.getFullYear() != toMonth.getFullYear() || fromMonth.getMonth() != toMonth.getMonth()) {
-                messageBox1("From Date and To Date must be in the same month.")
+            var dates = getReportDates();
+            if (dates == null) {
                 return false;
             }
 
             $j("#please-wait").show();
             $j.post("/StockReport/ProductStockReportDetail", {
-                dateFrom: formatReportDate(fromdate, false),
-                DateTo: formatReportDate(todate, true)
+                dateFrom: dates.dateFrom,
+                DateTo: dates.dateTo
             }, function (data) {
                 $j("#CustomerDetails").css("display", "block");
                 $j("#CustomerDetails").html(data);
@@ -105,29 +176,14 @@
         });
 
         $j('#btnPDF').click(function () {
-            var fromdate = $j("#DateFrom").val();
-            var todate = $j("#DateTo").val();
-
-            if (fromdate == "") {
-                messageBox1("From Month Can Not Be Left Blank")
-                return false;
-            }
-
-            if (todate == "") {
-                messageBox1("To Month Can Not Be Left Blank")
-                return false;
-            }
-
-            var fromMonth = parseReportMonth(fromdate);
-            var toMonth = parseReportMonth(todate);
-            if (fromMonth.getFullYear() != toMonth.getFullYear() || fromMonth.getMonth() != toMonth.getMonth()) {
-                messageBox1("From Date and To Date must be in the same month.")
+            var dates = getReportDates();
+            if (dates == null) {
                 return false;
             }
 
             window.location.href = "/StockReport/Stock_PDFLink?dateFrom=" +
-                encodeURIComponent(formatReportDate(fromdate, false)) + "&DateTo=" +
-                encodeURIComponent(formatReportDate(todate, true));
+                encodeURIComponent(dates.dateFrom) + "&DateTo=" +
+                encodeURIComponent(dates.dateTo);
         });
 
         $j('#btnProSales').click(function () {
@@ -215,13 +271,27 @@
 
                             <div class="block-content collapse in">
 
-
+                                <div class="span12 form-horizontal">
+                                    <div class="ohcontrl control-group">
+                                        <label class="new_blbl control-label">
+                                            Date Selection
+                                        </label>
+                                        <div class="our_cont controls">
+                                            <label class="radio inline">
+                                                <input type="radio" name="DateMode" value="month" checked="checked" /> Month
+                                            </label>
+                                            <label class="radio inline">
+                                                <input type="radio" name="DateMode" value="custom" /> Custom Date Range
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
 
                                 <div class="span6 form-horizontal">
 
                                     <div class="ohcontrl control-group">
-                                        <label class="new_blbl control-label" for="focusedInput">
-                                            From Date
+                                        <label class="new_blbl control-label" id="fromDateLabel" for="DateFrom">
+                                            From Month
                                         </label>
                                         <div class="our_cont controls">
                                             <input type="text" class="input-xlarge datepicker" id="DateFrom" readonly="readonly" />
@@ -234,8 +304,8 @@
                                 <div class="span6 form-horizontal">
 
                                     <div class="ohcontrl control-group">
-                                        <label class="new_blbl control-label" for="focusedInput">
-                                            To Date
+                                        <label class="new_blbl control-label" id="toDateLabel" for="DateTo">
+                                            To Month
                                         </label>
                                         <div class="our_cont controls">
                                             <input type="text" class="input-xlarge datepicker" id="DateTo" readonly="readonly" />
