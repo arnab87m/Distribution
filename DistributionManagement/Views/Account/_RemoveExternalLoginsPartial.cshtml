@@ -2,33 +2,29 @@
 
 @if (Model.Count > 0)
 {
-    <h3>Registered external logins</h3>
-    <table>
-        <tbody>
-        @foreach (DistributionManagement.Models.ExternalLogin externalLogin in Model)
-        {
-            <tr>
-                <td>@externalLogin.ProviderDisplayName</td>
-                <td>
-                    @if (ViewBag.ShowRemoveButton)
-                    {
-                        using (Html.BeginForm("Disassociate", "Account"))
+    <h3 class="h4">Registered sign-in providers</h3>
+    <div class="table-responsive">
+        <table class="table table-vcenter account-login-table">
+            <tbody>
+            @foreach (DistributionManagement.Models.ExternalLogin externalLogin in Model)
+            {
+                <tr>
+                    <td><span class="badge bg-blue-lt">@externalLogin.ProviderDisplayName</span></td>
+                    <td class="text-end">
+                        @if (ViewBag.ShowRemoveButton)
                         {
-                            @Html.AntiForgeryToken()
-                            <fieldset>
+                            using (Html.BeginForm("Disassociate", "Account", FormMethod.Post, new { @class = "account-inline-form" }))
+                            {
+                                @Html.AntiForgeryToken()
                                 @Html.Hidden("provider", externalLogin.Provider)
                                 @Html.Hidden("providerUserId", externalLogin.ProviderUserId)
-                                <input type="submit" value="Remove" title="Remove this @externalLogin.ProviderDisplayName credential from your account" />
-                            </fieldset>
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Remove this @externalLogin.ProviderDisplayName credential from your account">Remove</button>
+                            }
                         }
-                    }
-                    else
-                    {
-                        @: &nbsp;
-                    }
-                </td>
-            </tr>
-        }
-        </tbody>
-    </table>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
 }

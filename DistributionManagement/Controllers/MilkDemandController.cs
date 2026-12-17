@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using DistributionManagement.Models;
-using System.Data;
 using System.Globalization;
 using System.Transactions;
 using System.Net.Mail;
@@ -16,6 +14,83 @@ namespace DistributionManagement.Controllers
     [SessionExpire]
     public class MilkDemandController : Controller
     {
+        private const string DateFormat = "dd/MM/yyyy";
+        private const string CultureName = "es-AR";
+
+        private int GetAreaId()
+        {
+            int areaId;
+            return Int32.TryParse(Convert.ToString(Session["areaid"]), out areaId) ? areaId : 0;
+        }
+
+        private int GetUserId()
+        {
+            int userId;
+            return Int32.TryParse(Convert.ToString(Session["userid"]), out userId) ? userId : 0;
+        }
+
+        private int GetRoleId()
+        {
+            int roleId;
+            return Int32.TryParse(Convert.ToString(Session["RoleId"]), out roleId) ? roleId : 0;
+        }
+
+        private int GetFinancialYearId()
+        {
+            int financialYearId;
+            return Int32.TryParse(Convert.ToString(Session["fid"]), out financialYearId) ? financialYearId : 0;
+        }
+
+        private void SetFeedback(string message, string error)
+        {
+            if (!String.IsNullOrWhiteSpace(message))
+            {
+                ViewBag.Message = message;
+            }
+            else
+            {
+                ViewBag.Error = error;
+            }
+        }
+
+        private DateTime ParseDemandDate(string value)
+        {
+            DateTime date;
+            if (DateTime.TryParseExact(value, DateFormat,
+                CultureInfo.CreateSpecificCulture(CultureName),
+                DateTimeStyles.None, out date))
+            {
+                return date;
+            }
+
+            throw new FormatException("Demand date must use the dd/MM/yyyy format.");
+        }
+
+        private decimal GetOpeningBalance(sinhamarketingEntities db, long retailerId)
+        {
+            return db.FYear_OpeningBalance
+                .Where(r => r.RetailerId == retailerId)
+                .Select(r => r.OpeningBalance)
+                .FirstOrDefault() ?? 0;
+        }
+
+        private string GetUserName(IDictionary<long, string> users, long? userId)
+        {
+            if (!userId.HasValue)
+            {
+                return "NA";
+            }
+
+            string name;
+            return users.TryGetValue(userId.Value, out name) ? name : "NA";
+        }
+
+        private string FormatDate(DateTime? value)
+        {
+            return value.HasValue
+                ? value.Value.ToString(DateFormat, CultureInfo.CreateSpecificCulture(CultureName))
+                : "NA";
+        }
 
         public ActionResult MilkListSHow(string Msg, string Err, string date)
         {
@@ -32,112 +107,84 @@ namespace DistributionManagement.Controllers
         }
         public ActionResult MilkDemandList(long? retailerId, string dateFrom, string DateTo, string Msg, string Err)
         {
-            if (Msg != null)
-            {
-                ViewBag.Message = Msg;
-            }
-            else
-            {
-                ViewBag.Error = Err;
-            }
+            SetFeedback(Msg, Err);
+            int areaId = GetAreaId();
 
-            long? AreaId = Convert.ToInt32(Session["areaid"]);
-
-            using (sinhamarketingEntities db = new sinhamarketingEntities())
+            try
             {
-                int fYear = Convert.ToInt32(Session["fid"]);
-                List<MilkDemandModelView> model = new List<MilkDemandModelView>();
-                var culture = "es-AR";
-                string dateFormat = "dd/MM/yyyy";
-                var DateFrom = DateTime.ParseExact(dateFrom, dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                var dateTo = DateTime.ParseExact(DateTo, dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                var users = db.Users_MSTR.Where(r=>r.AreaId==AreaId && r.IsActive==true).ToList();
+                DateTime from = ParseDemandDate(dateFrom);
+                DateTime to = ParseDemandDate(DateTo);
 
-                if (retailerId == 10000000)
+                using (sinhamarketingEntities db = new sinhamarketingEntities())
                 {
-                    var milkDemand = db.MilkDemands.Where(r => r.AreaId == AreaId && r.DateTime >= DateFrom && r.DateTime <= dateTo).OrderByDescending(q => q.DateTime).ThenBy(t => t.Retailer_MSTR.RetailerCode).ToList();
-                    var milkDemandDetailsTotal = db.MilkDemandDetails.Where(r => r.MilkDemand.AreaId == AreaId && r.MilkDemand.DateTime >= DateFrom && r.MilkDemand.DateTime<= dateTo);
+                    IQueryable<MilkDemand> demandQuery = db.MilkDemands
+                        .Include("Retailer_MSTR.Zone_MSTR")
+                        .Include("Trip_MSTR")
+                        .Where(r => r.AreaId == areaId && r.DateTime >= from && r.DateTime <= to);
 
-                    foreach (var item in milkDemand)
+                    if (retailerId.HasValue && retailerId.Value != 10000000)
                     {
-                        GetRetailerClosing clo = new GetRetailerClosing();
-                        //var closing = clo.GetRetailerClosingDetails(item.RetailerId, AreaId);
-                        //closing = closing + db.FYear_OpeningBalance.Where(r => r.RetailerId == item.RetailerId).FirstOrDefault().OpeningBalance ?? 0;
-                        List<MilkTypeList> milkList = new List<MilkTypeList>();
-                        MilkDemandModelView list = new MilkDemandModelView();
-                        list.RetailerCode = item.Retailer_MSTR.RetailerCode;
-                        list.Id = item.Id;
-                        list.RetailerName = item.Retailer_MSTR.RetailerName;
-                        list.Zone = item.Retailer_MSTR.Zone_MSTR.Zone;
-                        list.OpeningBalance = item.OpeningBalance;
-                        list.ClosingBalance = item.ClosingBalance;
-                        list.TripName = item.Trip_MSTR.TripDescription;
-                        list.MrNo = item.MrNo;
-                        list.Date = item.Date;
-                        list.Deposite = item.Deposite == null ? 0 : item.Deposite;
-                        list.CreBy = item.CreatedBy == null ? "NA" : users.Where(r => r.Id == item.CreatedBy).Select(s => s.Name).FirstOrDefault();
-                        list.CreOn = item.CreatedOn == null ? "NA" : Convert.ToDateTime(item.CreatedOn).ToString(dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                        list.ModBy = item.ModifiedBy == null ? "NA" : users.Where(r => r.Id == item.ModifiedBy).Select(s => s.Name).FirstOrDefault();
-                        list.ModOn = item.ModifiedOn == null ? "NA" : Convert.ToDateTime(item.ModifiedOn).ToString(dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                        var milkDemandDetails = milkDemandDetailsTotal.Where(r => r.MilkDemandId == item.Id).ToList();
-                        foreach (var item1 in milkDemandDetails)
-                        {
-                            MilkTypeList list1 = new MilkTypeList();
-                            list1.MilkType = item1.MilkType_MSTR.MilkType;
-                            list1.MorningDemand = item1.MorningDemand;
-                            list1.EveningDemand = item1.EveningDemand;
-                            list1.Rate = item1.Rate;
-                            milkList.Add(list1);
-                        }
-                        list.milkList = milkList;
-                        model.Add(list);
-                    }
-                }
-
-                else
-                {
-                    var milkDemand = db.MilkDemands.Where(r => r.AreaId == AreaId && r.DateTime >= DateFrom && r.DateTime <= dateTo && r.RetailerId == retailerId).OrderByDescending(q => q.DateTime).ThenBy(t => t.Retailer_MSTR.RetailerCode).ToList();
-
-                    var milkDemandDetailsTotal = db.MilkDemandDetails.Where(r => r.MilkDemand.AreaId == AreaId && r.MilkDemand.DateTime >= DateFrom && r.MilkDemand.DateTime<= dateTo && r.MilkDemand.RetailerId == retailerId);
-
-
-                    foreach (var item in milkDemand)
-                    {
-                        GetRetailerClosing clo = new GetRetailerClosing();
-                        //var closing = clo.GetRetailerClosingDetails(item.RetailerId, AreaId);
-                        //closing = closing + db.FYear_OpeningBalance.Where(r => r.RetailerId == item.RetailerId).FirstOrDefault().OpeningBalance ?? 0;
-                        List<MilkTypeList> milkList = new List<MilkTypeList>();
-                        MilkDemandModelView list = new MilkDemandModelView();
-                        list.RetailerCode = item.Retailer_MSTR.RetailerCode;
-                        list.Id = item.Id;
-                        list.RetailerName = item.Retailer_MSTR.RetailerName;
-                        list.Zone = item.Retailer_MSTR.Zone_MSTR.Zone;
-                        list.OpeningBalance = item.OpeningBalance;
-                        list.ClosingBalance = item.ClosingBalance;
-                        list.TripName = item.Trip_MSTR.TripDescription;
-                        list.MrNo = item.MrNo;
-                        list.Date = item.Date;
-                        list.Deposite = item.Deposite == null ? 0 : item.Deposite;
-                        list.CreBy = item.CreatedBy == null ? "NA" : users.Where(r => r.Id == item.CreatedBy).Select(s => s.Name).FirstOrDefault();
-                        list.CreOn = item.CreatedOn == null ? "NA" : Convert.ToDateTime(item.CreatedOn).ToString(dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                        list.ModBy = item.ModifiedBy == null ? "NA" : users.Where(r => r.Id == item.ModifiedBy).Select(s => s.Name).FirstOrDefault();
-                        list.ModOn = item.ModifiedOn == null ? "NA" : Convert.ToDateTime(item.ModifiedOn).ToString(dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                        var milkDemandDetails = milkDemandDetailsTotal.Where(r => r.MilkDemandId == item.Id).ToList();
-                        foreach (var item1 in milkDemandDetails)
-                        {
-                            MilkTypeList list1 = new MilkTypeList();
-                            list1.MilkType = item1.MilkType_MSTR.MilkType;
-                            list1.MorningDemand = item1.MorningDemand;
-                            list1.EveningDemand = item1.EveningDemand;
-                            list1.Rate = item1.Rate;
-                            milkList.Add(list1);
-                        }
-                        list.milkList = milkList;
-                        model.Add(list);
+                        demandQuery = demandQuery.Where(r => r.RetailerId == retailerId.Value);
                     }
 
+                    List<MilkDemand> demands = demandQuery
+                        .OrderByDescending(r => r.DateTime)
+                        .ThenBy(r => r.Retailer_MSTR.RetailerCode)
+                        .ToList();
+
+                    Dictionary<long, string> users = db.Users_MSTR
+                        .Where(r => r.AreaId == areaId && r.IsActive == true)
+                        .Select(r => new { r.Id, r.Name })
+                        .ToList()
+                        .ToDictionary(r => r.Id, r => r.Name);
+
+                    List<long> demandIds = demands.Select(r => r.Id).ToList();
+                    Dictionary<long, List<MilkDemandDetail>> detailsByDemand = db.MilkDemandDetails
+                        .Include("MilkType_MSTR")
+                        .Where(r => demandIds.Contains(r.MilkDemandId))
+                        .ToList()
+                        .GroupBy(r => r.MilkDemandId)
+                        .ToDictionary(r => r.Key, r => r.ToList());
+
+                    List<MilkDemandModelView> model = demands.Select(demand =>
+                    {
+                        List<MilkDemandDetail> details;
+                        detailsByDemand.TryGetValue(demand.Id, out details);
+
+                        return new MilkDemandModelView
+                        {
+                            RetailerCode = demand.Retailer_MSTR.RetailerCode,
+                            Id = demand.Id,
+                            RetailerName = demand.Retailer_MSTR.RetailerName,
+                            Zone = demand.Retailer_MSTR.Zone_MSTR.Zone,
+                            OpeningBalance = demand.OpeningBalance,
+                            ClosingBalance = demand.ClosingBalance,
+                            TripName = demand.Trip_MSTR != null ? demand.Trip_MSTR.TripDescription : String.Empty,
+                            MrNo = demand.MrNo,
+                            Date = demand.Date,
+                            Deposite = demand.Deposite ?? 0,
+                            CreBy = GetUserName(users, demand.CreatedBy),
+                            CreOn = FormatDate(demand.CreatedOn),
+                            ModBy = GetUserName(users, demand.ModifiedBy),
+                            ModOn = FormatDate(demand.ModifiedOn),
+                            milkList = (details ?? new List<MilkDemandDetail>())
+                                .Select(detail => new MilkTypeList
+                                {
+                                    MilkType = detail.MilkType_MSTR.MilkType,
+                                    MorningDemand = detail.MorningDemand,
+                                    EveningDemand = detail.EveningDemand,
+                                    Rate = detail.Rate
+                                }).ToList()
+                        };
+                    }).ToList();
+
+                    return View(model);
                 }
-                return View(model);
+            }
+            catch (FormatException)
+            {
+                return RedirectToAction("MilkListSHow",
+                    new { Err = "Invalid date format. Use dd/MM/yyyy.", date = dateFrom });
             }
         }
 
@@ -412,10 +459,15 @@ namespace DistributionManagement.Controllers
                     var ret = db.Retailer_MSTR.Where(r => r.Id == model.RetailerId && r.IsActive == true).FirstOrDefault();
                     if (ret == null)
                     {
-                        ViewBag.Error = "You haven't permission to create a demand againest this retailer";
+                        return RedirectToAction("CreateMilkDemand",
+                            new { Err = "You do not have permission to create a demand for this retailer." });
                     }
-                    var checkcodeDuplicate = db.MilkDemands.Where(c => c.AreaId == areaId && c.RetailerId == model.RetailerId && c.Trip == model.Trip && c.Date == model.Date).ToList();
-                    if (checkcodeDuplicate.Count() > 0)
+                    bool duplicateDemand = db.MilkDemands.Any(c =>
+                        c.AreaId == areaId &&
+                        c.RetailerId == model.RetailerId &&
+                        c.Trip == model.Trip &&
+                        c.Date == model.Date);
+                    if (duplicateDemand)
                     {
                         ViewBag.focus = 1;
                         ViewBag.Error = "The Retailer" + " " + ret.RetailerName + " " + "Has Already Issues Demand In This Trip ";
@@ -897,14 +949,19 @@ namespace DistributionManagement.Controllers
         {
             using (sinhamarketingEntities db = new sinhamarketingEntities())
             {
-                int areaId = Convert.ToInt32(Session["areaid"]);
-                var detailRetail = db.Retailer_MSTR.Where(p => p.RetailerCode.Contains(query) && p.AreaId == areaId && p.IsActive == true)
-                                       .Select(p => new
-                                       {
-                                           RetailerName = p.RetailerName,
-                                           Code = p.RetailerCode,
-                                           Id = p.Id,
-                                       }).ToList();
+                int areaId = GetAreaId();
+                string search = String.IsNullOrWhiteSpace(query) ? String.Empty : query.Trim();
+                var detailRetail = db.Retailer_MSTR
+                    .Where(p => p.AreaId == areaId && p.IsActive == true &&
+                        (search == String.Empty || p.RetailerCode.Contains(search)))
+                    .OrderBy(p => p.RetailerCode)
+                    .Take(20)
+                    .Select(p => new
+                    {
+                        RetailerName = p.RetailerName,
+                        Code = p.RetailerCode,
+                        Id = p.Id
+                    }).ToList();
                 return Json(detailRetail, JsonRequestBehavior.AllowGet);
             }
         }
@@ -915,13 +972,18 @@ namespace DistributionManagement.Controllers
         {
             using (sinhamarketingEntities db = new sinhamarketingEntities())
             {
-                int areaId = Convert.ToInt32(Session["areaid"]);
-                var detailTrip = db.Trip_MSTR.Where(p => p.TripDescription.Contains(query) && p.AreaId == areaId)
-                                       .Select(p => new
-                                       {
-                                           Trip = p.TripDescription,
-                                           Id = p.Id,
-                                       }).ToList();
+                int areaId = GetAreaId();
+                string search = String.IsNullOrWhiteSpace(query) ? String.Empty : query.Trim();
+                var detailTrip = db.Trip_MSTR
+                    .Where(p => p.AreaId == areaId && p.IsActive == true &&
+                        (search == String.Empty || p.TripDescription.Contains(search)))
+                    .OrderBy(p => p.TripDescription)
+                    .Take(20)
+                    .Select(p => new
+                    {
+                        Trip = p.TripDescription,
+                        Id = p.Id
+                    }).ToList();
                 return Json(detailTrip, JsonRequestBehavior.AllowGet);
             }
         }
@@ -953,15 +1015,22 @@ namespace DistributionManagement.Controllers
                 List<MilkTypeList> milkDemandDetail = new List<MilkTypeList>();
 
                 var demand = db.MilkDemands.Where(r => r.Id == id).FirstOrDefault();
-
-
-
                 var chkEdit = db.Edit_Setting.Where(c => c.AreaId == areaId && c.RoleId == roleId).FirstOrDefault();
-                var editLimit = demand.CreatedOn.Value.AddDays(Convert.ToDouble(chkEdit.Allow));
+                if (demand == null)
+                {
+                    return RedirectToAction("MilkDemandList",
+                        new { retailerId = 10000000, dateFrom = DateTime.Today.ToString(DateFormat), DateTo = DateTime.Today.ToString(DateFormat), Err = "Milk demand not found." });
+                }
                 if (chkEdit == null)
                 {
                     return RedirectToAction("CreateMilkDemand", new { Msg = "You Are Not Able To Entry Demand on" + " " + model.Date });
                 }
+                if (!demand.CreatedOn.HasValue)
+                {
+                    return RedirectToAction("MilkDemandList",
+                        new { retailerId = 10000000, dateFrom = demand.Date, DateTo = demand.Date, Err = "This transaction cannot be verified for editing." });
+                }
+                var editLimit = demand.CreatedOn.Value.AddDays(Convert.ToDouble(chkEdit.Allow));
                 if (DateTime.Now > editLimit)
                 {
                     return RedirectToAction("MilkDemandList", new { retailerId = 10000000, dateFrom = demand.Date, DateTo = demand.Date, Err = "This Transaction is not editable" });
@@ -1247,10 +1316,21 @@ namespace DistributionManagement.Controllers
                 List<MilkTypeList> milkDemandDetail = new List<MilkTypeList>();
 
                 var demand = db.MilkDemands.Where(r => r.Id == id).FirstOrDefault();
-
-
                 var chkEdit = db.Edit_Setting.Where(c => c.AreaId == areaId && c.RoleId == roleId).FirstOrDefault();
-                // var chkEdit = db.Settings.Where(c => c.AreaId == areaId && c.Name == "Days Allows To Edit").FirstOrDefault();
+                if (demand == null)
+                {
+                    return RedirectToAction("MilkDemandList",
+                        new { retailerId = 10000000, dateFrom = DateTime.Today.ToString(DateFormat), DateTo = DateTime.Today.ToString(DateFormat), Err = "Milk demand not found." });
+                }
+                if (chkEdit == null)
+                {
+                    return RedirectToAction("CreateMilkDemand", new { Msg = "You are not allowed to edit this demand." });
+                }
+                if (!demand.CreatedOn.HasValue)
+                {
+                    return RedirectToAction("MilkDemandList",
+                        new { retailerId = 10000000, dateFrom = demand.Date, DateTo = demand.Date, Err = "This transaction cannot be verified for editing." });
+                }
                 var editLimit = demand.CreatedOn.Value.AddDays(Convert.ToDouble(chkEdit.Allow));
                 if (DateTime.Now > editLimit)
                 {
@@ -1618,10 +1698,15 @@ namespace DistributionManagement.Controllers
                     var ret = db.Retailer_MSTR.Where(r => r.Id == model.RetailerId && r.IsActive == true).FirstOrDefault();
                     if (ret == null)
                     {
-                        ViewBag.Error = "You haven't permission to create a demand againest this retailer";
+                        return RedirectToAction("CreateOldMilkDemand",
+                            new { Err = "You do not have permission to create a demand for this retailer." });
                     }
-                    var checkcodeDuplicate = db.MilkDemands.Where(c => c.AreaId == areaId && c.RetailerId == model.RetailerId && c.Trip == model.Trip && c.Date == model.Date).ToList();
-                    if (checkcodeDuplicate.Count() > 0)
+                    bool duplicateDemand = db.MilkDemands.Any(c =>
+                        c.AreaId == areaId &&
+                        c.RetailerId == model.RetailerId &&
+                        c.Trip == model.Trip &&
+                        c.Date == model.Date);
+                    if (duplicateDemand)
                     {
                         ViewBag.focus = 1;
                         ViewBag.Error = "The Retailer" + " " + ret.RetailerName + " " + "Has Already Issues Demand In This Trip ";

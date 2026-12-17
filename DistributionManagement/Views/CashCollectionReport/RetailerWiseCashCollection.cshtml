@@ -1,8 +1,8 @@
 ﻿@model DistributionManagement.Models.DailyMilkDemandReportModelView
 
 @{
-    ViewBag.Title = "Retailer Ledger";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    ViewBag.Title = "Retailer Cash Details";
     // Layout = null;
     int slNo = 0;
 
@@ -17,7 +17,7 @@
             var fromdate = $(".dtFrm").val();
             var todate = $(".dtTo").val();
             var zone = $(".zoneId").val();
-         
+
             window.location.href = "/CashCollectionReport/retailerWiseCollection_PDFLink?dateFrom=" + fromdate + "&&dateTo=" + todate + "&&zoneId=" + zone;
         });
 
@@ -44,8 +44,8 @@
                             <th> Code </th>
                             <th>Address </th>
                             <th> Amount </th>
-                          
-                   
+
+
 
                         </tr>
                     </thead>
@@ -58,7 +58,7 @@
                         @foreach (var item in Model.milkDemandList)
                         {
                           if (item.DepositeAmount!=0)
-                          { 
+                          {
                             <tr>
 
                                 <td>
@@ -66,7 +66,7 @@
                                 </td>
                                 <td>@item.Address</td>
                                 <td>@item.DepositeAmount</td>
-                              
+
                             </tr>
                         }
 

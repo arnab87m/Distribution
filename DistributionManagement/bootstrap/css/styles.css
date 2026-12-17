@@ -464,9 +464,15 @@ a.left_logo {
 .middle_nav ul li ul li a:hover {
 	background:#f4f4f4;
 	}
-.middle_nav ul li:hover ul {
+.middle_nav ul li.is-open > ul {
 	display:block;
-	}
+}
+.middle_nav ul li > ul[aria-hidden="true"] {
+	display:none;
+}
+.middle_nav ul li.menu-parent > a {
+	cursor:pointer;
+}
 .middle_nav ul li a i.caret {
 	vertical-align:middle;
 	display:inline-block;
@@ -484,9 +490,9 @@ a.left_logo {
 .middle_nav ul li ul li a i.caret {
 	border-top:4px solid #000;
 	}
-.middle_nav ul li ul li:hover ul.submenu1 {
+.middle_nav ul li ul li.is-open > ul.submenu1 {
 	display:block;
-	}
+}
 .d_down_inner {
 	float:right;
 	position:relative;

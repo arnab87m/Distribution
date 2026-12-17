@@ -17,6 +17,19 @@ namespace DistributionManagement.Controllers
 {
     public class StockReportController : Controller
     {
+        private const string ReportDateFormat = "dd/MM/yyyy";
+        private static readonly CultureInfo ReportCulture = CultureInfo.CreateSpecificCulture("es-AR");
+
+        private static bool TryParseReportDate(string value, out DateTime date)
+        {
+            return DateTime.TryParseExact(value, ReportDateFormat, ReportCulture, DateTimeStyles.None, out date);
+        }
+
+        private static decimal SumNullable(IEnumerable<decimal?> values)
+        {
+            return values.Where(value => value.HasValue).Sum(value => value.Value);
+        }
+
         #region MILK STOCK
         public ActionResult MilkStockReport()
         {
@@ -25,45 +38,38 @@ namespace DistributionManagement.Controllers
 
         public ActionResult MilkStockReportDetail(string dateFrom, string dateTo)
         {
-            using (sinhamarketingEntities db = new sinhamarketingEntities())
+            DateTime dateFromValue;
+            DateTime dateToValue;
+            if (!TryParseReportDate(dateFrom, out dateFromValue) || !TryParseReportDate(dateTo, out dateToValue))
             {
-                int fYear = Convert.ToInt32(Session["fid"]);
-                var culture = "es-AR";
-                string dateFormat = "dd/MM/yyyy";
-                var DateFrom = DateTime.ParseExact(dateFrom, dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                var DateTo = DateTime.ParseExact(dateTo, dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                int areaId = Convert.ToInt32(Session["areaid"]);
-                StockReportModelView model = new StockReportModelView();
+                return new HttpStatusCodeResult(400, "The report dates are invalid.");
+            }
 
+            int fYear = Convert.ToInt32(Session["fid"]);
+            int areaId = Convert.ToInt32(Session["areaid"]);
+            var stockOpening = GetMilkOpening(dateFrom, fYear, areaId);
+            var purchases = GetMilkPurchase(dateFrom, dateTo, fYear, areaId);
+            var sales = GetMilkSales(dateFrom, dateTo, fYear, areaId);
 
-
-
-
-
-                List<StockReportMilk> getMilStockOpening = GetMilkOpening(dateFrom, fYear, areaId);
-
-                List<StockReportMilk> getMilkPur = GetMilkPurchase(dateFrom, dateTo, fYear, areaId);
-
-                List<StockReportMilk> getMilkSal = GetMilkSales(dateFrom, dateTo, fYear, areaId);
-
-                List<StockReportMilk> concatListMilk = getMilStockOpening.Concat(getMilkPur).Concat(getMilkSal).ToList();
-
-
-
-                var finalMilk = concatListMilk.GroupBy(g => new { g.MilkId, g.MilkName }).Select(s => new StockReportMilk
+            var stockMilk = stockOpening.Concat(purchases).Concat(sales)
+                .GroupBy(stock => new { stock.MilkId, stock.MilkName })
+                .Select(group =>
                 {
-                    MilkId = s.Key.MilkId,
-                    MilkName = s.Key.MilkName,
-                    OpeningStock = s.Sum(q => q.OpeningStock) ?? 0,
-                    Purchase = s.Sum(q => q.Purchase) ?? 0,
-                    Sales = s.Sum(q => q.Sales) ?? 0,
-                    ClosingStock = (s.Sum(q => q.OpeningStock) + s.Sum(q => q.Purchase)) - s.Sum(q => q.Sales) ?? 0
+                    decimal opening = SumNullable(group.Select(stock => stock.OpeningStock));
+                    decimal purchase = SumNullable(group.Select(stock => stock.Purchase));
+                    decimal sale = SumNullable(group.Select(stock => stock.Sales));
+                    return new StockReportMilk
+                    {
+                        MilkId = group.Key.MilkId,
+                        MilkName = group.Key.MilkName,
+                        OpeningStock = opening,
+                        Purchase = purchase,
+                        Sales = sale,
+                        ClosingStock = opening + purchase - sale
+                    };
                 }).ToList();
 
-
-                model.listStockMilk = finalMilk;
-                return PartialView(model);
-            }
+            return PartialView(new StockReportModelView { listStockMilk = stockMilk });
         }
 
         #endregion
@@ -83,38 +89,55 @@ namespace DistributionManagement.Controllers
         }
         public ActionResult ProductStockReportDetail(string dateFrom, string dateTo)
         {
+            DateTime dateFromValue;
+            DateTime dateToValue;
+            if (!TryParseReportDate(dateFrom, out dateFromValue) || !TryParseReportDate(dateTo, out dateToValue))
+            {
+                return new HttpStatusCodeResult(400, "The report dates are invalid.");
+            }
+
+            int fYear = Convert.ToInt32(Session["fid"]);
+            int areaId = Convert.ToInt32(Session["areaid"]);
+            List<StockReportProduct> stockDetails = GetProductStockDetails(dateFrom, dateTo, fYear, areaId);
+
             using (sinhamarketingEntities db = new sinhamarketingEntities())
             {
-                int fYear = Convert.ToInt32(Session["fid"]);
-                var culture = "es-AR";
-                string dateFormat = "dd/MM/yyyy";
-                var DateFrom = DateTime.ParseExact(dateFrom, dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                var DateTo = DateTime.ParseExact(dateTo, dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                int areaId = Convert.ToInt32(Session["areaid"]);
-                StockReportModelView model = new StockReportModelView();
+                var products = db.Product_MSTR
+                    .AsNoTracking()
+                    .Where(product => product.AreaId == areaId)
+                    .Select(product => new
+                    {
+                        product.Id,
+                        ProductName = product.BasicProduct_MSTR.ProductName,
+                        product.PackSize,
+                        UnitDescription = product.PackUnit_MSTR.Description,
+                        product.DsrPosition
+                    })
+                    .ToDictionary(product => product.Id);
 
-
-                List<StockReportProduct> stockDetails = GetProductStockDetails(dateFrom, dateTo, fYear, areaId);
-
-                var product = db.Product_MSTR.Where(r => r.AreaId == areaId).ToList();
-                model.DateFrom = dateFrom;
-                model.DateTo = dateTo;
-
-                var final = stockDetails.Select(stock => new StockReportProduct
+                var final = stockDetails.Select(stock =>
                 {
-                    ProductId = stock.ProductId,
-                    ProductName = product.Where(r => r.Id == stock.ProductId).Select(j => j.BasicProduct_MSTR.ProductName).FirstOrDefault(),
-                    PackSize = product.Where(r => r.Id == stock.ProductId).Select(j => j.PackSize).FirstOrDefault(),
-                    UnitDesciption = product.Where(r => r.Id == stock.ProductId).Select(j => j.PackUnit_MSTR.Description).FirstOrDefault(),
-                    OpeningStock = stock.OpeningStock,
-                    Purchase = stock.Purchase,
-                    Sales = stock.Sales,
-                    DsrNo = product.Where(r => r.Id == stock.ProductId).Select(j => j.DsrPosition).FirstOrDefault(),
-                    ClosingStock = stock.ClosingStock
-                }).ToList();
+                    var product = products.ContainsKey(stock.ProductId) ? products[stock.ProductId] : null;
+                    return new StockReportProduct
+                    {
+                        ProductId = stock.ProductId,
+                        ProductName = product == null ? null : product.ProductName,
+                        PackSize = product == null ? 0 : product.PackSize,
+                        UnitDesciption = product == null ? null : product.UnitDescription,
+                        OpeningStock = stock.OpeningStock,
+                        Purchase = stock.Purchase,
+                        Sales = stock.Sales,
+                        DsrNo = product == null ? (long?)null : product.DsrPosition,
+                        ClosingStock = stock.ClosingStock
+                    };
+                }).OrderBy(stock => stock.DsrNo).ToList();
 
-
-                model.listStockReportProduct = final.OrderBy(o => o.DsrNo).ToList();
+                var model = new StockReportModelView
+                {
+                    DateFrom = dateFrom,
+                    DateTo = dateTo,
+                    listStockReportProduct = final
+                };
                 return PartialView(model);
             }
         }
@@ -525,7 +548,7 @@ namespace DistributionManagement.Controllers
 
             using (sinhamarketingEntities db = new sinhamarketingEntities())
             {
-                var getOpening = db.ProductOpeningStocks.Where(row =>
+                var getOpening = db.ProductOpeningStocks.AsNoTracking().Where(row =>
                   row.AreaId == areaId
                   // && row.FYearId == fYear
                   ).GroupBy(g => g.ProductId).Select(s => new StockReportProduct
@@ -540,7 +563,7 @@ namespace DistributionManagement.Controllers
                   }).ToList();
 
 
-                var getProPurchaseOp = db.ProductPurchaseDetails.Include("ProductPurchase").Where(row =>
+                var getProPurchaseOp = db.ProductPurchaseDetails.AsNoTracking().Where(row =>
                     row.ProductPurchase.AreaId == areaId
                     // && row.ProductPurchase.FyId == fYear
                     && (row.ProductPurchase.DateTime < DateFrom)).GroupBy(g => g.ProductId).Select(s => new StockReportProduct
@@ -566,7 +589,7 @@ namespace DistributionManagement.Controllers
                 //            DsrNo = s.Select(g => g.Product_MSTR.DsrPosition).FirstOrDefault(),
                 //        }).ToList();
 
-                var proDemDet = db.ProductDemandDetails.Include("ProductDemand").Where(t => t.ProductDemand.AreaId == areaId && t.ProductDemand.DateTime < DateFrom);
+                var proDemDet = db.ProductDemandDetails.AsNoTracking().Where(t => t.ProductDemand.AreaId == areaId && t.ProductDemand.DateTime < DateFrom);
 
                 var getProSaleOp = proDemDet.GroupBy(g => g.ProductId).Select(s => new StockReportProduct
                 {
@@ -604,7 +627,7 @@ namespace DistributionManagement.Controllers
 
             using (sinhamarketingEntities db = new sinhamarketingEntities())
             {
-                var getProPur = db.ProductPurchaseDetails.Include("ProductPurchase").Include("Product_MSTR").Where(row =>
+                var getProPur = db.ProductPurchaseDetails.AsNoTracking().Where(row =>
                                                   row.ProductPurchase.AreaId == areaId
                                                // && row.ProductPurchase.FyId == fYear
                                                && (row.ProductPurchase.DateTime >= DateFrom)
@@ -635,7 +658,7 @@ namespace DistributionManagement.Controllers
 
             using (sinhamarketingEntities db = new sinhamarketingEntities())
             {
-                var getProPur = db.ProductDemandDetails.Include("ProductDemand").Include("Product_MSTR").Where(row =>
+                var getProPur = db.ProductDemandDetails.AsNoTracking().Where(row =>
                                                   row.ProductDemand.AreaId == areaId
                                                //  && row.ProductDemand.FyId == fYear
                                                && (row.ProductDemand.DateTime >= DateFrom)
@@ -814,41 +837,51 @@ namespace DistributionManagement.Controllers
 
         private List<StockReportMilk> GetMilkOpening(string dateFrom, int fYear, int areaId)
         {
-
-            var culture = "es-AR";
-            string dateFormat = "dd/MM/yyyy";
-            var DateFrom = DateTime.ParseExact(dateFrom, dateFormat, CultureInfo.CreateSpecificCulture(culture));
+            DateTime dateFromValue;
+            if (!TryParseReportDate(dateFrom, out dateFromValue))
+            {
+                throw new ArgumentException("The opening-stock date is invalid.", "dateFrom");
+            }
 
             using (sinhamarketingEntities db = new sinhamarketingEntities())
             {
-                var milList = db.MilkType_MSTR.Where(r => r.AreaId == areaId).ToList();
-                var getMilkPurchaseOp = db.MilkPurchaseDetails.Include("MilkPurchase").Where(row =>
+                var milkNames = db.MilkType_MSTR
+                    .AsNoTracking()
+                    .Where(milk => milk.AreaId == areaId)
+                    .ToDictionary(milk => milk.Id, milk => milk.MilkType);
+
+                var getMilkPurchaseOp = db.MilkPurchaseDetails.AsNoTracking().Where(row =>
                     row.MilkPurchase.AreaId == areaId
                     //&& row.MilkPurchase.FyId == fYear
-                    && (row.MilkPurchase.DateTime < DateFrom)).GroupBy(g => g.MilkTypeId).Select(s => new StockReportMilk
+                    && row.MilkPurchase.DateTime < dateFromValue).GroupBy(g => g.MilkTypeId).Select(s => new StockReportMilk
                     {
                         MilkId = s.Key,
-                        // MilkName = s.Select(g => g.MilkType_MSTR.MilkType).FirstOrDefault(),
                         PurQuan = s.Sum(g => g.Quantity)
                     }).ToList();
 
-                var getMilkSaleOp = db.MilkDemandDetails.Include("MilkDemand").Where(row =>
+                var getMilkSaleOp = db.MilkDemandDetails.AsNoTracking().Where(row =>
                         row.MilkDemand.AreaId == areaId
                         // && row.MilkDemand.FyId == fYear
-                        && (row.MilkDemand.DateTime < DateFrom)).GroupBy(g => g.MilkTypeId).Select(s => new StockReportMilk
+                        && row.MilkDemand.DateTime < dateFromValue).GroupBy(g => g.MilkTypeId).Select(s => new StockReportMilk
                         {
                             SaleQuan = s.Sum(q => q.MorningDemand) + s.Sum(q => q.EveningDemand),
-                            MilkId = s.Key,
-                            //MilkName = s.Select(g => g.MilkType_MSTR.MilkType).FirstOrDefault(),
+                            MilkId = s.Key
                         }).ToList();
 
                 var finalClosing = getMilkPurchaseOp.Concat(getMilkSaleOp).ToList();
 
-                var final = finalClosing.GroupBy(g => new { g.MilkId }).Select(s => new StockReportMilk
+                var final = finalClosing.GroupBy(stock => stock.MilkId).Select(group =>
                 {
-                    MilkId = s.Key.MilkId,
-                    MilkName = milList.Where(r => r.Id == s.Key.MilkId).Select(q => q.MilkType).FirstOrDefault(),
-                    OpeningStock = s.Sum(p => p.PurQuan) - s.Sum(p => p.SaleQuan)
+                    string milkName;
+                    milkNames.TryGetValue(group.Key ?? 0, out milkName);
+                    decimal purchase = SumNullable(group.Select(stock => stock.PurQuan));
+                    decimal sale = SumNullable(group.Select(stock => stock.SaleQuan));
+                    return new StockReportMilk
+                    {
+                        MilkId = group.Key,
+                        MilkName = milkName,
+                        OpeningStock = purchase - sale
+                    };
                 }).ToList();
 
                 return final;
@@ -857,19 +890,20 @@ namespace DistributionManagement.Controllers
         }
         private List<StockReportMilk> GetMilkPurchase(string dateFrom, string dateTo, int fYear, int areaId)
         {
-
-            var culture = "es-AR";
-            string dateFormat = "dd/MM/yyyy";
-            var DateFrom = DateTime.ParseExact(dateFrom, dateFormat, CultureInfo.CreateSpecificCulture(culture));
-            var DateTo = DateTime.ParseExact(dateTo, dateFormat, CultureInfo.CreateSpecificCulture(culture));
+            DateTime dateFromValue;
+            DateTime dateToValue;
+            if (!TryParseReportDate(dateFrom, out dateFromValue) || !TryParseReportDate(dateTo, out dateToValue))
+            {
+                throw new ArgumentException("The report date range is invalid.");
+            }
 
             using (sinhamarketingEntities db = new sinhamarketingEntities())
             {
-                var getMilkPur = db.MilkPurchaseDetails.Include("MilkPurchase").Where(row =>
+                var getMilkPur = db.MilkPurchaseDetails.AsNoTracking().Where(row =>
                                                   row.MilkPurchase.AreaId == areaId
                                                // && row.MilkPurchase.FyId == fYear
-                                               && (row.MilkPurchase.DateTime >= DateFrom)
-                                               && (row.MilkPurchase.DateTime <= DateTo)
+                                               && row.MilkPurchase.DateTime >= dateFromValue
+                                               && row.MilkPurchase.DateTime <= dateToValue
                                                ).GroupBy(g => g.MilkTypeId)
                                 .Select(q =>
                                     new StockReportMilk
@@ -885,25 +919,32 @@ namespace DistributionManagement.Controllers
 
         private List<StockReportMilk> GetMilkSales(string dateFrom, string dateTo, int fYear, int areaId)
         {
-
-            var culture = "es-AR";
-            string dateFormat = "dd/MM/yyyy";
-            var DateFrom = DateTime.ParseExact(dateFrom, dateFormat, CultureInfo.CreateSpecificCulture(culture));
-            var DateTo = DateTime.ParseExact(dateTo, dateFormat, CultureInfo.CreateSpecificCulture(culture));
+            DateTime dateFromValue;
+            DateTime dateToValue;
+            if (!TryParseReportDate(dateFrom, out dateFromValue) || !TryParseReportDate(dateTo, out dateToValue))
+            {
+                throw new ArgumentException("The report date range is invalid.");
+            }
 
             using (sinhamarketingEntities db = new sinhamarketingEntities())
             {
-                IEnumerable<MilkDemandDetail> list = db.MilkDemandDetails.Where(r => r.MilkDemand.AreaId == areaId && r.MilkDemand.DateTime >= DateFrom && r.MilkDemand.DateTime <= DateTo);
-                var getProPur = list.GroupBy(g => g.MilkTypeId)
-                                .Select(q =>
-                                    new StockReportMilk
-                                    {
-                                        MilkId = q.Key,
-                                        MilkName = q.FirstOrDefault().MilkType_MSTR.MilkType,
-                                        Sales = q.Sum(s => s.MorningDemand) + q.Sum(s => s.EveningDemand),
-                                        //Tableid = q.FirstOrDefault().MilkDemand.Id
-                                    }).ToList();
-                return getProPur;
+                return db.MilkDemandDetails
+                    .AsNoTracking()
+                    .Where(detail => detail.MilkDemand.AreaId == areaId
+                        && detail.MilkDemand.DateTime >= dateFromValue
+                        && detail.MilkDemand.DateTime <= dateToValue)
+                    .GroupBy(detail => new
+                    {
+                        detail.MilkTypeId,
+                        detail.MilkType_MSTR.MilkType
+                    })
+                    .Select(group => new StockReportMilk
+                    {
+                        MilkId = group.Key.MilkTypeId,
+                        MilkName = group.Key.MilkType,
+                        Sales = group.Sum(detail => detail.MorningDemand) + group.Sum(detail => detail.EveningDemand)
+                    })
+                    .ToList();
             }
 
         }

@@ -1,19 +1,17 @@
 ﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Date-wise Cash Summary";
 }
 
 @{
 
     int slNo = 0;
 }
-<head>
-    <title>Forms</title>
     <!-- Bootstrap -->
-    <link href="~/vendors/datepicker.css" rel="stylesheet" />
-    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
-    <script src="~/vendors/bootstrap-datepicker.js"></script>
-    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
-    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
+    <link href="@Url.Content("~/vendors/datepicker.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/themes/base/jquery-ui.css")" rel="stylesheet" />
+    <script src="@Url.Content("~/vendors/bootstrap-datepicker.js")"></script>
+    <script src="@Url.Content("~/Scripts/jquery-ui-1.8.20.min.js")"></script>
 
     <style>
         .field-validation-error {
@@ -72,7 +70,7 @@
                 $j("#excel").show();
             });
 
-      
+
 
             function messageBox1(str) {
                 $j("<div>" + str + "</div>").dialog({
@@ -97,7 +95,6 @@
         });
     </script>
 
-   
 
 
 
@@ -105,9 +102,8 @@
 
 
 
-</head>
 
-<body>
+
     <div class="container-fluid">
         <div class="row-fluid">
 
@@ -185,10 +181,8 @@
         <div id="please-wait" class="please-wait" style="display: none;">
             <div class="modal"></div>
             <div class="spinner">
-                <img src="~/Images/220.GIF" />
+                <img src="@Url.Content("~/Images/220.GIF")" />
                 <br />Loading...
             </div>
         </div>
     </div>
-
-</body>

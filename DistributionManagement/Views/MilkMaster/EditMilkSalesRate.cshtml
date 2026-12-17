@@ -1,12 +1,10 @@
 ﻿@model DistributionManagement.Models.MilkSalesRate_MSTR
 
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Edit Milk Sales Rate";
 }
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Milk Sales Rate</title>
+
     <!-- Bootstrap -->
 
     <style>
@@ -64,8 +62,6 @@
     </script>
 
 
-</head>
-<body>
     <div class="container-fluid">
         <div class="row-fluid">
             <!--/span-->
@@ -141,7 +137,7 @@
                                             Milk Type
                                         </label>
                                         <div class="controls">
-                                           
+
                                             <input class="input-xlarge focused" id="type" type="text" value="@ViewBag.MilkType" readonly="readonly" tabindex="-1">
                                             @*@Html.TextBoxFor(m => m.MilkType, new { @class = "input-xlarge", @readonly = "readonly" })*@
 
@@ -212,5 +208,3 @@
             </div>
         </div>
     </div>
-</body>
-</html>

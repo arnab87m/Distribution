@@ -1,19 +1,17 @@
 ﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Daily Collection Report";
 }
 
 @{
 
     int slNo = 0;
 }
-<head>
-    <title>Forms</title>
     <!-- Bootstrap -->
-    <link href="~/vendors/datepicker.css" rel="stylesheet" />
-    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
-    <script src="~/vendors/bootstrap-datepicker.js"></script>
-    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
-    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
+    <link href="@Url.Content("~/vendors/datepicker.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/themes/base/jquery-ui.css")" rel="stylesheet" />
+    <script src="@Url.Content("~/vendors/bootstrap-datepicker.js")"></script>
+    <script src="@Url.Content("~/Scripts/jquery-ui-1.8.20.min.js")"></script>
 
     <style>
         .field-validation-error {
@@ -103,9 +101,7 @@
 
 
 
-</head>
 
-<body>
     <div class="container-fluid">
         <div class="row-fluid">
 
@@ -162,7 +158,7 @@
 
                                 </div>
 
-                            
+
 
                             </div>
                         </div>
@@ -181,10 +177,8 @@
         <div id="please-wait" class="please-wait" style="display: none;">
             <div class="modal"></div>
             <div class="spinner">
-                <img src="~/Images/220.GIF" />
+                <img src="@Url.Content("~/Images/220.GIF")" />
                 <br />Loading...
             </div>
         </div>
     </div>
-
-</body>

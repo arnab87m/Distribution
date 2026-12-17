@@ -1,12 +1,10 @@
 ﻿@model DistributionManagement.Models.Product_MSTR
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Edit Product";
 }
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Product Creation</title>
-    <link href="~/bootstrap/css/responsive-style.css" rel="stylesheet" />
+
+    <link href="@Url.Content("~/bootstrap/css/responsive-style.css")" rel="stylesheet" />
     <!-- Bootstrap -->
     <style>
         .field-validation-error {
@@ -17,7 +15,7 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
-         
+
             $("#ProductId").on('change', function () {
                 var zoneCode = $(this).val();
                 $.ajax({
@@ -45,7 +43,7 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
-          
+
             //$("#PurchasePriceB").on('change', function () {
             //    $("#PurchasePriceN").val($("#PurchasePriceB").val());
             //});
@@ -55,13 +53,13 @@
             //});
 
             $("#Vat,#PurchasePriceB,#RetailerPriceB").on('change', function () {
-  
+
                 var vat = parseFloat($("#Vat").val());
-             
+
                 var purchaseB = parseFloat($("#PurchasePriceB").val());
                 var RetailerB = parseFloat($("#RetailerPriceB").val());
 
-   
+
                 var purN = parseFloat(((purchaseB * vat) / 100));
 
                 var retN = parseFloat(((RetailerB * vat) / 100));
@@ -82,8 +80,6 @@
 
 
 
-</head>
-<body>
     <div class="container-fluid">
         <div class="row-fluid">
             <!--/span-->
@@ -327,6 +323,3 @@
             </div>
         </div>
     </div>
-
-</body>
-</html>

@@ -1,23 +1,18 @@
 ﻿@model IEnumerable<DistributionManagement.Models.CrateDeposite>
 @using DistributionManagement.Models;
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
 }
 @{
 
     int slNo = 0;
 }
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Crate Deposite List</title>
 
     <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
     <link href="../../assets/DT_bootstrap.css" rel="stylesheet" type="text/css" />
     <script src="../../vendors/datatables/js/jquery.dataTables.min.js" type="text/javascript"></script>
     <script src="../../assets/DT_bootstrap.js" type="text/javascript"></script>
 
-    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
     <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
 
     <script type="text/javascript">
@@ -88,8 +83,6 @@
 
         });
     </script>
-</head>
-<body>
     <div class="container-fluid">
         <div class="row-fluid">
             <!--/span-->
@@ -303,5 +296,3 @@
             </div>
         </div>
     </div>
-</body>
-</html>

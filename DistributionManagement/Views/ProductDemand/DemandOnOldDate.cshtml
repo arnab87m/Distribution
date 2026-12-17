@@ -1,193 +1,72 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
-
 @{
-
-    int slNo = 0;
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Previous-Date Product Demand";
 }
-<head>
-    <title>Forms</title>
-    <!-- Bootstrap -->
-    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+
+@section styles {
     <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
-    <script src="~/vendors/bootstrap-datepicker.js"></script>
-    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
-    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
-
     <style>
-        .field-validation-error {
-            color: red;
-        }
-
-        .ui-autocomplete-loading {
-            background: white url('../../Images/ajax-loader(1).gif') right center no-repeat;
-        }
+        .old-demand-search .ui-datepicker { z-index: 1100 !important; }
+        .old-demand-search .ui-datepicker { border: 1px solid var(--tblr-border-color, #dce2e8); border-radius: .5rem; box-shadow: 0 .5rem 1rem rgba(24,36,51,.12); padding: .5rem; }
     </style>
+}
+
+@section scripts {
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+    <script src="~/Scripts/jquery-ui-1.11.3.js"></script>
     <script>
-        $(document).ready(function () {
+        $(function () {
             $(".datepicker").datepicker();
-        });
 
-    </script>
-
-
-    <script type="text/javascript">
-        var $j = jQuery.noConflict();
-        $j(document).ready(function () {
-            $j('#btnshow').click(function () {
-                //  $j("#please-wait").show();
-                var fromdate = $j("#DateFrom").val();
-              
-
-                if (fromdate == "") {
-                    messageBox1("Please Enter Date")
-                    return false;
+            $("#btnshow").on("click", function () {
+                var fromDate = $("#DateFrom").val();
+                if (!fromDate) {
+                    $("#oldDateMessage").text("Please enter a date.").removeClass("d-none").trigger("focus");
+                    return;
                 }
 
-              
-
-                window.location.href = "/ProductDemand/CreateProductDemandOld?Date=" + fromdate;
-                //$j.post("/MilkDemand/MilkDemandList", { retailerId: retailerId, dateFrom: fromdate, DateTo: todate }, function (data) {
-                //    $j("#CustomerDetails").css("display", "block");
-                //    $j("#CustomerDetails").html(data);
-                //    $j("#btnshow").show();
-                //    $j("#please-wait").hide();
-                //});
-
-                // window.location.href = "/DemandReport/DailyMilkDemandDetails?date=" + fromdate + "&&shift=" + Shift;
-
-              
+                window.location.href = '@Url.Action("CreateProductDemandOld", "ProductDemand")?Date=' + encodeURIComponent(fromDate);
             });
 
-            function messageBox1(str) {
-                $j("<div>" + str + "</div>").dialog({
-                    resizable: false,
-                    autoOpen: true,
-                    hide: "puff",
-                    show: "slide",
-                    height: 150,
-                    position: {
-                        my: "center",
-                        at: "center"
-                    },
-                    title: "Message...",
-                    buttons: {
-                        OK: function () { $j(this).dialog("close"); }
-                    }
-
-                });
-            }
-
-            $("#RetailerCode").focus();
-            $('#btnshow').on("keydown", function (event) {
-                if (event.which == 9) {
-                    // alert('Click Next button to go to the next Page');
-                    this.focus();
-                    return false;
-                }
+            $("#DateFrom").on("change input", function () {
+                $("#oldDateMessage").addClass("d-none").text("");
             });
         });
     </script>
+}
 
+<div class="page-header d-print-none mb-4">
+    <div class="row align-items-center">
+        <div class="col">
+            <h2 class="page-title">Previous-Date Product Demand</h2>
+            <div class="text-secondary mt-1">Choose the transaction date to enter a product order using historical rates.</div>
+        </div>
+    </div>
+</div>
 
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success mb-4" role="alert"><strong>Success:</strong> @ViewBag.Message</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger mb-4" role="alert"><strong>Error:</strong> @ViewBag.Error</div>
+}
 
-
-
-</head>
-
-<body>
-    <div class="container-fluid">
-        <div class="row-fluid">
-            @if (ViewBag.Message != null)
-            {
-                <div class="alert alert-success">
-                    <button class="close" data-dismiss="alert">&times;</button>
-                    <strong>Success!</strong> @ViewBag.Message
-                </div>
-            }
-
-            @if (ViewBag.Error != null)
-            {
-                <div class="alert alert-error">
-                    <button class="close" data-dismiss="alert">&times;</button>
-                    <strong>Error!</strong> @ViewBag.Error
-                </div>
-            }
-
-
-            <!--/span-->
-            <div class="span12" id="content">
-                @using (Html.BeginForm())
-                {
-                <!-- morris stacked chart -->
-                    <div class="row-fluid">
-                        <!-- block -->
-                        <div class="block">
-                            <div class="navbar navbar-inner block-header">
-                                <div class="muted pull-left">
-                                    <h3>
-                                        Product Demand List Search
-                                    </h3>
-                                </div>
-
-
-
-                            </div>
-
-                            <div class="block-content collapse in">
-
-
-
-                                <div class="span6 form-horizontal">
-
-                                    <div class="ohcontrl control-group">
-                                        <label class="new_blbl control-label" for="focusedInput">
-                                             Date
-                                        </label>
-                                        <div class="our_cont controls">
-                                            <input type="text" class="input-xlarge datepicker" id="DateFrom" value="@ViewBag.date" tabindex="0" />
-
-                                        </div>
-                                        <div class="pull-right">
-                                            <button type="button" class="btn btn-success" id="btnshow">Show</button>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <div class="span6 form-horizontal">
-
-                               
-
-                                </div>
-
-
-
-
-
-
-                            </div>
-
-                           
-
-
-                        </div>
-
-                        <!-- /block -->
-                    </div>
-                }
+<div class="card old-demand-search">
+    <div class="card-header">
+        <h3 class="card-title">Select Demand Date</h3>
+    </div>
+    <div class="card-body">
+        <div id="oldDateMessage" class="alert alert-warning d-none mb-4" role="alert" aria-live="polite"></div>
+        <div class="row g-3 align-items-end">
+            <div class="col-md-6">
+                <label class="form-label" for="DateFrom">Demand date</label>
+                <input type="text" class="form-control datepicker" id="DateFrom" value="@ViewBag.date" autocomplete="off" readonly="readonly" />
             </div>
-        </div>
-        <div id="CustomerDetails">
-        </div>
-        <div id="please-wait" class="please-wait" style="display: none;">
-            <div class="modal"></div>
-            <div class="spinner">
-                <img src="~/Images/220.GIF" />
-                <br />Loading...
+            <div class="col-md-6 d-flex justify-content-md-end">
+                <button type="button" class="btn btn-primary" id="btnshow">Continue</button>
             </div>
         </div>
     </div>
-
-</body>
+</div>

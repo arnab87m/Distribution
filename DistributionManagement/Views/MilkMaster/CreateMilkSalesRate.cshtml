@@ -1,12 +1,10 @@
 ﻿@model DistributionManagement.Models.MilkSalesRateModelView
 
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Create Milk Sales Rate";
 }
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Milk Sales Rate</title>
+
     <!-- Bootstrap -->
 
     <style>
@@ -29,12 +27,12 @@
                 dataType: "json",
                 contentType: "application/json",
                 success: function (data) {
-                  
+
                     $("#Zone").val(data);
 
                 },
                 error: function () {
-                   
+
                 }
 
             })
@@ -64,8 +62,6 @@
     </script>
 
 
-</head>
-<body>
     <div class="container-fluid">
         <div class="row-fluid">
             <!--/span-->
@@ -99,7 +95,7 @@
                                         </label>
                                         <div class="controls">
                                             @Html.DropDownListFor(model => model.ZoneCode, new SelectList(ViewBag.Zone, "Id", "Name"), "----Select----", new { @class = "input-xlarge" })
-                                         
+
                                             @Html.ValidationMessageFor(model => model.ZoneCode)
                                         </div>
                                     </div>
@@ -113,7 +109,7 @@
                                         </label>
                                         <div class="controls">
                                             @Html.TextBoxFor(m => m.Zone, new { @class = "input-xlarge",@readonly="readonly",@tabindex="-1" })
-                                           
+
                                         </div>
                                     </div>
 
@@ -141,7 +137,7 @@
                                         </label>
                                         <div class="controls">
                                             @Html.TextBoxFor(m => m.MilkType, new { @class = "input-xlarge", @readonly = "readonly",@tabindex="-1" })
-                                        
+
                                         </div>
                                     </div>
 
@@ -209,5 +205,3 @@
             </div>
         </div>
     </div>
-</body>
-</html>

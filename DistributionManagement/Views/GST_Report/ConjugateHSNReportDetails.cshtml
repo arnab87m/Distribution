@@ -1,7 +1,7 @@
 ﻿@model DistributionManagement.Models.ConjugateSalesModelView
 @using System.Globalization;
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
     var culture = "es-AR";
     string dateFormat = "dd/MM/yyyy";
     var roleId = Convert.ToInt32(Session["roleID"]);
@@ -10,7 +10,6 @@
 }
 
 
-<head>
     <link href="~/Content/vendors/datatables.net-bs/css/dataTables.bootstrap.min.css" rel="stylesheet" />
     <link href="~/Content/vendors/datatables.net-buttons-bs/css/buttons.bootstrap.min.css" rel="stylesheet" />
     <link href="~/Content/vendors/datatables.net-fixedheader-bs/css/fixedHeader.bootstrap.min.css" rel="stylesheet" />
@@ -32,7 +31,6 @@
     <script src="~/Content/vendors/jszip/dist/jszip.min.js"></script>
     <script src="~/Content/vendors/pdfmake/build/pdfmake.min.js"></script>
     <script src="~/Content/vendors/pdfmake/build/vfs_fonts.js"></script>
-    <title>B2B Report</title>
 
 
 
@@ -126,7 +124,6 @@
 
 
 
-</head>
 
 
 

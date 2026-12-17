@@ -1,16 +1,12 @@
 ﻿@model DistributionManagement.Models.RetailerLedgerModelView
 @using DistributionManagement.Models;
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
     decimal? oppo = 0;
     int slNo = 0;
 }
-<!DOCTYPE html>
-<html class="no-js">
 
 
-<head>
-    <title>Retailer Dash Board</title>
 
     <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
     <link href="../../assets/DT_bootstrap.css" rel="stylesheet" type="text/css" />
@@ -42,10 +38,8 @@
         });
     </script>
 
-</head>
 
 
-<body>
 
     <div class="container-fluid">
         <div class="row-fluid">
@@ -173,5 +167,3 @@
         <footer> </footer>
     </div>
     <!--/.fluid-container-->
-</body>
-</html>

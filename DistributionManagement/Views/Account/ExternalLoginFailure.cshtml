@@ -1,8 +1,15 @@
 ﻿@{
+    Layout = "~/Views/Shared/_AccountLayout.cshtml";
     ViewBag.Title = "Login Failure";
 }
 
-<hgroup class="title">
-    <h1>@ViewBag.Title.</h1>
-    <h2>Unsuccessful login with service.</h2>
-</hgroup>
+<div class="account-page-narrow">
+    <section class="card account-card">
+        <div class="card-body text-center p-4 p-md-5">
+            <div class="avatar avatar-xl bg-danger-lt text-danger mx-auto mb-4" aria-hidden="true">!</div>
+            <h1 class="h2">Sign-in unsuccessful</h1>
+            <p class="text-secondary mb-4">We couldn't complete sign-in with that service. Please try again or use another sign-in method.</p>
+            <a class="btn btn-primary" href="@Url.Action("Login", "Account")">Back to sign in</a>
+        </div>
+    </section>
+</div>

@@ -1,373 +1,193 @@
-﻿@model IEnumerable<DistributionManagement.Models.ProductDemandModelView>
-@using DistributionManagement.Models;
+@model IEnumerable<DistributionManagement.Models.ProductDemandModelView>
+@using DistributionManagement.Models
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Product Demand";
+    var isSuperAdmin = Convert.ToString(Session["Role"]) == "Super Admin";
+    var canCreate = false;
+    var canEdit = false;
+
+    if (!isSuperAdmin)
+    {
+        using (var db = new sinhamarketingEntities())
+        {
+            var areaId = Convert.ToInt32(Session["areaid"]);
+            var roleId = Convert.ToInt32(Session["RoleId"]);
+            var access = db.MenuAccessUsers
+                .Where(item => item.AreaId == areaId && item.RoleId == roleId && item.AccessMenuId == "ProductDemand")
+                .ToList();
+            canCreate = access.Select(item => item.CreatePermission).FirstOrDefault();
+            canEdit = access.Select(item => item.EditPermission).FirstOrDefault();
+        }
+    }
+
+    var slNo = 0;
 }
-@{int slNo = 0;}
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Milk Demand List</title>
 
-    <link href="../../assets/DT_bootstrap.css" rel="stylesheet" type="text/css" />
-    <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
-    <script src="../../vendors/datatables/js/jquery.dataTables.min.js" type="text/javascript"></script>
-    <script src="../../assets/DT_bootstrap.js" type="text/javascript"></script>
+@section styles {
+    <link href="~/assets/DT_bootstrap.css" rel="stylesheet" />
+    <style>
+        .product-list-toolbar { align-items: center; display: flex; gap: .75rem; justify-content: space-between; }
+        .product-list-card { min-width: 0; }
+        .product-list-scroll { overflow-x: auto; }
+        #productDemandTable { border: 1px solid #dce2e8; border-collapse: separate; border-radius: .5rem; border-spacing: 0; min-width: 1080px; overflow: hidden; table-layout: fixed; width: 100%; }
+        #productDemandTable th:nth-child(1) { width: 6%; }
+        #productDemandTable th:nth-child(2) { width: 9%; }
+        #productDemandTable th:nth-child(3) { width: 11%; }
+        #productDemandTable th:nth-child(4) { width: 8%; }
+        #productDemandTable th:nth-child(5) { width: 6%; }
+        #productDemandTable th:nth-child(6) { width: 9%; }
+        #productDemandTable th:nth-child(7) { width: 8%; }
+        #productDemandTable th:nth-child(8) { width: 21%; }
+        #productDemandTable th:nth-child(9), #productDemandTable th:nth-child(10) { width: 7%; }
+        #productDemandTable th:nth-child(11) { width: 8%; }
+        #productDemandTable thead th { background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%); border-bottom: 2px solid #cbd5df; border-right: 1px solid #dce2e8; color: var(--tblr-body-color, #182433); font-size: .7rem; letter-spacing: .02em; padding: .6rem .45rem; text-transform: uppercase; white-space: normal; }
+        #productDemandTable thead th:last-child { border-right: 0; }
+        #productDemandTable tbody td { border-bottom: 1px solid #e6ebf0; border-right: 1px solid #edf0f3; overflow-wrap: anywhere; padding: .55rem .45rem; }
+        #productDemandTable tbody td:last-child { border-right: 0; }
+        #productDemandTable tbody tr:last-child td { border-bottom: 0; }
+        #productDemandTable tbody tr { vertical-align: top; }
+        #productDemandTable tbody tr:hover { background: rgba(6,111,209,.035); }
+        .product-list-number { color: var(--tblr-secondary-color, #667382); font-weight: 600; }
+        .product-retailer { font-weight: 600; }
+        .product-items { min-width: 0; }
+        .product-item-row { align-items: center; border-bottom: 1px solid var(--tblr-border-color, #e6e7e9); display: grid; gap: .35rem; grid-template-columns: minmax(0, 1fr) 48px 55px 45px; padding: .25rem 0; }
+        .product-item-row:last-child { border-bottom: 0; }
+        .product-item-header { color: var(--tblr-secondary-color, #667382); font-size: .7rem; font-weight: 700; text-transform: uppercase; }
+        .product-item-number { text-align: right; white-space: nowrap; }
+        .product-meta { color: var(--tblr-secondary-color, #667382); font-size: .75rem; }
+        .product-actions { display: flex; flex-wrap: wrap; gap: .3rem; }
+        .product-actions .btn { border: 0; box-shadow: 0 1px 2px rgba(24,36,51,.12); white-space: nowrap; }
+        .product-action-edit { background: #206bc4; color: #fff; }
+        .product-action-edit:hover { background: #17579f; color: #fff; }
+        .product-action-new { background: #f59f00; color: #fff; }
+        .product-action-new:hover { background: #d98d00; color: #fff; }
+        .product-action-track { background: #9c36b5; color: #fff; }
+        .product-action-track:hover { background: #7e2b92; color: #fff; }
+        .product-list-card .dataTables_wrapper .dataTables_length, .product-list-card .dataTables_wrapper .dataTables_filter { margin-bottom: 1rem; }
+        .product-list-card .dataTables_wrapper > .row-fluid:last-child { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; margin-top: 1rem; }
+        .product-list-card .dataTables_wrapper > .row-fluid:last-child > .span6 { float: none; margin-left: 0; width: auto; }
+        .product-list-card .dataTables_info { color: #667382; padding-top: .5rem; }
+        .product-list-card .dataTables_paginate { float: none; margin: 0; }
+        .product-list-card .dataTables_paginate ul { align-items: stretch; border: 1px solid #dce2e8; border-radius: .45rem; box-shadow: 0 1px 2px rgba(24,36,51,.06); display: inline-flex; flex-wrap: nowrap; margin: 0; overflow: hidden; white-space: nowrap; }
+        .product-list-card .dataTables_paginate ul > li { display: block; float: none; }
+        .product-list-card .dataTables_paginate li a { border: 0; border-right: 1px solid #e6ebf0; color: #206bc4; padding: .45rem .7rem; }
+        .product-list-card .dataTables_paginate li:last-child a { border-right: 0; }
+        .product-list-card .dataTables_paginate li.active a { background: #206bc4; color: #fff; }
+        .product-list-card .dataTables_paginate li.disabled a { color: #aab4bf; }
+        @@media (max-width: 767.98px) {
+            .product-list-card .dataTables_wrapper > .row-fluid:last-child { align-items: flex-start; flex-direction: column; }
+        }
+    </style>
+}
 
-    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
-    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
-    <script type="text/javascript">
-        var $j = jQuery.noConflict();
-        $j(document).ready(function () {
-            $j('.delete').click(function (event) {
-                // var id = $(this).attr('id');
-                var comptd = $j(this).closest('td');
-                var comptr = comptd.closest('tr');
-                var id = comptr.find('.zoneId').val();
-
-
-                $j('<div title="Confirm Box"></div>').dialog({
-                    open: function (event, ui) {
-                        $j(this).html("Do You Want To Delete?");
-                    },
-                    close: function () {
-                        $j(this).remove();
-                    },
-                    resizable: false,
-                    autoOpen: true,
-                    height: 150,
-                    hide: "puff",
-                    show: "slide",
-                    //modal: true,
-                    position: {
-                        my: "center",
-                        at: "center"
-                    },
-                    buttons: {
-                        'Yes': function () {
-                            $j(this).dialog('close');
-                            window.location.href = "/MilkMaster/DeleteZone?Id=" + id; //+ "&&Id=" + id;
-
-                        },
-                        'No': function () {
-                            $j(this).dialog('close');
-                            // $.post('url/theOtherValueYouWantToPAss');
-                        }
-                    }
-                });
-                //            window.location.href = "/StockCategory_USA/DeleteStockCategory?Name=" + name + "&&Id=" + id;
-
+@section scripts {
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+    <script src="~/vendors/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/DT_bootstrap.js"></script>
+    <script>
+        $(function () {
+            $("#productDemandTable").dataTable({
+                iDisplayLength: 10,
+                aLengthMenu: [[10, 25, 50, 100, 200], [10, 25, 50, 100, 200]],
+                aaSorting: [[0, "asc"]],
+                aoColumnDefs: [{ "bSortable": false, "aTargets": [7, 10] }]
             });
-
-
-
-
-            function messageBox1(str) {
-                $("<div>" + str + "</div>").dialog({
-                    resizable: false,
-                    autoOpen: true,
-                    hide: "puff",
-                    show: "slide",
-                    height: 150,
-                    position: {
-                        my: "center",
-                        at: "center"
-                    },
-                    title: "Message...",
-                    buttons: {
-                        OK: function () { $(this).dialog("close"); }
-                    }
-
-                });
-            }
-
-
         });
     </script>
-</head>
-<body>
-    <div class="container-fluid">
-        <div class="row-fluid">
-            @if (ViewBag.Message != null)
-            {
-                <div class="alert alert-success">
-                    <button class="close" data-dismiss="alert">&times;</button>
-                    <strong>Success!</strong> @ViewBag.Message
-                </div>
-            }
+}
 
-            @if (ViewBag.Error != null)
-            {
-                <div class="alert alert-error">
-                    <button class="close" data-dismiss="alert">&times;</button>
-                    <strong>Error!</strong> @ViewBag.Error
-                </div>
-            }
-            <!--/span-->
-            <div class="span12" id="content">
-                <div class="row-fluid">
-                    <!-- block -->
-                    <div class="block">
-                        <div class="navbar navbar-inner block-header">
-                            <div class="muted pull-left">
-                                <h3>Product Demand <small>List</small></h3>
-                            </div>
-                        </div>
-                        @{
-                            sinhamarketingEntities db = new sinhamarketingEntities();
-                            int areaId = Convert.ToInt32(Session["areaid"]);
-                            int roleId = Convert.ToInt32(Session["RoleId"]);
-                            var access = db.MenuAccessUsers.Where(r => r.AreaId == areaId && r.RoleId == roleId && r.AccessMenuId == "ProductDemand").ToList();
-                            var create = access.Select(s => s.CreatePermission).FirstOrDefault();
-                            var delete = access.Select(s => s.CreatePermission).FirstOrDefault();
-                            var edit = access.Select(s => s.EditPermission).FirstOrDefault();
-
-                            if (Session["Role"] == "Super Admin")
-                            {
-                                <div class="block-content collapse in">
-                                    <div class="span12">
-                                        <div class="table-toolbar">
-                                            <div class="btn-group">
-                                                <a href="@Url.Action("CreateProductDemand", "ProductDemand")" class="btn btn-success"> <i class="icon-plus icon-white"></i> New Demand</a>
-                                            </div>
-
-                                        </div>
-                                        <div class="table-responsive pgntn">
-                                            <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered"
-                                                   id="example2">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Sl No</th>
-                                                        <th>Date</th>
-                                                        <th>
-                                                            Retailer
-                                                        </th>
-                                                        <th>
-                                                            Deposite
-                                                        </th>
-                                                        <th>
-                                                            Trip
-                                                        </th>
-
-                                                        <th>
-                                                            Total Order(Rs.)
-                                                        </th>
-                                                        <th>
-                                                            Total Vat(Rs.)
-                                                        </th>
-                                                        <th width="450px">
-                                                            <table border="0" class="chompa">
-                                                                <tr>
-                                                                    <th width="150px">Item</th>
-                                                                    <th width="100px">Demand</th>
-                                                                    <th width="100px">Amount</th>
-                                                                    <th width="100px">GST</th>
-                                                                </tr>
-                                                            </table>
-                                                        </th>
-                                                        <th>Creation</th>
-                                                        <th>Modification</th>
-                                                        <th>
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    @foreach (var item in Model)
-                                                    {
-                                                        slNo = slNo + 1;
-                                                        <tr class="odd gradeX">
-                                                            <td>
-                                                                @slNo
-                                                            </td>
-                                                            <td>@item.Date</td>
-                                                            <td>
-                                                                @(item.RetailerCode + "-" + item.RetailerName)
-                                                            </td>
-
-
-                                                            <td>
-                                                                @item.Deposite
-                                                            </td>
-                                                            <td>
-                                                                @item.TripName
-                                                            </td>
-
-                                                            <td>
-                                                                @item.TotalDemand
-                                                            </td>
-
-                                                            <td>
-                                                                @item.VatTotal
-                                                            </td>
-                                                            <td width="450px">
-                                                                @foreach (var fd in item.productListDetails)
-                                                                {
-                                                                    <table id="#example5" class="chompa table-bordered">
-
-
-                                                                        <tr>
-                                                                            <td width="150px">
-                                                                                @Html.DisplayFor(modelItem => fd.Product)
-                                                                            </td>
-                                                                            <td width="100px" style="text-align:right">
-                                                                                @Html.DisplayFor(modelItem => fd.Demand)
-                                                                            </td>
-                                                                            <td width="100px" style="text-align:right">
-                                                                                @Html.DisplayFor(modelItem => fd.Amount)
-                                                                            </td>
-                                                                            <td width="100px" style="text-align:right">
-                                                                                @Html.DisplayFor(modelItem => fd.ProductVat)
-                                                                            </td>
-
-                                                                        </tr>
-
-                                                                    </table>
-                                                                }
-                                                            </td>
-                                                            <td>@(item.CreationBy + "-(" + item.Creation + ")")</td>
-                                                            <td>@(item.ModificationBy + "-(" + item.Modification + ")")</td>
-                                                            <td>
-                                                                <a href="@Url.Action("EditProductDemand", "ProductDemand", new { id=item.Id})" class="btn btn-primary"> <i class="icon-pencil icon-white"></i> Edit </a>
-                                                                <a href="@Url.Action("EditProductDemandNew", "ProductDemand", new { id = item.Id })" class="btn btn-info"> <i class="icon-pencil icon-white"></i> Edit New </a>
-                                                                <a href="@Url.Action("EditedProductDemand", "ProductDemand", new { ProductDemandId = item.Id })" class="btn btn-danger"> <i class="icon-pencil icon-white"></i> Edit New </a>
-
-                                                            </td>
-                                                        </tr>
-                                                    }
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            }
-                            else
-                            {
-                                <div class="block-content collapse in">
-                                    <div class="span12">
-                                        @if (create == true)
-                                        {
-                                            <div class="table-toolbar">
-                                                <div class="btn-group">
-                                                    <a href="@Url.Action("CreateProductDemand", "ProductDemand")" class="btn btn-success"> <i class="icon-plus icon-white"></i> New Demand</a>
-                                                </div>
-
-                                            </div>
-                                        }
-                                        <div class="table-responsive pgntn">
-                                            <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered"
-                                                   id="example2">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Sl No</th>
-                                                        <th>Date</th>
-                                                        <th>
-                                                            Retailer
-                                                        </th>
-
-                                                        <th>
-                                                            Deposite
-                                                        </th>
-                                                        <th>
-                                                            Trip
-                                                        </th>
-
-                                                        <th>
-                                                            Total Order(Rs.)
-                                                        </th>
-                                                        <th>
-                                                            Total GST(Rs.)
-                                                        </th>
-                                                        <th width="450px">
-                                                            <table border="0" class="chompa">
-                                                                <tr>
-                                                                    <th width="150px">Item</th>
-                                                                    <th width="100px">Demand</th>
-                                                                    <th width="100px">Amount</th>
-                                                                    <th width="100px">GST</th>
-                                                                </tr>
-                                                            </table>
-                                                        </th>
-                                                        <th>Creation</th>
-                                                        <th>Modification</th>
-                                                        <th>
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    @foreach (var item in Model)
-                                                    {
-                                                        slNo = slNo + 1;
-                                                        <tr class="odd gradeX">
-                                                            <td>
-                                                                @slNo
-                                                            </td>
-                                                            <td>@item.Date</td>
-                                                            <td>
-                                                                @(item.RetailerCode + "-" + item.RetailerName)
-                                                            </td>
-
-                                                            <td>
-                                                                @item.Deposite
-                                                            </td>
-                                                            <td>
-                                                                @item.TripName
-                                                            </td>
-
-                                                            <td>
-                                                                @item.TotalDemand
-                                                            </td>
-
-                                                            <td>
-                                                                @item.VatTotal
-                                                            </td>
-                                                            <td width="450px">
-                                                                @foreach (var fd in item.productListDetails)
-                                                                {
-                                                                    <table id="#example5" class="chompa table-bordered">
-
-
-                                                                        <tr>
-                                                                            <td width="150px">
-                                                                                @Html.DisplayFor(modelItem => fd.Product)
-                                                                            </td>
-                                                                            <td width="100px" style="text-align:right">
-                                                                                @Html.DisplayFor(modelItem => fd.Demand)
-                                                                            </td>
-                                                                            <td width="100px" style="text-align:right">
-                                                                                @Html.DisplayFor(modelItem => fd.Amount)
-                                                                            </td>
-                                                                            <td width="100px" style="text-align:right">
-                                                                                @Html.DisplayFor(modelItem => fd.ProductVat)
-                                                                            </td>
-
-                                                                        </tr>
-
-                                                                    </table>
-                                                                }
-                                                            </td>
-                                                            <td>@(item.CreationBy + "-(" + item.Creation + ")")</td>
-                                                            <td>@(item.ModificationBy + "-(" + item.Modification + ")")</td>
-                                                            @if (edit == true)
-                                                            {
-                                                                <td>
-                                                                    <a href="@Url.Action("EditProductDemand", "ProductDemand", new { id=item.Id})" class="btn btn-primary"> <i class="icon-pencil icon-white"></i> Edit </a>
-                                                                    <a href="@Url.Action("EditProductDemandNew", "ProductDemand", new { id = item.Id })" class="btn btn-info"> <i class="icon-pencil icon-white"></i> Edit New </a>
-                                                                    <a href="@Url.Action("EditedProductDemand", "ProductDemand", new { ProductDemandId = item.Id })" class="btn btn-danger"> <i class="icon-pencil icon-white"></i> Edit New </a>
-                                                                </td>
-                                                            }
-                                                        </tr>
-                                                    }
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            }
-                        }
-                    </div>
-                </div>
-            </div>
+<div class="page-header d-print-none mb-4">
+    <div class="row align-items-center">
+        <div class="col">
+            <h2 class="page-title">Product Demand</h2>
+            <div class="text-secondary mt-1">Review and manage retailer product demand entries.</div>
         </div>
     </div>
-</body>
-</html>
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success mb-4" role="alert"><strong>Success:</strong> @ViewBag.Message</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger mb-4" role="alert"><strong>Error:</strong> @ViewBag.Error</div>
+}
+
+<div class="card product-list-card">
+    <div class="card-header">
+        <div class="product-list-toolbar w-100">
+            <h3 class="card-title mb-0">Product Demand List</h3>
+            @if (isSuperAdmin || canCreate)
+            {
+                <a href="@Url.Action("CreateProductDemand", "ProductDemand")" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                    New Demand
+                </a>
+            }
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="product-list-scroll">
+            <table class="table table-vcenter table-hover" id="productDemandTable">
+                <thead>
+                    <tr>
+                        <th>Sl No</th>
+                        <th>Date</th>
+                        <th>Retailer</th>
+                        <th>Deposit</th>
+                        <th>Trip</th>
+                        <th>Total Order (Rs.)</th>
+                        <th>@(isSuperAdmin ? "Total Vat (Rs.)" : "Total GST (Rs.)")</th>
+                        <th>Items / Demand / Amount / GST</th>
+                        <th>Created</th>
+                        <th>Modified</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        slNo++;
+                        <tr>
+                            <td class="product-list-number">@slNo</td>
+                            <td>@item.Date</td>
+                            <td class="product-retailer">@(item.RetailerCode + "-" + item.RetailerName)</td>
+                            <td>@item.Deposite</td>
+                            <td><span class="badge bg-blue-lt">@item.TripName</span></td>
+                            <td>@item.TotalDemand</td>
+                            <td>@item.VatTotal</td>
+                            <td class="product-items">
+                                <div class="product-item-row product-item-header">
+                                    <span>Item</span><span class="product-item-number">Demand</span><span class="product-item-number">Amount</span><span class="product-item-number">GST</span>
+                                </div>
+                                @foreach (var fd in item.productListDetails)
+                                {
+                                    <div class="product-item-row">
+                                        <span>@fd.Product</span>
+                                        <span class="product-item-number">@fd.Demand</span>
+                                        <span class="product-item-number">@fd.Amount</span>
+                                        <span class="product-item-number">@fd.ProductVat</span>
+                                    </div>
+                                }
+                            </td>
+                            <td class="product-meta">@(item.CreationBy + "-(" + item.Creation + ")")</td>
+                            <td class="product-meta">@(item.ModificationBy + "-(" + item.Modification + ")")</td>
+                            <td>
+                                @if (isSuperAdmin || canEdit)
+                                {
+                                    <div class="product-actions">
+                                        <a href="@Url.Action("EditProductDemand", "ProductDemand", new { id = item.Id })" class="btn btn-sm product-action-edit">Edit</a>
+                                        <a href="@Url.Action("EditProductDemandNew", "ProductDemand", new { id = item.Id })" class="btn btn-sm product-action-new">Edit New</a>
+                                        <a href="@Url.Action("EditedProductDemand", "ProductDemand", new { ProductDemandId = item.Id })" class="btn btn-sm product-action-track">Edit Track</a>
+                                    </div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

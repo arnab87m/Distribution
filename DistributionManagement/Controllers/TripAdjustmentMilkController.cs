@@ -41,184 +41,359 @@ namespace DistributionManagement.Controllers
 
         public ActionResult CreateMilkTripAdjustment(int RetailerId,string date, int shift)
         {
-            
             var culture = "es-AR";
             string dateFormat = "dd/MM/yyyy";
-            var Date = DateTime.ParseExact(date, dateFormat, CultureInfo.CreateSpecificCulture(culture));
+            DateTime Date;
+            if (!DateTime.TryParseExact(date, dateFormat, CultureInfo.CreateSpecificCulture(culture),
+                DateTimeStyles.None, out Date))
+            {
+                return HttpNotFound("Invalid date.");
+            }
+
             long areaId = Convert.ToInt32(Session["areaid"]);
-            TripAdjustmentModelView model = new TripAdjustmentModelView();
-            List<MilkTripAdjustment> milkDemandList = new List<MilkTripAdjustment>();
+            TripAdjustmentModelView model = new TripAdjustmentModelView
+            {
+                Date = date,
+                ShiftId = shift
+            };
+
             using (sinhamarketingEntities db = new sinhamarketingEntities())
             {
-                
-                if (RetailerId == 10000000)
-                {
-                    if (shift == 1)
+                var demandDetails = db.MilkDemandDetails
+                    .Where(r => r.MilkDemand.AreaId == areaId
+                        && r.MilkDemand.DateTime == Date
+                        && (shift != 1 || r.MorningDemand != 0)
+                        && (shift == 1 || r.EveningDemand != 0)
+                        && (RetailerId == 10000000 || r.MilkDemand.RetailerId == RetailerId))
+                    .Select(s => new MilkTripAdjustment
                     {
-                        model.Date = date;
-                        model.ShiftId = shift;
-                        var demandDetails = db.MilkDemandDetails.Include("MilkDemand").Include("MilkDemand.Retailer_Mstr")
-                            .Where(r => r.MilkDemand.AreaId == areaId && r.MorningDemand != 0 && r.MilkDemand.DateTime == Date)
-                            //.GroupBy(q => new { q})
-                            .Select(s => new MilkTripAdjustment
-                            {
-                                RetailerId = s.MilkDemand.RetailerId,
-                                RetailerCode = s.MilkDemand.Retailer_MSTR.RetailerCode,
-                                ZoneId = s.MilkDemand.Retailer_MSTR.ZoneCode,
-                                TripId = s.MilkDemand.Trip,
-                                TripCode = s.Trip_MSTR.TripId,
-                                TripName = s.Trip_MSTR.TripDescription,
-                                MilkType = s.MilkType_MSTR.MilkType,
-                                MilkTypeId = s.MilkTypeId,
-                                TotalDemand = s.MorningDemand,
-                                MorningDemand = s.MorningDemand,
-                                zoneName = s.MilkDemand.Retailer_MSTR.Zone_MSTR.Area,
+                        RetailerId = s.MilkDemand.RetailerId,
+                        RetailerCode = s.MilkDemand.Retailer_MSTR.RetailerCode,
+                        ZoneId = s.MilkDemand.Retailer_MSTR.ZoneCode,
+                        TripId = s.MilkDemand.Trip,
+                        TripCode = s.Trip_MSTR.TripId,
+                        TripName = s.Trip_MSTR.TripDescription,
+                        MilkType = s.MilkType_MSTR.MilkType,
+                        MilkTypeId = s.MilkTypeId,
+                        TotalDemand = shift == 1 ? s.MorningDemand : s.EveningDemand,
+                        MorningDemand = shift == 1 ? s.MorningDemand : s.EveningDemand,
+                        zoneName = s.MilkDemand.Retailer_MSTR.Zone_MSTR.Area
+                    })
+                    .OrderBy(r => r.ZoneId)
+                    .ThenBy(r => r.RetailerId)
+                    .ThenBy(r => r.TripId)
+                    .ToList();
 
-                            }).OrderBy(r => r.ZoneId).ThenBy(r => r.RetailerId).ThenBy(r => r.TripId).ToList();
-
-                        //.OrderBy(r => r.TripCode).ThenBy(r => r.ZoneId).ThenBy(r => r.RetailerId).ToList();
-
-                        var final = demandDetails.GroupBy(g => new { g.MilkTypeId, g.RetailerId }).Select(s => new FinalMilkList
-                        {
-
-                            RetailerId = s.Select(q => q.RetailerId).FirstOrDefault(),
-                            MilkTypeId = s.Select(q => q.MilkTypeId).FirstOrDefault(),
-                        }).ToList();
-
-                        if (demandDetails == null)
-                            return null;
-
-                        model.TripMilkAdjustment = demandDetails;
-                        model.finalMilkList = final;
-                        return PartialView(model);
-                    }
-                    else
+                model.TripMilkAdjustment = demandDetails;
+                model.finalMilkList = demandDetails
+                    .GroupBy(g => new { g.MilkTypeId, g.RetailerId })
+                    .Select(g => new FinalMilkList
                     {
-                        model.Date = date;
-                        model.ShiftId = shift;
-                        var demandDetails = db.MilkDemandDetails.Include("MilkDemand").Include("MilkDemand.Retailer_Mstr")
-                            .Where(r => r.MilkDemand.AreaId == areaId && r.EveningDemand != 0 && r.MilkDemand.DateTime == Date)
-                            //.GroupBy(q => new { q})
-                            .Select(s => new MilkTripAdjustment
-                            {
-                                RetailerId = s.MilkDemand.RetailerId,
-                                RetailerCode = s.MilkDemand.Retailer_MSTR.RetailerCode,
-                                ZoneId = s.MilkDemand.Retailer_MSTR.ZoneCode,
-                                TripId = s.MilkDemand.Trip,
-                                TripCode = s.Trip_MSTR.TripId,
-                                TripName = s.Trip_MSTR.TripDescription,
-                                MilkType = s.MilkType_MSTR.MilkType,
-                                MilkTypeId = s.MilkTypeId,
-                                TotalDemand = s.EveningDemand,
-                                MorningDemand = s.EveningDemand,
-                                zoneName = s.MilkDemand.Retailer_MSTR.Zone_MSTR.Area,
+                        RetailerId = g.Key.RetailerId,
+                        MilkTypeId = g.Key.MilkTypeId
+                    })
+                    .ToList();
 
-                            }).OrderBy(r => r.ZoneId).ThenBy(r => r.RetailerId).ThenBy(r => r.TripId).ToList();
-                        // .OrderBy(r => r.TripCode).ThenBy(r => r.ZoneId).ThenBy(r => r.RetailerId).ToList();
-
-                        var final = demandDetails.GroupBy(g => new { g.MilkTypeId, g.RetailerId }).Select(s => new FinalMilkList
-                        {
-
-                            RetailerId = s.Select(q => q.RetailerId).FirstOrDefault(),
-                            MilkTypeId = s.Select(q => q.MilkTypeId).FirstOrDefault(),
-                        }).ToList();
-
-                        if (demandDetails == null)
-                            return null;
-
-                        model.TripMilkAdjustment = demandDetails;
-                        model.finalMilkList = final;
-                        return PartialView(model);
-
-                    }
-                }
-
-                else {
-
-                    if (shift == 1)
-                    {
-                        model.Date = date;
-                        model.ShiftId = shift;
-                        var demandDetails = db.MilkDemandDetails.Include("MilkDemand").Include("MilkDemand.Retailer_Mstr")
-                            .Where(r => r.MilkDemand.AreaId == areaId && r.MorningDemand != 0 && r.MilkDemand.DateTime == Date && r.MilkDemand.RetailerId==RetailerId)
-                            //.GroupBy(q => new { q})
-                            .Select(s => new MilkTripAdjustment
-                            {
-                                RetailerId = s.MilkDemand.RetailerId,
-                                RetailerCode = s.MilkDemand.Retailer_MSTR.RetailerCode,
-                                ZoneId = s.MilkDemand.Retailer_MSTR.ZoneCode,
-                                TripId = s.MilkDemand.Trip,
-                                TripCode = s.Trip_MSTR.TripId,
-                                TripName = s.Trip_MSTR.TripDescription,
-                                MilkType = s.MilkType_MSTR.MilkType,
-                                MilkTypeId = s.MilkTypeId,
-                                TotalDemand = s.MorningDemand,
-                                MorningDemand = s.MorningDemand,
-                                zoneName = s.MilkDemand.Retailer_MSTR.Zone_MSTR.Area,
-
-                            }).OrderBy(r => r.ZoneId).ThenBy(r => r.RetailerId).ThenBy(r => r.TripId).ToList();
-
-                        //.OrderBy(r => r.TripCode).ThenBy(r => r.ZoneId).ThenBy(r => r.RetailerId).ToList();
-
-                        var final = demandDetails.GroupBy(g => new { g.MilkTypeId, g.RetailerId }).Select(s => new FinalMilkList
-                        {
-
-                            RetailerId = s.Select(q => q.RetailerId).FirstOrDefault(),
-                            MilkTypeId = s.Select(q => q.MilkTypeId).FirstOrDefault(),
-                        }).ToList();
-
-                        if (demandDetails == null)
-                            return null;
-
-                        model.TripMilkAdjustment = demandDetails;
-                        model.finalMilkList = final;
-                        return PartialView(model);
-                    }
-                    else
-                    {
-                        model.Date = date;
-                        model.ShiftId = shift;
-                        var demandDetails = db.MilkDemandDetails.Include("MilkDemand").Include("MilkDemand.Retailer_Mstr")
-                            .Where(r => r.MilkDemand.AreaId == areaId && r.EveningDemand != 0 && r.MilkDemand.DateTime == Date && r.MilkDemand.RetailerId == RetailerId)
-                            //.GroupBy(q => new { q})
-                            .Select(s => new MilkTripAdjustment
-                            {
-                                RetailerId = s.MilkDemand.RetailerId,
-                                RetailerCode = s.MilkDemand.Retailer_MSTR.RetailerCode,
-                                ZoneId = s.MilkDemand.Retailer_MSTR.ZoneCode,
-                                TripId = s.MilkDemand.Trip,
-                                TripCode = s.Trip_MSTR.TripId,
-                                TripName = s.Trip_MSTR.TripDescription,
-                                MilkType = s.MilkType_MSTR.MilkType,
-                                MilkTypeId = s.MilkTypeId,
-                                TotalDemand = s.EveningDemand,
-                                MorningDemand = s.EveningDemand,
-                                zoneName = s.MilkDemand.Retailer_MSTR.Zone_MSTR.Area,
-
-                            }).OrderBy(r => r.ZoneId).ThenBy(r => r.RetailerId).ThenBy(r => r.TripId).ToList();
-                        // .OrderBy(r => r.TripCode).ThenBy(r => r.ZoneId).ThenBy(r => r.RetailerId).ToList();
-
-                        var final = demandDetails.GroupBy(g => new { g.MilkTypeId, g.RetailerId }).Select(s => new FinalMilkList
-                        {
-
-                            RetailerId = s.Select(q => q.RetailerId).FirstOrDefault(),
-                            MilkTypeId = s.Select(q => q.MilkTypeId).FirstOrDefault(),
-                        }).ToList();
-
-                        if (demandDetails == null)
-                            return null;
-
-                        model.TripMilkAdjustment = demandDetails;
-                        model.finalMilkList = final;
-                        return PartialView(model);
-
-                    }
-                }
+                return PartialView(model);
             }
         }
 
         [HttpPost]
         public ActionResult AdjustmentOfMilkTrip(FormCollection collection)
+        {
+            if (collection == null)
+                return RedirectToAction("MilkTripAdjustment", new { Err = "Invalid request." });
+
+            try
+            {
+                int userId = Convert.ToInt32(Session["userid"]);
+                long areaId = Convert.ToInt32(Session["areaid"]);
+                int fYear = Convert.ToInt32(Session["fid"]);
+
+                string dateText = collection["Date"];
+                DateTime date;
+                if (!DateTime.TryParseExact(dateText, "dd/MM/yyyy",
+                    CultureInfo.CreateSpecificCulture("es-AR"), DateTimeStyles.None, out date))
+                {
+                    return RedirectToAction("MilkTripAdjustment", new { Err = "Invalid date.", date = dateText });
+                }
+
+                int shiftId = Convert.ToInt32(collection["ShiftId"]);
+                string[] zoneIds = GetFormArray(collection, "ZoneId");
+                string[] retailerIds = GetFormArray(collection, "RetailerId");
+                string[] milkTypeIds = GetFormArray(collection, "MilkTypeId");
+
+                if (zoneIds.Length == 0 || zoneIds.Length != retailerIds.Length ||
+                    zoneIds.Length != milkTypeIds.Length)
+                {
+                    return RedirectToAction("MilkTripAdjustment", new { Err = "Invalid adjustment data.", date = dateText });
+                }
+
+                List<MilkTripAdjustment> adjustments = new List<MilkTripAdjustment>();
+                for (int i = 0; i < zoneIds.Length; i++)
+                {
+                    MilkTripAdjustment adjustment = new MilkTripAdjustment
+                    {
+                        ZoneId = ParseInt64(zoneIds[i]),
+                        RetailerId = ParseInt64(retailerIds[i]),
+                        MilkTypeId = ParseInt64(milkTypeIds[i])
+                    };
+
+                    for (int tripNumber = 1; tripNumber <= 15; tripNumber++)
+                    {
+                        decimal? demand = ParseNullableDecimal(GetFormValue(collection, "Trip" + tripNumber, i));
+                        SetTripDemand(adjustment, tripNumber, demand);
+                    }
+
+                    adjustments.Add(adjustment);
+                }
+
+                using (TransactionScope scope = TransactionUtils.CreateTransactionScope())
+                using (sinhamarketingEntities db = new sinhamarketingEntities())
+                {
+                    HashSet<long> retailerIdSet = new HashSet<long>(
+                        adjustments.Select(a => a.RetailerId).Distinct());
+
+                    List<Trip_MSTR> trips = db.Trip_MSTR
+                        .Where(t => t.AreaId == areaId)
+                        .OrderBy(t => t.TripId)
+                        .ToList();
+
+                    long cashBankId = db.Bank_MSTR
+                        .Where(b => b.AreaId == areaId &&
+                            b.Name != null &&
+                            b.Name.Trim().ToUpper() == "CASH")
+                        .Select(b => b.Id)
+                        .FirstOrDefault();
+
+                    Dictionary<string, MilkSalesRate_MSTR> rates = db.MilkSalesRate_MSTR
+                        .Where(r => r.AreaId == areaId)
+                        .AsEnumerable()
+                        .GroupBy(r => r.MilkCode + "|" + r.ZoneCode)
+                        .ToDictionary(g => g.Key, g => g.First());
+
+                    Dictionary<long, Retailer_MSTR> retailers = db.Retailer_MSTR
+                        .Where(r => r.AreaId == areaId && retailerIdSet.Contains(r.Id))
+                        .ToList()
+                        .ToDictionary(r => r.Id);
+
+                    List<MilkDemand> demandRecords = db.MilkDemands
+                        .Where(m => m.AreaId == areaId
+                            && m.DateTime == date
+                            && m.RetailerId != 0)
+                        .ToList();
+
+                    List<MilkDemandDetail> demandDetails = db.MilkDemandDetails
+                        .Include("MilkDemand")
+                        .Where(d => d.MilkDemand.AreaId == areaId
+                            && d.MilkDemand.DateTime == date)
+                        .ToList();
+
+                    Dictionary<string, MilkDemand> demandsByKey = demandRecords
+                        .GroupBy(m => (m.Trip ?? 0) + "|" + m.RetailerId)
+                        .ToDictionary(g => g.Key, g => g.First());
+
+                    Dictionary<string, MilkDemandDetail> detailsByKey = demandDetails
+                        .GroupBy(d => (d.TripId ?? 0) + "|" + d.MilkDemand.RetailerId + "|" + d.MilkTypeId)
+                        .ToDictionary(g => g.Key, g => g.First());
+
+                    foreach (Trip_MSTR trip in trips)
+                    {
+                        int tripNumber;
+                        if (!int.TryParse(trip.TripId, out tripNumber) || tripNumber < 1 || tripNumber > 15)
+                            continue;
+
+                        long actualTripId = trip.Id;
+                        foreach (MilkTripAdjustment adjustment in adjustments)
+                        {
+                            decimal newDemand = GetTripDemand(adjustment, tripNumber) ?? 0m;
+                            Retailer_MSTR retailer;
+                            if (!retailers.TryGetValue(adjustment.RetailerId, out retailer))
+                                continue;
+
+                            retailer.ClosingBalance = retailer.ClosingBalance ?? 0m;
+
+                            MilkSalesRate_MSTR rate;
+                            string rateKey = adjustment.MilkTypeId + "|" + (adjustment.ZoneId ?? 0);
+                            decimal? salePrice = rates.TryGetValue(rateKey, out rate)
+                                ? rate.RetailerPrice
+                                : 0m;
+                            decimal effectivePrice = salePrice ?? 0m;
+
+                            string demandKey = actualTripId + "|" + adjustment.RetailerId;
+                            MilkDemand mainDemand;
+                            demandsByKey.TryGetValue(demandKey, out mainDemand);
+
+                            string detailKey = actualTripId + "|" + adjustment.RetailerId + "|" + adjustment.MilkTypeId;
+                            MilkDemandDetail detail;
+                            detailsByKey.TryGetValue(detailKey, out detail);
+
+                            if (newDemand == 0m && detail == null)
+                                continue;
+
+                            decimal oldDemand;
+                            if (detail != null)
+                            {
+                                oldDemand = shiftId == 1
+                                    ? (detail.MorningDemand ?? 0m)
+                                    : (detail.EveningDemand ?? 0m);
+
+                                if (newDemand == oldDemand)
+                                    continue;
+
+                                decimal detailRate = detail.Rate ?? effectivePrice;
+                                mainDemand.TotalDemand = (mainDemand.TotalDemand ?? 0m)
+                                    + (newDemand * detailRate)
+                                    - (oldDemand * detailRate);
+
+                                retailer.ClosingBalance = (retailer.ClosingBalance ?? 0m)
+                                    - (effectivePrice * newDemand)
+                                    + (detailRate * oldDemand);
+
+                                mainDemand.OpeningBalance = (retailer.ClosingBalance ?? 0m)
+                                    + (mainDemand.TotalDemand ?? 0m)
+                                    - (mainDemand.Deposite ?? 0m);
+                                mainDemand.ClosingBalance = retailer.ClosingBalance;
+
+                                if (shiftId == 1)
+                                    detail.MorningDemand = newDemand;
+                                else
+                                    detail.EveningDemand = newDemand;
+                            }
+                            else
+                            {
+                                if (mainDemand == null)
+                                {
+                                    mainDemand = new MilkDemand
+                                    {
+                                        RetailerId = adjustment.RetailerId,
+                                        OpeningBalance = retailer.ClosingBalance,
+                                        Trip = actualTripId,
+                                        Deposite = 0,
+                                        TotalDemand = 0,
+                                        CreatedBy = userId,
+                                        CreatedOn = DateTime.Now,
+                                        BankId = cashBankId,
+                                        AreaId = areaId,
+                                        FyId = fYear,
+                                        Date = dateText,
+                                        DateTime = date
+                                    };
+                                    db.MilkDemands.Add(mainDemand);
+                                    demandsByKey[demandKey] = mainDemand;
+                                }
+
+                                detail = new MilkDemandDetail
+                                {
+                                    MilkDemand = mainDemand,
+                                    MilkTypeId = adjustment.MilkTypeId,
+                                    MorningDemand = shiftId == 1 ? (decimal?)newDemand : 0m,
+                                    EveningDemand = shiftId == 1 ? 0m : (decimal?)newDemand,
+                                    Rate = effectivePrice,
+                                    TripId = actualTripId
+                                };
+                                db.MilkDemandDetails.Add(detail);
+                                detailsByKey[detailKey] = detail;
+
+                                mainDemand.TotalDemand = (mainDemand.TotalDemand ?? 0m)
+                                    + effectivePrice * newDemand;
+                                retailer.ClosingBalance = (retailer.ClosingBalance ?? 0m)
+                                    - effectivePrice * newDemand;
+                                mainDemand.OpeningBalance = (retailer.ClosingBalance ?? 0m)
+                                    + (mainDemand.TotalDemand ?? 0m)
+                                    - (mainDemand.Deposite ?? 0m);
+                                mainDemand.ClosingBalance = retailer.ClosingBalance;
+                            }
+                        }
+                    }
+
+                    db.SaveChanges();
+                    scope.Complete();
+                }
+
+                return RedirectToAction("MilkTripAdjustment",
+                    new { Msg = "Trip adjustment successfully saved", date = dateText });
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
+        private static string[] GetFormArray(FormCollection collection, string name)
+        {
+            string value = collection[name];
+            return String.IsNullOrWhiteSpace(value)
+                ? new string[0]
+                : value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+        }
+
+        private static string GetFormValue(FormCollection collection, string name, int index)
+        {
+            string[] values = GetFormArray(collection, name);
+            return index < values.Length ? values[index] : String.Empty;
+        }
+
+        private static long ParseInt64(string value)
+        {
+            long result;
+            return Int64.TryParse(value, out result) ? result : 0;
+        }
+
+        private static decimal? ParseNullableDecimal(string value)
+        {
+            decimal result;
+            return Decimal.TryParse(value, NumberStyles.Any,
+                CultureInfo.InvariantCulture, out result) ? result : (decimal?)null;
+        }
+
+        private static decimal? GetTripDemand(MilkTripAdjustment adjustment, int tripNumber)
+        {
+            switch (tripNumber)
+            {
+                case 1: return adjustment.Trip1;
+                case 2: return adjustment.Trip2;
+                case 3: return adjustment.Trip3;
+                case 4: return adjustment.Trip4;
+                case 5: return adjustment.Trip5;
+                case 6: return adjustment.Trip6;
+                case 7: return adjustment.Trip7;
+                case 8: return adjustment.Trip8;
+                case 9: return adjustment.Trip9;
+                case 10: return adjustment.Trip10;
+                case 11: return adjustment.Trip11;
+                case 12: return adjustment.Trip12;
+                case 13: return adjustment.Trip13;
+                case 14: return adjustment.Trip14;
+                case 15: return adjustment.Trip15;
+                default: return null;
+            }
+        }
+
+        private static void SetTripDemand(MilkTripAdjustment adjustment, int tripNumber, decimal? demand)
+        {
+            switch (tripNumber)
+            {
+                case 1: adjustment.Trip1 = demand; break;
+                case 2: adjustment.Trip2 = demand; break;
+                case 3: adjustment.Trip3 = demand; break;
+                case 4: adjustment.Trip4 = demand; break;
+                case 5: adjustment.Trip5 = demand; break;
+                case 6: adjustment.Trip6 = demand; break;
+                case 7: adjustment.Trip7 = demand; break;
+                case 8: adjustment.Trip8 = demand; break;
+                case 9: adjustment.Trip9 = demand; break;
+                case 10: adjustment.Trip10 = demand; break;
+                case 11: adjustment.Trip11 = demand; break;
+                case 12: adjustment.Trip12 = demand; break;
+                case 13: adjustment.Trip13 = demand; break;
+                case 14: adjustment.Trip14 = demand; break;
+                case 15: adjustment.Trip15 = demand; break;
+            }
+        }
+
+#if false
+        private ActionResult AdjustmentOfMilkTripLegacy(FormCollection collection)
         {
           //  var scope = new System.Transactions.TransactionScope(
           //      // a new transaction will always be created
@@ -752,5 +927,6 @@ namespace DistributionManagement.Controllers
                 throw ex;
             }
         }
+#endif
     }
 }

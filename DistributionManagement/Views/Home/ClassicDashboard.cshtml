@@ -1,0 +1,17 @@
+﻿@{
+    ViewBag.Title = "Classic Navigation";
+}
+
+<div class="container-fluid">
+    <div class="row-fluid">
+        <div class="span12" id="content">
+            <div class="hdng_outr">
+                <div class="hdng_txt">Classic Navigation</div>
+            </div>
+            <p>Use the existing menu above to access the application modules.</p>
+            <a class="btn btn-primary" href="@Url.Action("DashBoard", "Home", new { id = Session["areaid"] })">
+                Return to the new dashboard
+            </a>
+        </div>
+    </div>
+</div>

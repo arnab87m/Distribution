@@ -1,9 +1,9 @@
 ﻿@model DistributionManagement.Models.DailyMilkDemandReportModelView
 @using DistributionManagement.Models
 @{
-    ViewBag.Title = "DailyMilkDemandDetails";
-    // Layout = "~/Views/Shared/_Layout.cshtml";
+    // Layout = null;
     Layout = null;
+    ViewBag.Title = "Zone-wise Cash Details";
     int slNo = 0;
 }
 
@@ -83,7 +83,7 @@
                                     @Html.HiddenFor(m => zonewise.FirstOrDefault().dateFrom, new { @class = "dtFrm" })
                                     @Html.HiddenFor(m => zonewise.FirstOrDefault().dateTo, new { @class = "dtTo" })
                                     @Html.HiddenFor(m => zonewise.FirstOrDefault().ZoneId, new { @class = "zonId" })
-                                 
+
                                  </td>
                                 <td>@zonewise.FirstOrDefault().zoneArea</td>
                                 @foreach (var grp in List)
@@ -111,7 +111,7 @@
 
                         <tr>
                             @{var bankwise = Model.milkDemandList.GroupBy(g=>g.BankName).ToList();
-                          
+
                             }
                             <td colspan="4">Total</td>
                             @foreach (var grp in List)
@@ -157,7 +157,7 @@
                                             chk++;
 
                                         }
-                                    
+
                                     if (chk == 0)
                                     {
                                         <td>0</td>
@@ -178,6 +178,3 @@
     </div>
     <!-- /block -->
 </div>
-
-
-

@@ -1,12 +1,10 @@
 ﻿@model DistributionManagement.Models.Trip_MSTR
 
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Edit Trip";
 }
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Trip</title>
+
     <!-- Bootstrap -->
 
     <style>
@@ -16,8 +14,6 @@
     </style>
 
 
-</head>
-<body>
 
     <div class="container-fluid">
         <div class="row-fluid">
@@ -50,7 +46,7 @@
 
                                     <fieldset>
                                         @Html.HiddenFor(m=>m.AreaId)
-                              
+
                                         <div class="control-group">
                                             <label class="control-label">Trip Code<span class="required">*</span></label>
                                             <div class="controls">
@@ -103,6 +99,3 @@
 
         </div>
     </div>
-</body>
-</html>
-

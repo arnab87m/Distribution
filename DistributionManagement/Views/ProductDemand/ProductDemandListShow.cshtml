@@ -1,315 +1,150 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
-
 @{
-
-    int slNo = 0;
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Product Demand";
 }
-<head>
-    <title>Forms</title>
-    <!-- Bootstrap -->
-    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+
+@section styles {
     <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
-    <script src="~/vendors/bootstrap-datepicker.js"></script>
-    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
-    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
-
     <style>
-        .field-validation-error {
-            color: red;
-        }
-
-        .ui-autocomplete-loading {
-            background: white url('../../Images/ajax-loader(1).gif') right center no-repeat;
-        }
+        .product-demand-search .ui-autocomplete { z-index: 1100; }
+        .product-demand-search .ui-datepicker { z-index: 1100 !important; }
+        .product-demand-search .ui-autocomplete-loading { background: white url('../../Images/ajax-loader(1).gif') right center no-repeat; }
+        .ui-datepicker { border: 1px solid var(--tblr-border-color, #dce2e8); border-radius: .5rem; box-shadow: 0 .5rem 1rem rgba(24,36,51,.12); padding: .5rem; }
     </style>
+}
+
+@section scripts {
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+    <script src="~/Scripts/jquery-ui-1.11.3.js"></script>
     <script>
-        $(document).ready(function () {
-            $(".datepicker").datepicker();
-        });
+        $(function () {
+            $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
 
-    </script>
-
-
-    <script type="text/javascript">
-        var $j = jQuery.noConflict();
-        $j(document).ready(function () {
-            $j("#RetailerCode").autocomplete({
+            $("#RetailerCode").autocomplete({
                 source: function (request, response) {
-                    $j.ajax({
+                    $.ajax({
                         url: '/MilkDemand/getRetail',
                         data: { query: request.term },
                         dataType: 'json',
                         type: 'POST',
                         success: function (data) {
                             response($.map(data, function (item) {
-
-                                return {
-                                    value: item.Id,
-                                    label: item.Code
-                                }
+                                return { value: item.Id, label: item.Code };
                             }));
                         }
-                    })
+                    });
                 },
                 select: function (event, ui) {
-
-                    if (ui.item == null || ui.item == undefined) {
-                        $j('#RetailerCode').val('');
+                    if (!ui.item) {
+                        $("#RetailerCode").val('');
+                        return;
                     }
-                    else {
 
-                        $j.get('/ProductDemand/getRetailDetails', { code: ui.item.value }, function (data, status) {
+                    $.get('/ProductDemand/getRetailDetails', { code: ui.item.value }, function (data) {
+                        if (!data) {
+                            $("#RetailerCode").val('');
+                            return;
+                        }
 
-                            if (data == '') {
-                                $('#RetailerCode').val('');
-
-                            }
-
-                            else {
-                                $j('#RetailerId').val(data.retId);
-                                $j('#RetailerCode').val(data.retCode);
-                                $j('#RetailerName').val(data.name);
-                                //$j('#Zone').val(data.zone);
-                                //$j("#OpeningBalance").val(data.closingBal);
-                                //$j(".perClo").val(data.closingBal);
-                                //$j(".secClo").val(data.closingBal);
-                                //$j("#TripName").val(data.TripName);
-                                //$j("#Trip").val(data.TripId);
-                            }
-                        });
-                    }
+                        $("#RetailerId").val(data.retId);
+                        $("#RetailerCode").val(data.retCode);
+                        $("#RetailerName").val(data.name);
+                    });
                 },
-
                 minLength: 1,
                 autoFocus: true
             });
-        });
-    </script>
 
+            function showSearchError(message) {
+                $("#searchMessage").text(message).removeClass("d-none");
+            }
 
+            $("#btnshow").on("click", function () {
+                var fromDate = $("#DateFrom").val();
+                var toDate = $("#DateTo").val();
+                var retailerId = $("#RetailerId").val();
 
-
-
-    <script type="text/javascript">
-        var $j = jQuery.noConflict();
-        $j(document).ready(function () {
-            $j('#btnshow').click(function () {
-              //  $j("#please-wait").show();
-                var fromdate = $j("#DateFrom").val();
-                var todate = $j("#DateTo").val();
-                var retailerId = $j("#RetailerId").val();
-
-                if (fromdate == "") {
-                    messageBox1("Please Enter From Date")
+                if (!fromDate) {
+                    showSearchError("Please enter a From Date.");
+                    return false;
+                }
+                if (!toDate) {
+                    showSearchError("Please enter a To Date.");
                     return false;
                 }
 
-                if (todate == "") {
-                    messageBox1("Please Enter To Date")
-                    return false;
-                }
-
-                if (retailerId == "") {
+                if (!retailerId) {
                     retailerId = 10000000;
                 }
 
-
-                //if ((Date.parse(fromdate)) > (Date.parse(todate))) {
-                //    messageBox1("From Date cannot be greater than To Date")
-                //    return false;
-                //}
-
-                window.location.href = "/ProductDemand/ProductDemandList?retailerId=" + retailerId + "&&dateFrom=" + fromdate + "&&DateTo=" + todate;
-                //$j.post("/MilkDemand/MilkDemandList", { retailerId: retailerId, dateFrom: fromdate, DateTo: todate }, function (data) {
-                //    $j("#CustomerDetails").css("display", "block");
-                //    $j("#CustomerDetails").html(data);
-                //    $j("#btnshow").show();
-                //    $j("#please-wait").hide();
-                //});
-
-                // window.location.href = "/DemandReport/DailyMilkDemandDetails?date=" + fromdate + "&&shift=" + Shift;
-
-                $j("#pdf").show();
-                $j("#excel").show();
+                window.location.href = "/ProductDemand/ProductDemandList?retailerId=" + retailerId +
+                    "&&dateFrom=" + fromDate + "&&DateTo=" + toDate;
             });
 
-            $j('#btnPDF').click(function () {
-                var fromdate = $j("#DateFrom").val();
-                var todate = $j("#DateTo").val();
-                var retailerId = $j("#RetailerId").val();
-                window.location.href = "/RetailerMilkSalesReport/RetailerMilkSales_PDFLink?retailerId=" + retailerId + "&&dateFrom=" + fromdate + "&&DateTo=" + todate;
+            $("#DateFrom, #DateTo, #RetailerCode").on("change input", function () {
+                $("#searchMessage").addClass("d-none").text("");
             });
-
-            function messageBox1(str) {
-                $j("<div>" + str + "</div>").dialog({
-                    resizable: false,
-                    autoOpen: true,
-                    hide: "puff",
-                    show: "slide",
-                    height: 150,
-                    position: {
-                        my: "center",
-                        at: "center"
-                    },
-                    title: "Message...",
-                    buttons: {
-                        OK: function () { $j(this).dialog("close"); }
-                    }
-
-                });
-            }
 
             $("#RetailerCode").focus();
-            $('#btnshow').on("keydown", function (event) {
+            $("#btnshow").on("keydown", function (event) {
                 if (event.which == 9) {
-                    // alert('Click Next button to go to the next Page');
                     this.focus();
                     return false;
                 }
             });
         });
     </script>
+}
 
-
-
-
-
-</head>
-
-<body>
-    <div class="container-fluid">
-        <div class="row-fluid">
-            @if (ViewBag.Message != null)
-            {
-                <div class="alert alert-success">
-                    <button class="close" data-dismiss="alert">&times;</button>
-                    <strong>Success!</strong> @ViewBag.Message
-                </div>
-            }
-
-            @if (ViewBag.Error != null)
-            {
-                <div class="alert alert-error">
-                    <button class="close" data-dismiss="alert">&times;</button>
-                    <strong>Error!</strong> @ViewBag.Error
-                </div>
-            }
-
-
-            <!--/span-->
-            <div class="span12" id="content">
-                @using (Html.BeginForm())
-                {
-                <!-- morris stacked chart -->
-                    <div class="row-fluid">
-                        <!-- block -->
-                        <div class="block">
-                            <div class="navbar navbar-inner block-header">
-                                <div class="muted pull-left">
-                                    <h3>
-                                        Product Demand List Search
-                                    </h3>
-                                </div>
-
-
-                                
-                            </div>
-
-                            <div class="block-content collapse in">
-
-
-
-                                <div class="span6 form-horizontal">
-
-                                    <div class="ohcontrl control-group">
-                                        <label class="new_blbl control-label" for="focusedInput">
-                                            From Date
-                                        </label>
-                                        <div class="our_cont controls">
-                                            <input type="text" class="input-xlarge datepicker" id="DateFrom" value="@ViewBag.date" tabindex="0" readonly="readonly"  />
-
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <div class="span6 form-horizontal">
-
-                                    <div class="ohcontrl control-group">
-                                        <label class="new_blbl control-label" for="focusedInput">
-                                            To Date
-                                        </label>
-                                        <div class="our_cont controls">
-                                            <input type="text" class="input-xlarge datepicker" id="DateTo" value="@ViewBag.date" tabindex="0" readonly="readonly"  />
-
-                                        </div>
-                                    </div>
-
-                                </div>
-
-
-
-
-
-
-                            </div>
-
-                            <div class="block-content collapse in">
-
-                                <div class="span6 form-horizontal">
-
-                                    <div class="ohcontrl control-group">
-                                        <label class="new_blbl control-label" for="focusedInput">
-                                            Retailer Code
-                                        </label>
-
-                                        <div class="our_cont controls">
-                                            <input type="text" class="input-xlarge" id="RetailerCode" tabindex="0"  />
-                                            <input type="hidden" class="input-xlarge" id="RetailerId" />
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <div class="span6 form-horizontal">
-
-                                    <div class="ohcontrl control-group">
-                                        <label class="new_blbl control-label" for="focusedInput">
-                                            Retailer Name
-                                        </label>
-
-                                        <div class="our_cont controls">
-                                            <input type="text" class="input-xlarge" id="RetailerName" readonly="readonly"  tabindex="-1" />
-                                            <div class="pull-right">
-                                    <button type="button" class="btn btn-success" id="btnshow">Show</button>
-                                </div>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-
-                        <!-- /block -->
-                    </div>
-                }
-            </div>
-        </div>
-        <div id="CustomerDetails">
-        </div>
-        <div id="please-wait" class="please-wait" style="display: none;">
-            <div class="modal"></div>
-            <div class="spinner">
-                <img src="~/Images/220.GIF" />
-                <br />Loading...
-            </div>
+<div class="page-header d-print-none mb-4">
+    <div class="row align-items-center">
+        <div class="col">
+            <h2 class="page-title">Product Demand</h2>
         </div>
     </div>
+</div>
 
-</body>
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success mb-4" role="alert"><strong>Success:</strong> @ViewBag.Message</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger mb-4" role="alert"><strong>Error:</strong> @ViewBag.Error</div>
+}
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Product Demand List Search</h3>
+    </div>
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            <div id="searchMessage" class="alert alert-warning d-none mb-4" role="alert" aria-live="polite"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="DateFrom">From Date</label>
+                    <input type="text" class="form-control datepicker" id="DateFrom" value="@ViewBag.date" tabindex="0" readonly="readonly" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="DateTo">To Date</label>
+                    <input type="text" class="form-control datepicker" id="DateTo" value="@ViewBag.date" tabindex="0" readonly="readonly" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="RetailerCode">Retailer Code</label>
+                    <input type="text" class="form-control" id="RetailerCode" tabindex="0" autocomplete="off" />
+                    <input type="hidden" id="RetailerId" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="RetailerName">Retailer Name</label>
+                    <input type="text" class="form-control" id="RetailerName" readonly="readonly" tabindex="-1" />
+                </div>
+                <div class="col-12 d-flex justify-content-end">
+                    <button type="button" class="btn btn-primary" id="btnshow">Show</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div id="CustomerDetails"></div>

@@ -67,11 +67,67 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
-            $('#menu').slicknav();
             $('a.drop_toggle_button').click(function (e) {
                 $('ul.dropdownmenu').slideToggle();
                 return false
             });
+
+            // Keep the desktop menu collapsed until a user opens a section.
+            // Parent menu links use '#' and should toggle their own children;
+            // links to actual pages continue to navigate normally.
+            var $menu = $('#menu');
+
+            // Use children() instead of a leading-child selector for compatibility
+            // with the older jQuery version used by this application.
+            $menu.find('li').filter(function () {
+                return $(this).children('ul').length > 0;
+            }).each(function () {
+                var $item = $(this);
+                var $link = $item.children('a').first();
+
+                $item.addClass('menu-parent');
+                $link.attr('aria-expanded', 'false');
+                $item.children('ul').attr('aria-hidden', 'true');
+            });
+
+            $menu.on('click', 'li.menu-parent > a', function (e) {
+                var $link = $(this);
+                var $item = $link.parent('li');
+                var isOpen = $item.hasClass('is-open');
+
+                function closeTree($root) {
+                    $root.removeClass('is-open')
+                        .children('a').attr('aria-expanded', 'false')
+                        .end().children('ul').attr('aria-hidden', 'true');
+                    $root.find('.menu-parent').removeClass('is-open')
+                        .children('a').attr('aria-expanded', 'false')
+                        .end().children('ul').attr('aria-hidden', 'true');
+                }
+
+                // Parent entries are labels, not navigation destinations.
+                if ($link.attr('href') === '#') {
+                    e.preventDefault();
+                }
+
+                // Only one menu at the same level stays open.
+                $item.siblings('.menu-parent').each(function () {
+                    closeTree($(this));
+                });
+
+                if (isOpen) {
+                    closeTree($item);
+                } else {
+                    $item.addClass('is-open');
+                    $link.attr('aria-expanded', 'true');
+                    $item.children('ul').attr('aria-hidden', 'false');
+                }
+            });
+
+            // Initialize the responsive copy after the desktop accordion has
+            // been registered, so a plugin error cannot disable the menu.
+            if ($.fn.slicknav) {
+                $('#menu').slicknav();
+            }
         });
     </script>
 

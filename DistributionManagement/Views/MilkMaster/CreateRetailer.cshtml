@@ -1,12 +1,10 @@
 ﻿@model DistributionManagement.Models.RetailerModelView
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Create Retailer";
 }
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Retailer Creation</title>
-    <link href="~/bootstrap/css/responsive-style.css" rel="stylesheet" />
+
+    <link href="@Url.Content("~/bootstrap/css/responsive-style.css")" rel="stylesheet" />
     <!-- Bootstrap -->
     <style>
         .field-validation-error {
@@ -44,13 +42,11 @@
             })
         });
 
-     
+
     });
 
     </script>
 
-</head>
-<body>
     <div class="container-fluid">
         <div class="row-fluid">
             <!--/span-->
@@ -220,7 +216,7 @@
                             </div>
 
                             <div class="block-content collapse in">
-                         
+
                                 <div class="span6">
 
                                     <div class="control-group">
@@ -281,8 +277,8 @@
                             </div>
 
                             <div class="block-content collapse in">
-                             
-                             
+
+
 
                                 <div class="span6">
 
@@ -314,7 +310,7 @@
                             </div>
 
                             <div class="block-content collapse in">
-                             
+
 
                                 <div class="span6">
 
@@ -344,8 +340,8 @@
 
                                 </div>
 
-                             
-                              
+
+
                             </div>
 
                             <div class="block-content collapse in">
@@ -382,7 +378,7 @@
                             </div>
 
                             <div class="block-content collapse in">
-                             
+
                                 <div class="span6">
 
                                     <div class="control-group">
@@ -420,15 +416,15 @@
                                     </div>
 
                                 </div>
-                             
+
                             </div>
 
                             <div class="frmblo form-actions">
                                 <button type="submit" class="fmbtt btn btn-success">Save changes</button>
-                                
+
                             </div>
 
-                      
+
                         </div>
                         <!-- /block -->
                     </div>
@@ -436,6 +432,3 @@
             </div>
         </div>
     </div>
-
-</body>
-</html>

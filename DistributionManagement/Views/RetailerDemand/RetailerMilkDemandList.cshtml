@@ -1,13 +1,9 @@
 ﻿@model IEnumerable<DistributionManagement.Models.MilkDemandModelView>
 @using DistributionManagement.Models;
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
 }
 @{int slNo = 0;}
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Milk Demand List</title>
 
 
 
@@ -15,8 +11,6 @@
 
     <script src="~/vendors/datatables/js/jquery.dataTables.min.js"></script>
 
-</head>
-<body>
     <div class="container-fluid">
         <div class="row-fluid">
             @if (ViewBag.Message != null)
@@ -276,5 +270,3 @@
             </div>
         </div>
     </div>
-</body>
-</html>

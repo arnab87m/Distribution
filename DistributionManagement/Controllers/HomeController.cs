@@ -658,6 +658,11 @@ namespace DistributionManagement.Controllers
             }
         }
 
+        public ActionResult ClassicDashboard()
+        {
+            return View();
+        }
+
         public ActionResult GetRetailerLedgerDetails(int retailerId, string dateFrom, string dateTo)
         {
             using (sinhamarketingEntities db = new sinhamarketingEntities())

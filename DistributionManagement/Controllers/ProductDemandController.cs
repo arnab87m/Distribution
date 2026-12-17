@@ -49,11 +49,20 @@ namespace DistributionManagement.Controllers
                 string dateFormat = "dd/MM/yyyy";
                 var DateFrom = DateTime.ParseExact(dateFrom, dateFormat, CultureInfo.CreateSpecificCulture(culture));
                 var dateTo = DateTime.ParseExact(DateTo, dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                var tripMstr = db.Trip_MSTR.Where(r => r.AreaId == AreaId).ToList();
-                var users = db.Users_MSTR.ToList();
+                var tripMstr = db.Trip_MSTR
+                    .Where(r => r.AreaId == AreaId)
+                    .ToDictionary(r => r.Id, r => r.TripDescription);
+                var users = db.Users_MSTR
+                    .ToDictionary(r => r.Id, r => r.Name);
                 if (retailerId == 10000000)
                 {
-                    var productDemand = db.ProductDemands.Where(r => r.AreaId == AreaId && r.DateTime >= DateFrom && r.DateTime <= dateTo).OrderByDescending(o => o.DateTime).ThenBy(t => t.RetailerId).ToList();
+                    var productDemand = db.ProductDemands
+                        .Include("Retailer_MSTR")
+                        .Include("ProductDemandDetails")
+                        .Where(r => r.AreaId == AreaId && r.DateTime >= DateFrom && r.DateTime <= dateTo)
+                        .OrderByDescending(o => o.DateTime)
+                        .ThenBy(t => t.RetailerId)
+                        .ToList();
                     foreach (var item in productDemand)
                     {
 
@@ -62,13 +71,19 @@ namespace DistributionManagement.Controllers
                         proDemand.Id = item.Id;
                         proDemand.RetailerName = item.Retailer_MSTR.RetailerName;
                         proDemand.RetailerCode = item.Retailer_MSTR.RetailerCode;
-                        proDemand.TripName = tripMstr.Where(q => q.Id == item.Trip).FirstOrDefault().TripDescription;
+                        proDemand.TripName = item.Trip.HasValue && tripMstr.ContainsKey(item.Trip.Value)
+                            ? tripMstr[item.Trip.Value]
+                            : "NA";
                         proDemand.Deposite = item.Deposite;
                         proDemand.TotalDemand = item.ProductDemandDetails.Sum(s => s.Amount);
                         proDemand.VatTotal = item.ProductDemandDetails.Sum(s => s.Vat);
-                        proDemand.CreationBy = item.CreatedBy == null ? "NA" : users.Where(r => r.Id == item.CreatedBy).Select(s => s.Name).FirstOrDefault();
+                        proDemand.CreationBy = item.CreatedBy.HasValue && users.ContainsKey(item.CreatedBy.Value)
+                            ? users[item.CreatedBy.Value]
+                            : "NA";
                         proDemand.Creation = item.CreatedOn == null ? "NA" : Convert.ToDateTime(item.CreatedOn).ToString(dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                        proDemand.ModificationBy = item.ModifiedBy == null ? "NA" : users.Where(r => r.Id == item.ModifiedBy).Select(s => s.Name).FirstOrDefault();
+                        proDemand.ModificationBy = item.ModifiedBy.HasValue && users.ContainsKey(item.ModifiedBy.Value)
+                            ? users[item.ModifiedBy.Value]
+                            : "NA";
                         proDemand.Modification = item.ModifiedOn == null ? "NA" : Convert.ToDateTime(item.ModifiedOn).ToString(dateFormat, CultureInfo.CreateSpecificCulture(culture));
                         proDemand.Date = item.Date;
                         foreach (var item1 in item.ProductDemandDetails)
@@ -88,7 +103,15 @@ namespace DistributionManagement.Controllers
 
                 else
                 {
-                    var productDemand = db.ProductDemands.Where(r => r.AreaId == AreaId && r.DateTime >= DateFrom && r.RetailerId == retailerId && r.DateTime <= dateTo).OrderByDescending(o => o.DateTime).ToList();
+                    var productDemand = db.ProductDemands
+                        .Include("Retailer_MSTR")
+                        .Include("ProductDemandDetails")
+                        .Where(r => r.AreaId == AreaId
+                            && r.RetailerId == retailerId
+                            && r.DateTime >= DateFrom
+                            && r.DateTime <= dateTo)
+                        .OrderByDescending(o => o.DateTime)
+                        .ToList();
                     foreach (var item in productDemand)
                     {
                         //GetRetailerClosing clo = new GetRetailerClosing();
@@ -100,17 +123,23 @@ namespace DistributionManagement.Controllers
                         proDemand.Id = item.Id;
                         proDemand.RetailerName = item.Retailer_MSTR.RetailerName;
                         proDemand.RetailerCode = item.Retailer_MSTR.RetailerCode;
-                        proDemand.TripName = tripMstr.Where(q => q.Id == item.Trip).FirstOrDefault().TripDescription;
+                        proDemand.TripName = item.Trip.HasValue && tripMstr.ContainsKey(item.Trip.Value)
+                            ? tripMstr[item.Trip.Value]
+                            : "NA";
                         proDemand.Deposite = item.Deposite;
                         proDemand.TotalDemand = item.ProductDemandDetails.Sum(s => s.Amount);
                         proDemand.VatTotal = item.ProductDemandDetails.Sum(s => s.Vat);
-                        proDemand.CreationBy = item.CreatedBy == null ? "NA" : users.Where(r => r.Id == item.CreatedBy).Select(s => s.Name).FirstOrDefault();
+                        proDemand.CreationBy = item.CreatedBy.HasValue && users.ContainsKey(item.CreatedBy.Value)
+                            ? users[item.CreatedBy.Value]
+                            : "NA";
                         proDemand.Creation = item.CreatedOn == null ? "NA" : Convert.ToDateTime(item.CreatedOn).ToString(dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                        proDemand.ModificationBy = item.ModifiedBy == null ? "NA" : users.Where(r => r.Id == item.ModifiedBy).Select(s => s.Name).FirstOrDefault();
+                        proDemand.ModificationBy = item.ModifiedBy.HasValue && users.ContainsKey(item.ModifiedBy.Value)
+                            ? users[item.ModifiedBy.Value]
+                            : "NA";
                         proDemand.Modification = item.ModifiedOn == null ? "NA" : Convert.ToDateTime(item.ModifiedOn).ToString(dateFormat, CultureInfo.CreateSpecificCulture(culture));
                         proDemand.Date = item.Date;
 
-                        var demandDetails=db.ProductDemandDetails.Where(r => r.ProductDemandId == item.Id).ToList();
+                        var demandDetails = item.ProductDemandDetails.ToList();
                         foreach (var item1 in demandDetails)
                         {
                             ProductList list = new ProductList();
@@ -290,31 +319,40 @@ namespace DistributionManagement.Controllers
                     {
                         var RoleName = db.Users_MSTR.Where(r => r.Id == userId).Select(s => s.Role_MSTR.RoleName).FirstOrDefault();
                         var ret = db.Retailer_MSTR.Where(r => r.Id == model.RetailerId).FirstOrDefault();
-                        var checkcodeDuplicate = db.ProductDemands.Where(c => c.AreaId == areaId && c.RetailerId == model.RetailerId && c.Trip == model.Trip && c.Date == model.Date).ToList();
+                        var checkcodeDuplicate = db.ProductDemands.Any(c =>
+                            c.AreaId == areaId
+                            && c.RetailerId == model.RetailerId
+                            && c.Trip == model.Trip
+                            && c.Date == model.Date);
 
                         //comment this code at the toime of cheking
 
-                        if (checkcodeDuplicate.Count() > 0)
+                        if (checkcodeDuplicate)
                         {
                             return RedirectToAction("CreateProductDemand", new { Err = "The Retailer" + " " + ret.RetailerName + " " + "Has Already Issues Demand In This Trip " });
                         }
 
                         var entryDt = DateTime.ParseExact(model.Date, dateFormat, CultureInfo.CreateSpecificCulture(culture));
                         var yr = entryDt.Year;
-                        var mnth= entryDt.Month;
+                        var mnth = entryDt.Month;
                         //if (mnth < 4)
                         //{
                         //    yr = entryDt.Year - 1;
                         //}
                         //var startDt = "01/04/" + yr;
                         //var dateTime = DateTime.ParseExact(startDt, dateFormat, CultureInfo.CreateSpecificCulture(culture));
-                        var totalMilkDemand = db.ProductDemands.Where(r => r.AreaId == areaId && r.DateTime.Value.Year==yr && r.DateTime.Value.Month==entryDt.Month);
-                        int invoiceNo = totalMilkDemand.Count() == 0 ? 1 : (int)(totalMilkDemand.Count() + 1);
-
-                        if (db.ProductDemands.Any(r => r.AreaId == areaId && r.DateTime.Value.Year == yr && r.DateTime.Value.Month == entryDt.Month && r.InvoiceNo==invoiceNo))
-                        {
-                            invoiceNo = invoiceNo + 1;
-                        }
+                        var monthStart = new DateTime(yr, mnth, 1);
+                        var nextMonthStart = monthStart.AddMonths(1);
+                        var monthlyInvoiceNumbers = db.ProductDemands
+                            .Where(r => r.AreaId == areaId
+                                && r.DateTime >= monthStart
+                                && r.DateTime < nextMonthStart
+                                && r.InvoiceNo != null)
+                            .Select(r => r.InvoiceNo.Value)
+                            .ToList();
+                        int invoiceNo = monthlyInvoiceNumbers.Count == 0
+                            ? 1
+                            : (int)monthlyInvoiceNumbers.Max() + 1;
 
                         ProductDemand productDemand = new ProductDemand();
                         productDemand.AreaId = areaId;
@@ -365,6 +403,7 @@ namespace DistributionManagement.Controllers
                         }
 
                         var productDetails = db.Product_MSTR.Where(r => r.AreaId == areaId && r.IsActive == true).ToList();
+                        var productDetailsById = productDetails.ToDictionary(r => r.Id);
                         decimal? amount = 0;
                         decimal? vat = 0;
                         var prodem = "";
@@ -384,8 +423,11 @@ namespace DistributionManagement.Controllers
                                 productDemandDetail.Demand = item.Demand == null ? 0 : item.Demand;
                                 productDemandDetail.TripId = model.Trip;
                                 db.ProductDemandDetails.Add(productDemandDetail);
-                                var opStock = productDetails.Where(r => r.Id == item.ProductId).Select(s => s.OpeningStock).FirstOrDefault() == null ? 0 : productDetails.Where(r => r.Id == item.ProductId).Select(s => s.OpeningStock).FirstOrDefault();
-                                productDemandDetail.Product_MSTR.OpeningStock = opStock - item.Demand;
+                                Product_MSTR product = null;
+                                if (productDetailsById.TryGetValue(item.ProductId, out product))
+                                {
+                                    product.OpeningStock = (product.OpeningStock ?? 0) - (item.Demand ?? 0);
+                                }
                                 amount = amount + productDemandDetail.Amount;
                                 vat = vat + productDemandDetail.Vat;
                                 prodem = prodem + item.Product + "-" + item.Demand + ",";
@@ -818,6 +860,7 @@ namespace DistributionManagement.Controllers
                         ret.ModifiedOn = DateTime.Now;
 
                         var productDetails = db.Product_MSTR.Where(r => r.AreaId == areaId && r.IsActive == true).ToList();
+                        var productDetailsById = productDetails.ToDictionary(r => r.Id);
                         decimal? amount = 0;
                         decimal? vat = 0;
                         foreach (var item in model.productListDetails)
@@ -836,8 +879,11 @@ namespace DistributionManagement.Controllers
                                 productDemandDetail.Rate = item.Rate;
                                 productDemandDetail.TripId = model.Trip;
                                 db.ProductDemandDetails.Add(productDemandDetail);
-                                var opStock = productDetails.Where(r => r.Id == item.ProductId).Select(s => s.OpeningStock).FirstOrDefault() == null ? 0 : productDetails.Where(r => r.Id == item.ProductId).Select(s => s.OpeningStock).FirstOrDefault();
-                                productDemandDetail.Product_MSTR.OpeningStock = opStock - item.Demand;
+                                Product_MSTR product = null;
+                                if (productDetailsById.TryGetValue(item.ProductId, out product))
+                                {
+                                    product.OpeningStock = (product.OpeningStock ?? 0) - (item.Demand ?? 0);
+                                }
                                 amount = amount + productDemandDetail.Amount;
                                 vat = vat + productDemandDetail.Vat;
                             }
@@ -1083,7 +1129,7 @@ namespace DistributionManagement.Controllers
 
                         foreach (var item in model.productListDetails)
                         {
-                            if (item.Amount != 0 || item.Amount != null)
+                            if (item.Demand.HasValue && item.Demand.Value != 0)
                             {
                                 ProductDemandDetail productDemandDetail = new ProductDemandDetail();
                                 productDemandDetail.ProductDemandId = model.Id;
@@ -1234,8 +1280,12 @@ namespace DistributionManagement.Controllers
                     {
                         var RoleName = db.Users_MSTR.Where(r => r.Id == userId).Select(s => s.Role_MSTR.RoleName).FirstOrDefault();
                         var ret = db.Retailer_MSTR.Where(r => r.Id == model.RetailerId).FirstOrDefault();
-                        var checkcodeDuplicate = db.ProductDemands.Where(c => c.AreaId == areaId && c.RetailerId == model.RetailerId && c.Trip == model.Trip && c.Date == model.Date).ToList();
-                        if (checkcodeDuplicate.Count() > 0)
+                        var checkcodeDuplicate = db.ProductDemands.Any(c =>
+                            c.AreaId == areaId
+                            && c.RetailerId == model.RetailerId
+                            && c.Trip == model.Trip
+                            && c.Date == model.Date);
+                        if (checkcodeDuplicate)
                         {
                             return RedirectToAction("CreateProductDemandOld", new { Err = "The Retailer" + " " + ret.RetailerName + " " + "Has Already Issues Demand In This Trip " });
                         }
@@ -1287,6 +1337,7 @@ namespace DistributionManagement.Controllers
                         }
 
                         var productDetails = db.Product_MSTR.Where(r => r.AreaId == areaId && r.IsActive == true).ToList();
+                        var productDetailsById = productDetails.ToDictionary(r => r.Id);
                         decimal? amount = 0;
                         decimal? vat = 0;
                         foreach (var item in model.productListDetails)
@@ -1305,8 +1356,11 @@ namespace DistributionManagement.Controllers
                                 productDemandDetail.Demand = item.Demand == null ? 0 : item.Demand;
                                 productDemandDetail.TripId = model.Trip;
                                 db.ProductDemandDetails.Add(productDemandDetail);
-                                var opStock = productDetails.Where(r => r.Id == item.ProductId).Select(s => s.OpeningStock).FirstOrDefault() == null ? 0 : productDetails.Where(r => r.Id == item.ProductId).Select(s => s.OpeningStock).FirstOrDefault();
-                                productDemandDetail.Product_MSTR.OpeningStock = opStock - item.Demand;
+                                Product_MSTR product = null;
+                                if (productDetailsById.TryGetValue(item.ProductId, out product))
+                                {
+                                    product.OpeningStock = (product.OpeningStock ?? 0) - (item.Demand ?? 0);
+                                }
                                 amount = amount + productDemandDetail.Amount;
                                 vat = vat + productDemandDetail.Vat;
                             }

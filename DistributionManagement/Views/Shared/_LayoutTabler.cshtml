@@ -1,0 +1,406 @@
+@using System.Collections.Generic
+@using System.Linq
+@using DistributionManagement.Models
+@using DistributionManagement.Models.Repository
+@{
+    var menuRole = Convert.ToString(Session["Role"]);
+    var currentAction = Convert.ToString(ViewContext.RouteData.Values["action"]);
+    var menuAreaId = Convert.ToInt32(Session["areaid"]);
+    var menuUserId = Convert.ToInt32(Session["userid"]);
+    var menuHeaders = new List<MenuHeader_MSTR>();
+    var menuItems = new List<Menu>();
+
+    using (var menuDb = new sinhamarketingEntities())
+    {
+        menuHeaders = menuDb.MenuHeader_MSTR.OrderBy(header => header.Id).ToList();
+        if (menuRole == "Super Admin")
+        {
+            menuItems = menuDb.Menu_MSTR
+                .OrderBy(item => item.AccessMenuHeaderId)
+                .ThenBy(item => item.Id)
+                .Select(item => new Menu
+                {
+                    Name = item.Name,
+                    AccessMenuId = item.AccessMenuId,
+                    AccessMenuHeaderId = item.AccessMenuHeaderId
+                })
+                .ToList();
+        }
+        else
+        {
+            var userAccess = new UserAccess();
+            menuItems = userAccess.GetMenuheader(menuUserId, menuAreaId).ToList();
+        }
+    }
+
+    var menuRoutes = new Dictionary<string, Tuple<string, string>>
+    {
+        { "NewMilkDemand", Tuple.Create("CreateMilkDemand", "MilkDemand") },
+        { "NewProductEntry", Tuple.Create("CreateProductDemand", "ProductDemand") },
+        { "MilkDemand", Tuple.Create("MilkListSHow", "MilkDemand") },
+        { "ProductDemand", Tuple.Create("ProductDemandListShow", "ProductDemand") },
+        { "ProductPurchase", Tuple.Create("ProductPurchaseListShow", "ProductPurchase") },
+        { "MilkPurchase", Tuple.Create("MilkPurchaseListShow", "MilkPurchase") },
+        { "PartyPayment", Tuple.Create("PartyPaymentListShow", "PartyPayment") },
+        { "PenaltyPayment", Tuple.Create("PenaltyPaymentList", "PenaltyPayment") },
+        { "RetailerDiscount", Tuple.Create("RetailerDiscountList", "RetailerDiscount") },
+        { "CrateEntry", Tuple.Create("CrateDepositeListShow", "CrateDeposite") },
+        { "Invoice", Tuple.Create("InvoiceSearch", "Invoice") },
+        { "MilkDemandUpload", Tuple.Create("UploadMilkDemand", "Upload") },
+        { "ProductDemandUpload", Tuple.Create("UploadProductDemand", "Upload") },
+        { "Zone", Tuple.Create("ZoneList", "MilkMaster") },
+        { "Route", Tuple.Create("RouteList", "MilkMaster") },
+        { "Trip", Tuple.Create("TripList", "MilkMaster") },
+        { "Retailer", Tuple.Create("RetailerList", "MilkMaster") },
+        { "MilkType", Tuple.Create("MilkMasterLog", "MilkMaster") },
+        { "MilkSalesRate", Tuple.Create("MilkSalesList", "MilkMaster") },
+        { "ProductType", Tuple.Create("BasicProductList", "MilkMaster") },
+        { "Product", Tuple.Create("ProdiuctList", "MilkMaster") },
+        { "Party", Tuple.Create("PartyList", "MilkMaster") },
+        { "MilkDepot", Tuple.Create("DepoList", "MilkMaster") },
+        { "MilkDepotRate", Tuple.Create("DepoRateList", "MilkMaster") },
+        { "Bank", Tuple.Create("BankList", "MilkMaster") },
+        { "Unit", Tuple.Create("UnitList", "MilkMaster") },
+        { "PackUnit", Tuple.Create("PackUnitList", "MilkMaster") },
+        { "CreditLimit", Tuple.Create("CreditLimitList", "MilkMaster") },
+        { "SalesReport", Tuple.Create("ConjugateSalesReport", "CompleteSalesReport") },
+        { "NoMilkDemand", Tuple.Create("NoMilk", "NoMilkDemand") },
+        { "ZoneWiseProductSales", Tuple.Create("ZoneWiseProductSalesReport", "ProductSalesReport") },
+        { "ProductSales", Tuple.Create("ProductSalesReport", "ProductSalesReport") },
+        { "SalesTaxReport", Tuple.Create("SaleTax", "SalesTaxReport") },
+        { "ZoneWiseMilkSales", Tuple.Create("ZoneWiseMilkSales", "ZoneWiseMilkSalesReport") },
+        { "PurchaseReport", Tuple.Create("ConjugatePurchaseReport", "CompletePurchaseReport") },
+        { "DateWisePurchase", Tuple.Create("DateWisePurchase", "DateWisePurchaseSales") },
+        { "BillWiseMilkPurchase", Tuple.Create("MilkPurchaseReport", "PurchaseReport") },
+        { "BillWiseProductPurchase", Tuple.Create("ProductPurchaseReport", "PurchaseReport") },
+        { "DepoWiseMilkPurchase", Tuple.Create("DepoWiseMilkPurchaseReport", "PurchaseReport") },
+        { "DailyMilkDemand", Tuple.Create("DailyMilkDemandReport", "DemandReport") },
+        { "DailyProductDemand", Tuple.Create("DailyProductDemandReport", "DemandReport") },
+        { "MilkDistributionSheet", Tuple.Create("MilkDistributionSheet", "DistributionSheet") },
+        { "ProductDistributionSheet", Tuple.Create("ProductDistributionSheet", "DistributionSheet") },
+        { "TripAdjustmentMilk", Tuple.Create("MilkTripAdjustment", "TripAdjustmentMilk") },
+        { "TripAdjustmentProduct", Tuple.Create("ProductTripAdjustment", "ProductAdjustment") },
+        { "MilkAndMilkProductStock", Tuple.Create("MilkStockReport", "StockReport") },
+        { "PartyLedger", Tuple.Create("CreatePartyLedger", "LedgerReport") },
+        { "GrossProfit", Tuple.Create("GrossProfit", "GrossProfitReport") },
+        { "SalesAndPurchaseComparison", Tuple.Create("Comparison", "SalePurchaseComparison") },
+        { "DateWiseCashCollection", Tuple.Create("CashCollection", "DateWiseCashCollection") },
+        { "ZoneWiseCashSummary", Tuple.Create("ZoneWiseCashSummary", "CashCollectionReport") },
+        { "BankWiseCashSummary", Tuple.Create("BankWiseCashSummary", "CashCollectionReport") },
+        { "CrateReport", Tuple.Create("CrateDepositeReport", "CrateDeposite") },
+        { "RetailerBalance", Tuple.Create("RetailerBalanceReport", "RetailerBalanceReport") },
+        { "RetailerLedger", Tuple.Create("CreateRetailerLedger", "LedgerReport") },
+        { "RetailerMilkSales", Tuple.Create("MilkSalesReport", "RetailerMilkSalesReport") },
+        { "RetailerProductSales", Tuple.Create("ProductSalesReport", "RetailerProductSalesReport") },
+        { "RetailerPhysicalPerformance", Tuple.Create("RetailerPhysicalPerformance", "RetailerPhysicalPerformance") },
+        { "RetailerWiseAvgSalesComparison", Tuple.Create("SaleComparison", "RetailerWiseAvgSale") },
+        { "RetailerWiseTurnoverComparison", Tuple.Create("Turnover", "RetailerWiseTurnoverReport") },
+        { "RetailerReport", Tuple.Create("RetailerConsoleReport", "RetailerConsolidateReport") },
+        { "RetailerPerformance", Tuple.Create("RetailerPerformance", "RetailerPerformance") },
+        { "CreateRole", Tuple.Create("RoleList", "RoleUser") },
+        { "CreateUser", Tuple.Create("UserList", "RoleUser") },
+        { "OperationalArea", Tuple.Create("AreaList", "MilkMaster") },
+        { "ChangePassword", Tuple.Create("ChangePasswordCreate", "ChangePassword") },
+        { "SetFinancialYear", Tuple.Create("CreateFinancial", "FinancialYear") }
+    };
+
+    var retailerMenuRoutes = new Dictionary<long, Tuple<string, string>>
+    {
+        { 16, Tuple.Create("RetailerMilkDemand", "RetailerDemand") },
+        { 17, Tuple.Create("RetailerProductDemand", "RetailerDemand") },
+        { 18, Tuple.Create("RetailerMilkDemandList", "RetailerDemand") },
+        { 19, Tuple.Create("RetailerProductDemandList", "RetailerDemand") },
+        { 20, Tuple.Create("RetailerOwnLedger", "LedgerReport") }
+    };
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(ViewBag.Title ?? ViewContext.RouteData.Values["action"] ?? "Dashboard") - Sinha Marketing</title>
+    <link rel="shortcut icon" href="@Url.Content("~/favicon.ico")" type="image/x-icon" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/Tabler/tabler.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/Tabler/dashboard.css")" />
+    <script src="@Url.Content("~/Scripts/jquery-1.10.2.js")"></script>
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <div class="tabler-shell">
+        <aside class="tabler-sidebar" id="tabler-sidebar" aria-label="Main navigation">
+            <div class="tabler-sidebar-brand">
+                <a class="tabler-brand" href="@Url.Action("DashBoard", "Home", new { id = Session["areaid"] })">
+                    <span class="tabler-brand-mark" aria-hidden="true">S</span>
+                    <span class="tabler-brand-name">Sinha Marketing</span>
+                </a>
+                <button class="btn btn-icon tabler-sidebar-close tabler-sidebar-toggle" type="button"
+                        aria-label="Collapse navigation" aria-controls="tabler-sidebar" aria-expanded="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="tabler-sidebar-nav">
+                <div class="nav flex-column">
+                    <a class="nav-link @(currentAction == "DashBoard" ? "active" : "")"
+                       @(currentAction == "DashBoard" ? "aria-current=page" : "")
+                       href="@Url.Action("DashBoard", "Home", new { id = Session["areaid"] })">
+                        <span class="nav-link-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m3 10 9-7 9 7" />
+                                <path d="M5 9v11h14V9M9 20v-6h6v6" />
+                            </svg>
+                        </span>
+                        <span class="nav-link-title">Dashboard</span>
+                    </a>
+                    @foreach (var menuHeader in menuHeaders)
+                    {
+                        var headerMenuItems = menuItems
+                            .Where(item => item.AccessMenuHeaderId == menuHeader.Id && menuRoutes.ContainsKey(item.AccessMenuId))
+                            .ToList();
+
+                        if (retailerMenuRoutes.ContainsKey(menuHeader.Id) && menuItems.Any(item => item.AccessMenuHeaderId == menuHeader.Id))
+                        {
+                            var retailerRoute = retailerMenuRoutes[menuHeader.Id];
+                            var retailerText = menuItems.First(item => item.AccessMenuHeaderId == menuHeader.Id).Name;
+                            <a class="nav-link" href="@Url.Action(retailerRoute.Item1, retailerRoute.Item2)">
+                                <span class="nav-link-title">@retailerText</span>
+                            </a>
+                        }
+
+                        if (headerMenuItems.Count > 0)
+                        {
+                            <div class="tabler-nav-section">
+                                <button type="button" class="tabler-nav-section-title" aria-expanded="false">
+                                    <span class="tabler-nav-section-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" focusable="false"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" /></svg>
+                                    </span>
+                                    <span>@menuHeader.MenuName</span>
+                                    <span class="tabler-nav-section-chevron" aria-hidden="true">&#9656;</span>
+                                </button>
+                                @foreach (var menuItem in headerMenuItems)
+                                {
+                                    var route = menuRoutes[menuItem.AccessMenuId];
+                                    var routeValues = menuItem.AccessMenuId == "SetFinancialYear"
+                                        ? new { areaId = Session["areaid"] }
+                                        : null;
+                                    <a class="nav-link" href="@Url.Action(route.Item1, route.Item2, routeValues)">
+                                        <span class="nav-link-title">@menuItem.Name</span>
+                                    </a>
+                                    if (menuItem.AccessMenuId == "NewMilkDemand")
+                                    {
+                                        <a class="nav-link" href="@Url.Action("CreateDeposite", "Deposite")">
+                                            <span class="nav-link-title">Deposite</span>
+                                        </a>
+                                    }
+                                    if (menuItem.AccessMenuId == "NewProductEntry")
+                                    {
+                                        <a class="nav-link" href="@Url.Action("CreateIceCreamDemand", "IceCreamTransaction")">
+                                            <span class="nav-link-title">New Ice Cream Demand</span>
+                                        </a>
+                                    }
+                                    if (menuItem.AccessMenuId == "Product")
+                                    {
+                                        <a class="nav-link" href="@Url.Action("IceCreamTypeList", "IceCreamMaster")">
+                                            <span class="nav-link-title">Ice Cream Type</span>
+                                        </a>
+                                        <a class="nav-link" href="@Url.Action("IceCreamList", "IceCreamMaster")">
+                                            <span class="nav-link-title">Ice Cream Product</span>
+                                        </a>
+                                    }
+                                    if (menuItem.AccessMenuId == "MilkAndMilkProductStock")
+                                    {
+                                        <a class="nav-link" href="@Url.Action("ProductStockReport", "StockReport")">
+                                            <span class="nav-link-title">Product Stock</span>
+                                        </a>
+                                    }
+                                }
+                            </div>
+                        }
+                    }
+                    @if (menuRole == "Super Admin")
+                    {
+                        <div class="tabler-nav-section">
+                            <button type="button" class="tabler-nav-section-title" aria-expanded="false">
+                                <span class="tabler-nav-section-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" focusable="false"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" /></svg>
+                                </span>
+                                <span>Area</span>
+                                <span class="tabler-nav-section-chevron" aria-hidden="true">&#9656;</span>
+                            </button>
+                            <a class="nav-link" href="@Url.Action("OperationAreaList", "MilkMaster")">
+                                <span class="nav-link-title">Change Area</span>
+                            </a>
+                        </div>
+                    }
+                    @if (menuRole == "Sub Admin")
+                    {
+                        <div class="tabler-nav-section">
+                            <button type="button" class="tabler-nav-section-title" aria-expanded="false">
+                                <span class="tabler-nav-section-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" focusable="false"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" /></svg>
+                                </span>
+                                <span>Ice Cream</span>
+                                <span class="tabler-nav-section-chevron" aria-hidden="true">&#9656;</span>
+                            </button>
+                            <a class="nav-link" href="@Url.Action("IceCreamSalesReport", "IceCreamReport")">
+                                <span class="nav-link-title">Ice Cream Sales Report</span>
+                            </a>
+                            <a class="nav-link" href="@Url.Action("ZoneWiseIceCreamReport", "IceCreamReport")">
+                                <span class="nav-link-title">Zone Wise Ice Cream Sales</span>
+                            </a>
+                            <a class="nav-link" href="@Url.Action("IceCreamPurchaseReport", "IceCreamReport")">
+                                <span class="nav-link-title">Ice Cream Purchase Report</span>
+                            </a>
+                            <a class="nav-link" href="@Url.Action("RetailerIceCreamSalesReport", "IceCreamReport")">
+                                <span class="nav-link-title">Retailer Ice Cream Sales</span>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="tabler-sidebar-account">
+                <div class="tabler-account-name">@Session["UsrName"]</div>
+                <div class="tabler-account-role">@Session["Role"]</div>
+                <a class="btn btn-outline-light btn-sm w-100 mt-3" href="@Url.Action("ClassicDashboard", "Home")">All modules (classic)</a>
+                <a class="btn btn-outline-light btn-sm w-100 mt-3" href="@Url.Action("Logout", "Home")">Sign out</a>
+            </div>
+        </aside>
+
+        <button class="tabler-sidebar-backdrop tabler-sidebar-toggle" type="button"
+                aria-label="Close navigation" aria-controls="tabler-sidebar" aria-expanded="false"></button>
+
+        <div class="tabler-page-wrapper">
+            <header class="tabler-topbar">
+                <button class="btn btn-icon tabler-sidebar-open tabler-sidebar-toggle" type="button"
+                        aria-label="Open navigation" aria-controls="tabler-sidebar" aria-expanded="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+                <div class="tabler-topbar-area">@Session["companyname"]</div>
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    <span class="text-secondary d-none d-sm-inline">@Session["UsrName"]</span>
+                    <a class="btn btn-outline-primary btn-sm" href="@Url.Action("Logout", "Home")">Sign out</a>
+                </div>
+            </header>
+
+            <main class="tabler-main">
+                <div class="container-xl">
+                    @RenderBody()
+                </div>
+            </main>
+
+            <footer class="tabler-footer">
+                <div class="container-xl">
+                    <span>Sinha Marketing</span>
+                    <span>@DateTime.Now.Year</span>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var sidebar = document.getElementById("tabler-sidebar");
+            var toggles = document.querySelectorAll(".tabler-sidebar-toggle");
+
+            if (window.matchMedia("(min-width: 992px)").matches) {
+                document.body.classList.add("tabler-sidebar-collapsed");
+            }
+
+            function setSidebarOpen(isOpen) {
+                sidebar.classList.toggle("is-open", isOpen);
+                document.body.classList.toggle("tabler-sidebar-open", isOpen);
+                for (var i = 0; i < toggles.length; i++) {
+                    toggles[i].setAttribute("aria-expanded", isOpen ? "true" : "false");
+                }
+            }
+
+            document.addEventListener("click", function (event) {
+                var target = event.target;
+                while (target && target !== document) {
+                    if (target.nodeType === 1 &&
+                        (target.getAttribute("data-dismiss") === "alert" ||
+                        target.getAttribute("data-bs-dismiss") === "alert")) {
+                        break;
+                    }
+                    target = target.parentNode;
+                }
+
+                if (!target || target === document) {
+                    return;
+                }
+
+                var alert = target.parentNode;
+                while (alert && alert !== document && !alert.classList.contains("alert")) {
+                    alert = alert.parentNode;
+                }
+
+                if (alert && alert !== document && alert.parentNode) {
+                    alert.parentNode.removeChild(alert);
+                }
+            });
+
+            for (var i = 0; i < toggles.length; i++) {
+                toggles[i].addEventListener("click", function () {
+                    if (this.classList.contains("tabler-sidebar-close") && window.matchMedia("(min-width: 992px)").matches) {
+                        var isCollapsed = document.body.classList.toggle("tabler-sidebar-collapsed");
+                        this.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+                        return;
+                    }
+                    setSidebarOpen(!sidebar.classList.contains("is-open"));
+                });
+            }
+
+            var menuSections = document.querySelectorAll(".tabler-nav-section");
+
+            function setMenuSectionState(section, isOpen) {
+                var title = section.querySelector(".tabler-nav-section-title");
+                var children = section.children;
+
+                section.classList.toggle("is-open", isOpen);
+                title.setAttribute("aria-expanded", isOpen ? "true" : "false");
+
+                for (var childIndex = 0; childIndex < children.length; childIndex++) {
+                    if (children[childIndex].classList.contains("nav-link")) {
+                        children[childIndex].style.display = isOpen ? "" : "none";
+                    }
+                }
+            }
+
+            for (var sectionIndex = 0; sectionIndex < menuSections.length; sectionIndex++) {
+                (function (section) {
+                    var title = section.querySelector(".tabler-nav-section-title");
+                    if (!title) {
+                        return;
+                    }
+
+                    setMenuSectionState(section, false);
+
+                    title.addEventListener("click", function () {
+                        var isOpen = section.classList.contains("is-open");
+
+                        for (var siblingIndex = 0; siblingIndex < menuSections.length; siblingIndex++) {
+                            setMenuSectionState(menuSections[siblingIndex], false);
+                        }
+
+                        if (!isOpen) {
+                            setMenuSectionState(section, true);
+                        }
+                    });
+                }(menuSections[sectionIndex]));
+            }
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    setSidebarOpen(false);
+                }
+            });
+        }());
+    </script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

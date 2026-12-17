@@ -1,52 +1,67 @@
-﻿
-@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+﻿@{
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Dashboard";
+    var displayName = Convert.ToString(Session["UsrName"]);
+    var companyName = Convert.ToString(Session["companyname"]);
+    var roleName = Convert.ToString(Session["Role"]);
 }
-<!DOCTYPE html>
-<html class="no-js">
 
-
-<head>
-    <title>Admin Home Page</title>
-    <!-- Mobile Specific Meta -->
-    @*<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-     Bootstrap 
-    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" media="screen" />
-    <link href="bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet" media="screen" />
-    <link href="bootstrap/css/styles.css" rel="stylesheet" media="screen" />
-
-    <script type="text/javascript" src="bootstrap/js/jquery-1.9.1.min.js"></script>
-    <script type="text/javascript" src="bootstrap/js/bootstrap.min.js"></script>
-    <script src="http://localhost:11968/Scripts/jquery-1.7.1.min.js" type="text/javascript"></script>
-    <script src="http://localhost:11968/Scripts/jquery-ui-1.8.20.min.js" type="text/javascript"></script>*@
-</head>
-
-
-<body>
-   
-    <div class="container-fluid">
-        <div class="row-fluid">
-            <div class="span12" id="content">
-              
-                
-                <div class="row-fluid">
-
-                    <div class="hdng_outr"><div class="hdng_txt">Welcome To Sinha Marketing</div></div>
-                    
-                    @ViewBag.milkdemand_Details <br />
-                    <br />@ViewBag.milkDemand
-                    <br />@ViewBag.productDemandDetails
-                    <br />@ViewBag.productDemand
-                    <br />@ViewBag.milkPurchaseDetails
-                    <br />@ViewBag.milkPurchase
-                    <br />@ViewBag.productPurchaseDetails
-                    <br />@ViewBag.productPurchase
+<div class="row row-cards">
+    <div class="col-12">
+        <section class="card tabler-welcome-card">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-secondary mb-2">Your workspace</div>
+                        <h2 class="h1 mb-2">Welcome, @(string.IsNullOrWhiteSpace(displayName) ? "there" : displayName)</h2>
+                        <p class="text-secondary mb-0">
+                            You are working in @(string.IsNullOrWhiteSpace(companyName) ? "your distribution workspace" : companyName).
+                        </p>
+                    </div>
+                    <div class="col-auto d-none d-md-block" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#206bc4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" />
+                            <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01M14 9v.01M14 12v.01M14 15v.01M14 18v.01" />
+                        </svg>
+                    </div>
                 </div>
             </div>
-        </div>
-     
-        <footer> </footer>
+        </section>
     </div>
-    <!--/.fluid-container-->
-</body>
-</html>
+
+    <div class="col-sm-6 col-lg-4">
+        <section class="card tabler-context-card">
+            <div class="card-body">
+                <div class="tabler-context-label">Operational area</div>
+                <div class="tabler-context-value">@(string.IsNullOrWhiteSpace(companyName) ? "Not selected" : companyName)</div>
+            </div>
+        </section>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <section class="card tabler-context-card">
+            <div class="card-body">
+                <div class="tabler-context-label">Signed in as</div>
+                <div class="tabler-context-value">@(string.IsNullOrWhiteSpace(displayName) ? "User" : displayName)</div>
+            </div>
+        </section>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <section class="card tabler-context-card">
+            <div class="card-body">
+                <div class="tabler-context-label">Role</div>
+                <div class="tabler-context-value">@(string.IsNullOrWhiteSpace(roleName) ? "Not available" : roleName)</div>
+            </div>
+        </section>
+    </div>
+
+    <div class="col-12">
+        <section class="card">
+            <div class="card-body">
+                <h3 class="card-title">Dashboard refresh</h3>
+                <p class="text-secondary mb-0">
+                    This is the first screen using the new interface. Other screens will keep their current design until they are migrated and checked.
+                </p>
+            </div>
+        </section>
+    </div>
+</div>

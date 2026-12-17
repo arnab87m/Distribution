@@ -325,9 +325,9 @@ namespace DistributionManagement.Controllers
                 // Create a font object and make it bold
                 var HeaderCellStyle = workbook.CreateCellStyle();
                 // HeaderCellStyle.BorderBottom = BorderStyle.THIN;
-                HeaderCellStyle.Alignment = HorizontalAlignment.CENTER;
+                HeaderCellStyle.Alignment = HorizontalAlignment.Center;
                 var HeaderFont = workbook.CreateFont();
-                HeaderFont.Boldweight = (short)FontBoldWeight.BOLD;
+                HeaderFont.Boldweight = (short)FontBoldWeight.Bold;
                 HeaderCellStyle.SetFont(HeaderFont);
 
 
@@ -351,7 +351,7 @@ namespace DistributionManagement.Controllers
                 //detailCellStyle.BorderBottom = BorderStyle.DOUBLE;
                 //detailCellStyle.BorderTop = BorderStyle.THIN;
                 var detailFont = workbook.CreateFont();
-                detailFont.Boldweight = (short)FontBoldWeight.BOLD;
+                detailFont.Boldweight = (short)FontBoldWeight.Bold;
                 // detailFont.FontHeight = 20;
                 detailCellStyle.SetFont(detailFont);
 
@@ -448,10 +448,10 @@ namespace DistributionManagement.Controllers
 
                 var currencyCellStyle = workbook.CreateCellStyle();
                 // Right-align currency values
-                currencyCellStyle.Alignment = HorizontalAlignment.RIGHT;
+                currencyCellStyle.Alignment = HorizontalAlignment.Right;
 
                 var detailFonts = workbook.CreateFont();
-                detailFonts.Boldweight = (short)FontBoldWeight.BOLD;
+                detailFonts.Boldweight = (short)FontBoldWeight.Bold;
                 currencyCellStyle.SetFont(detailFonts);
 
 

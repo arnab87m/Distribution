@@ -1,12 +1,10 @@
 ﻿@model DistributionManagement.Models.ProductModelView
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Create Product";
 }
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Product Creation</title>
-    <link href="~/bootstrap/css/responsive-style.css" rel="stylesheet" />
+
+    <link href="@Url.Content("~/bootstrap/css/responsive-style.css")" rel="stylesheet" />
     <!-- Bootstrap -->
     <style>
         .field-validation-error {
@@ -81,11 +79,11 @@
                 //    $("#PurchasePriceN").val(purchaseB);
                 //    $("#RetailerPriceN").val(RetailerB);
                 //}
-              
+
                 //var vat = parseFloat($("#Vat").val()) == NaN ? 0 : parseFloat($("#Vat").val());
                 //var purchaseB = parseFloat($("#PurchasePriceB").val()) == "NaN" ? 0 : parseFloat($("#PurchasePriceB").val());
                 //var RetailerB = parseFloat($("#RetailerPriceB").val()) == "NaN"? 0 : parseFloat($("#RetailerPriceB").val());
-              
+
                 //if (RetailerB = "")
                 //{
                 //    RetailerB = 0;
@@ -121,8 +119,6 @@
 
 
 
-</head>
-<body>
     <div class="container-fluid">
         <div class="row-fluid">
             <!--/span-->
@@ -348,7 +344,7 @@
                                     </div>
 
                                 </div>
-                              
+
                             </div>
 
 
@@ -365,6 +361,3 @@
             </div>
         </div>
     </div>
-
-</body>
-</html>

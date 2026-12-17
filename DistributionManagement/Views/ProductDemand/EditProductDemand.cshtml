@@ -1,33 +1,35 @@
 ﻿@model DistributionManagement.Models.ProductDemandModelView
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Edit Product Demand";
+    var slNo = 0;
 }
-@{
-
-    int slNo = 0;
-}
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Forms</title>
-    <!-- Bootstrap -->
-    <link href="~/vendors/datepicker.css" rel="stylesheet" />
+@section styles {
     <link href="~/Content/themes/base/jquery-ui.css" rel="stylesheet" />
-    <script src="~/vendors/bootstrap-datepicker.js"></script>
-    <script src="~/Scripts/jquery-1.7.1.min.js"></script>
-    <script src="~/Scripts/jquery-ui-1.8.20.min.js"></script>
     <style>
-        .field-validation-error {
-            color: red;
-        }
-
-        .ui-autocomplete-loading {
-            background: white url('../../Images/ajax-loader(1).gif') right center no-repeat;
-        }
+        .product-demand-page .block { background: var(--tblr-card-bg, #fff); border: 1px solid var(--tblr-border-color, #e6e7e9); border-radius: .5rem; box-shadow: 0 .125rem .25rem rgba(24,36,51,.06); overflow: hidden; }
+        .product-demand-page .navbar-inner { background: var(--tblr-bg-surface-secondary, #f8fafc); border-bottom: 1px solid var(--tblr-border-color, #e6e7e9); padding: 1rem 1.25rem; }
+        .product-demand-page .navbar-inner h3 { color: var(--tblr-body-color, #182433); font-size: 1.1rem; margin: 0; }
+        .product-demand-page .block-content.collapse.in { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); padding: 1.25rem; }
+        .product-demand-page .span4, .product-demand-page .span12 { float: none; margin: 0; min-width: 0; width: 100%; }
+        .product-demand-page .control-group { margin: 0; }
+        .product-demand-page .control-label { color: var(--tblr-body-color, #182433); display: block; float: none; font-weight: 600; margin: 0 0 .4rem; text-align: left; width: auto; }
+        .product-demand-page .controls { margin: 0; }
+        .product-demand-page .input-xlarge, .product-demand-page .new_putt, .product-demand-page .new_putting { background: var(--tblr-bg-forms, #fff); border: 1px solid var(--tblr-border-color, #dce2e8); border-radius: .375rem; box-sizing: border-box; color: var(--tblr-body-color, #182433); font-size: .875rem; line-height: 1.4; max-width: 100%; min-height: 2.25rem; padding: .4rem .7rem; width: 100%; }
+        .product-demand-page .table { margin-bottom: 0; }
+        .product-demand-page .table-responsive table { min-width: 720px; }
+        .product-demand-page .table thead th { background: var(--tblr-bg-surface-secondary, #f8fafc); color: var(--tblr-secondary-color, #667382); font-size: .75rem; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+        .product-demand-page .table tbody td { vertical-align: middle; }
+        .product-demand-page .frmblo { border-top: 1px solid var(--tblr-border-color, #e6e7e9); display: flex; justify-content: flex-end; padding: 1rem 1.25rem; }
+        .product-demand-page .field-validation-error { color: var(--tblr-danger, #d63939); }
+        .product-demand-page .ui-autocomplete { z-index: 1100; }
     </style>
-
+}
+@section scripts {
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+    <script src="~/Scripts/jquery-ui-1.11.3.js"></script>
     <script type="text/javascript">
-        var $j = jQuery.noConflict();
+        var $j = jQuery;
         $j(document).ready(function () {
             $('#btnsubmit').on("keydown", function (event) {
                 if (event.which == 9) {
@@ -40,7 +42,7 @@
     </script>
 
     <script type="text/javascript">
-        var $j = jQuery.noConflict();
+        var $j = jQuery;
         $j(document).ready(function () {
             $j("#RetailerCode").autocomplete({
                 source: function (request, response) {
@@ -253,9 +255,9 @@
     </script>
 
     <script type="text/javascript">
-        var $j = jQuery.noConflict();
+        var $j = jQuery;
         $j(document).ready(function () {
-            $j("#btnsubmit").click(function () {
+            $j(".product-demand-form").on("submit", function () {
                 var ret = $j("#RetailerId").val();
                 var trip = $j("#TripName").val();
 
@@ -282,36 +284,7 @@
                     return false;
                 }
 
-                $j('<div title="Confirm Box"></div>').dialog({
-                    open: function (event, ui) {
-                        $j(this).html("Do You Want To Save?");
-                    },
-                    close: function () {
-                        $j(this).remove();
-                    },
-                    resizable: false,
-                    autoOpen: true,
-                    height: 150,
-                    hide: "puff",
-                    show: "slide",
-                    //modal: true,
-                    position: {
-                        my: "center",
-                        at: "center"
-                    },
-                    buttons: {
-                        'Yes': function () {
-                            $j(this).dialog('close');
-                            //window.location.href = "/MilkMaster/DeleteRetailer?Id=" + id; //+ "&&Id=" + id;
-                            $.post('ProductDemand/CreateProductDemand');
-
-                        },
-                        'No': function () {
-                            $j(this).dialog('close');
-                            // $.post('url/theOtherValueYouWantToPAss');
-                        }
-                    }
-                });
+                return confirm("Do you want to save?");
             });
 
 
@@ -366,23 +339,26 @@
 
 
 
-</head>
-<body>
-    <div class="container-fluid">
+}
+    <div class="container-fluid product-demand-page">
+        <div class="page-header d-print-none mb-4">
+            <h2 class="page-title">Edit Product Demand</h2>
+            <div class="text-secondary mt-1">Update the order details and product quantities.</div>
+        </div>
         <div class="row-fluid">
 
             @if (ViewBag.Message != null)
             {
                 <div class="alert alert-success">
-                    <button class="close" data-dismiss="alert">&times;</button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     <strong>Success!</strong> @ViewBag.Message
                 </div>
             }
 
             @if (ViewBag.Error != null)
             {
-                <div class="alert alert-error">
-                    <button class="close" data-dismiss="alert">&times;</button>
+                <div class="alert alert-danger">
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     <strong>Error!</strong> @ViewBag.Error
                 </div>
             }
@@ -390,7 +366,7 @@
 
             <!--/span-->
             <div class="span12" id="content">
-                @using (Html.BeginForm("EditProductDemand", "ProductDemand", FormMethod.Post, new { @class = "form-horizontal" }))
+                @using (Html.BeginForm("EditProductDemand", "ProductDemand", FormMethod.Post, new { @class = "form-horizontal product-demand-form" }))
                 {
                 <!-- morris stacked chart -->
                     <div class="row-fluid">
@@ -554,7 +530,7 @@
 
                                     <div class="block-content collapse in">
                                         <div class="span12 table-responsive">
-                                            <table class="table table-bordered">
+                                            <table class="table table-vcenter table-bordered">
                                                 <thead>
                                                     <tr>
                                                         <th>Sl No</th>
@@ -633,5 +609,3 @@
             </div>
         </div>
     </div>
-</body>
-</html>

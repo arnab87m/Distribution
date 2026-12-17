@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(ViewBag.Title ?? "Account") - Sinha Marketing</title>
+    <link rel="shortcut icon" href="@Url.Content("~/favicon.ico")" type="image/x-icon" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/Tabler/tabler.min.css")" />
+    <style>
+        .account-body { background: #f5f7fb; color: #182433; }
+        .account-shell { align-items: center; display: flex; flex-direction: column; min-height: 100vh; padding: 3rem 1rem 1.5rem; }
+        .account-topbar { align-items: center; display: flex; justify-content: space-between; margin-bottom: 2rem; max-width: 52rem; width: 100%; }
+        .account-brand { align-items: center; color: #182433; display: inline-flex; font-size: 1.1rem; font-weight: 700; gap: .75rem; text-decoration: none; }
+        .account-brand:hover { color: #206bc4; text-decoration: none; }
+        .account-brand-mark { align-items: center; background: #206bc4; border-radius: .65rem; color: #fff; display: inline-flex; height: 2.5rem; justify-content: center; width: 2.5rem; }
+        .account-nav { align-items: center; display: flex; gap: .5rem; }
+        .account-main { margin: 0 auto; max-width: 52rem; width: 100%; }
+        .account-page-narrow { margin: 0 auto; max-width: 32rem; }
+        .account-card { border: 0; box-shadow: 0 .5rem 1.5rem rgba(24, 36, 51, .08); }
+        .account-field { margin-bottom: 1.1rem; }
+        .account-field .field-validation-error, .account-field .validation-summary-errors { color: var(--tblr-danger, #d63939); }
+        .account-field .input-validation-error { border-color: var(--tblr-danger, #d63939); }
+        .account-footer { color: #667382; font-size: .875rem; margin-top: auto; padding-top: 2.5rem; text-align: center; }
+        .account-provider-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .account-login-table { margin-bottom: 0; }
+        .account-login-table td { vertical-align: middle; }
+        .account-inline-form fieldset { border: 0; margin: 0; padding: 0; }
+        @@media (max-width: 575.98px) {
+            .account-shell { padding-top: 1.5rem; }
+            .account-topbar { margin-bottom: 1.5rem; }
+            .account-nav .btn { padding-left: .5rem; padding-right: .5rem; }
+        }
+    </style>
+</head>
+<body class="account-body">
+    <div class="account-shell">
+        <header class="account-topbar">
+            <a class="account-brand" href="@Url.Action("Login", "Account")">
+                <span class="account-brand-mark" aria-hidden="true">S</span>
+                <span>Sinha Marketing</span>
+            </a>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <nav class="account-nav" aria-label="Account navigation">
+                    <a class="btn btn-outline-primary btn-sm" href="@Url.Action("DashBoard", "Home", new { id = Session["areaid"] })">Dashboard</a>
+                    <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Logout", "Home")">Sign out</a>
+                </nav>
+            }
+        </header>
+        <main class="account-main">
+            @RenderBody()
+        </main>
+        <footer class="account-footer">Sinha Marketing &copy; @DateTime.Now.Year</footer>
+    </div>
+    @Scripts.Render("~/bundles/jquery")
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,12 +1,10 @@
 ﻿@model DistributionManagement.Models.RetailerModelView
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
+    ViewBag.Title = "Retailer Details";
 }
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Retailer Creation</title>
-    <link href="~/bootstrap/css/responsive-style.css" rel="stylesheet" />
+
+    <link href="@Url.Content("~/bootstrap/css/responsive-style.css")" rel="stylesheet" />
     <!-- Bootstrap -->
     <style>
         .field-validation-error {
@@ -17,8 +15,6 @@
 
 
 
-</head>
-<body>
     <div class="container-fluid">
         <div class="row-fluid">
             <!--/span-->
@@ -52,7 +48,7 @@
                                         </label>
                                         <div class="controls">
                                             @Html.TextBoxFor(model => model.ZoneCode, new { @readonly = "readonly" })
-                                          
+
                                         </div>
                                     </div>
 
@@ -80,7 +76,7 @@
                                         </label>
                                         <div class="controls">
                                             @Html.TextBoxFor(model => model.RetailerCode, new { @class = "input-xlarge", @readonly = "readonly" })
-                                       
+
                                         </div>
                                     </div>
 
@@ -93,7 +89,7 @@
                                         </label>
                                         <div class="controls">
                                             @Html.TextBoxFor(m => m.RetailerName, new { @class = "input-xlarge", @readonly = "readonly" })
-                                          
+
 
                                         </div>
                                     </div>
@@ -122,7 +118,7 @@
                                         </label>
                                         <div class="controls">
                                             @Html.TextBoxFor(m => m.MobileNo, new { @class = "input-xlarge", @readonly = "readonly" })
-                                         
+
                                         </div>
                                     </div>
                                 </div>
@@ -300,7 +296,7 @@
                                     </div>
 
                                 </div>
-                             
+
                             </div>
 
                             <div class="block-content collapse in">
@@ -333,7 +329,7 @@
 
                             </div>
 
-               
+
 
 
                         </div>
@@ -343,6 +339,3 @@
             </div>
         </div>
     </div>
-
-</body>
-</html>

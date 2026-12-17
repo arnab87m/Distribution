@@ -1,7 +1,7 @@
 ﻿@model DistributionManagement.Models.GST_ModelView
 @using System.Globalization;
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_LayoutTabler.cshtml";
     var culture = "es-AR";
     string dateFormat = "dd/MM/yyyy";
     var roleId = Convert.ToInt32(Session["roleID"]);
@@ -10,7 +10,6 @@
 }
 
 
-<head>
 
     @*<link href="~/Content/vendors/datatables.net-bs/css/dataTables.bootstrap.min.css" rel="stylesheet" />*@
     <link href="../../assets/DT_bootstrap.css" rel="stylesheet" type="text/css" />
@@ -40,7 +39,6 @@
     <script src="~/Content/vendors/pdfmake/build/vfs_fonts.js"></script>
 
 
-    <title>B2B Report</title>
 
     <style>
         .table-responsive.pgntn .dataTables_paginate.paging_bootstrap.pagination {
@@ -165,7 +163,6 @@
 
 
 
-</head>
 
 
 
